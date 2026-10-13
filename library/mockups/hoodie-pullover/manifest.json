@@ -1,0 +1,120 @@
+{
+  "id": "hoodie-pullover",
+  "name": "Pullover Hoodie",
+  "category": "apparel/hoodies",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 560,
+    "height_mm": 760
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    },
+    {
+      "role": "shadow",
+      "src": "shadow.svg",
+      "blend": "multiply",
+      "opacity": 0.85
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Front",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 280
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.33,
+        "y": 0.4,
+        "w": 0.34,
+        "h": 0.24
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "embroidery"
+      ]
+    },
+    {
+      "id": "back",
+      "view": "back",
+      "name": "Back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 305,
+        "h": 380
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.31,
+        "y": 0.27,
+        "w": 0.38,
+        "h": 0.5
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen"
+      ]
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Black",
+      "hex": "#1f2937"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Heather Grey",
+      "hex": "#9ca3af"
+    },
+    {
+      "name": "Forest",
+      "hex": "#166534"
+    }
+  ]
+}

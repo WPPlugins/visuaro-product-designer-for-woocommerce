@@ -1,0 +1,67 @@
+/* Theme tokens. Dark studio by default; light and system themes override the same tokens. */
+.dsgn-editor{
+  --dsgn-primary:#2563eb;--dsgn-primary-ink:#fff;
+  --dsgn-bg:#1b1c1f;--dsgn-surface:#252629;--dsgn-surface-2:#2c2d31;--dsgn-surface-3:#35363b;--dsgn-input:#1c1d20;
+  --dsgn-border:#393a40;--dsgn-border-soft:#2f3035;--dsgn-text:#e8e8ea;--dsgn-muted:#9c9da5;--dsgn-faint:#6d6e76;
+  --dsgn-pasteboard:#131416;--dsgn-ruler-bg:#222326;--dsgn-ruler-ink:#8a8b93;
+  --dsgn-danger:#f87171;--dsgn-ok:#34d399;--dsgn-warn:#fbbf24;
+  --dsgn-hover:rgba(255,255,255,.06);--dsgn-active:color-mix(in srgb,var(--dsgn-primary) 22%,transparent);
+  --dsgn-radius:10px;--dsgn-radius-sm:6px;
+  --dsgn-shadow:0 12px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);--dsgn-shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --dsgn-font:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --dsgn-appbar-h:46px;--dsgn-options-h:42px;--dsgn-status-h:26px;--dsgn-ruler:20px;--dsgn-tools-w:48px;
+  position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:560px;background:var(--dsgn-bg);color:var(--dsgn-text);font:12.5px/1.4 var(--dsgn-font);-webkit-font-smoothing:antialiased;box-sizing:border-box;overflow:hidden;color-scheme:dark
+}
+.dsgn-editor.dsgn-theme-light{
+  --dsgn-bg:#e8eaee;--dsgn-surface:#ffffff;--dsgn-surface-2:#f4f5f8;--dsgn-surface-3:#e9ecf1;--dsgn-input:#f3f4f7;
+  --dsgn-border:#dcdfe5;--dsgn-border-soft:#e8eaef;--dsgn-text:#1c2230;--dsgn-muted:#687082;--dsgn-faint:#9aa1ae;
+  --dsgn-pasteboard:#dde0e6;--dsgn-ruler-bg:#f4f5f8;--dsgn-ruler-ink:#8a91a0;
+  --dsgn-danger:#dc2626;--dsgn-ok:#16a34a;--dsgn-warn:#d97706;--dsgn-hover:rgba(15,23,42,.05);
+  --dsgn-shadow:0 12px 36px rgba(15,23,42,.16),0 1px 3px rgba(15,23,42,.08);--dsgn-shadow-sm:0 1px 2px rgba(15,23,42,.08);color-scheme:light
+}
+@media (prefers-color-scheme:light){.dsgn-editor.dsgn-theme-auto{
+  --dsgn-bg:#e8eaee;--dsgn-surface:#ffffff;--dsgn-surface-2:#f4f5f8;--dsgn-surface-3:#e9ecf1;--dsgn-input:#f3f4f7;
+  --dsgn-border:#dcdfe5;--dsgn-border-soft:#e8eaef;--dsgn-text:#1c2230;--dsgn-muted:#687082;--dsgn-faint:#9aa1ae;
+  --dsgn-pasteboard:#dde0e6;--dsgn-ruler-bg:#f4f5f8;--dsgn-ruler-ink:#8a91a0;
+  --dsgn-danger:#dc2626;--dsgn-ok:#16a34a;--dsgn-warn:#d97706;--dsgn-hover:rgba(15,23,42,.05);
+  --dsgn-shadow:0 12px 36px rgba(15,23,42,.16),0 1px 3px rgba(15,23,42,.08);--dsgn-shadow-sm:0 1px 2px rgba(15,23,42,.08);color-scheme:light
+}}
+.dsgn-editor *,.dsgn-editor *::before,.dsgn-editor *::after{box-sizing:border-box}
+/* Element reset against theme styles. Kept at element specificity so every studio component rule still wins. */
+.dsgn-editor button{padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;line-height:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;text-decoration:none;box-shadow:none;min-height:0;display:inline-flex;align-items:center;-webkit-appearance:none;appearance:none}
+.dsgn-editor input,.dsgn-editor select,.dsgn-editor textarea{font:inherit;letter-spacing:normal;text-transform:none;box-shadow:none;margin:0}
+.dsgn-editor h1,.dsgn-editor h2,.dsgn-editor h3,.dsgn-editor h4,.dsgn-editor h5{color:inherit;font-family:inherit;margin:0;padding:0;line-height:1.25;letter-spacing:normal;text-transform:none;clear:none}
+.dsgn-editor p,.dsgn-editor dl,.dsgn-editor dd,.dsgn-editor figure{margin:0}
+.dsgn-editor ol,.dsgn-editor ul{margin:0;padding:0;list-style:none}
+.dsgn-editor a{color:inherit}
+.dsgn-editor label{font-weight:inherit;margin:0}
+.dsgn-editor img,.dsgn-editor svg,.dsgn-editor canvas{max-width:none;vertical-align:middle;border-radius:0}
+.dsgn-editor kbd{background:none;color:inherit;box-shadow:none}
+
+.dsgn-editor [hidden],.dsgn-modal-root[hidden]{display:none!important}
+.dsgn-editor button{font-family:inherit}
+.dsgn-editor :focus-visible{outline:2px solid var(--dsgn-primary);outline-offset:1px}
+.dsgn-editor ::-webkit-scrollbar{width:10px;height:10px}
+.dsgn-editor ::-webkit-scrollbar-thumb{background:var(--dsgn-surface-3);border:3px solid transparent;border-radius:10px;background-clip:padding-box}
+.dsgn-editor ::-webkit-scrollbar-track{background:transparent}
+.dsgn-modal-root{position:fixed;inset:0;z-index:100000;background:#1b1c1f}
+.dsgn-modal-root .dsgn-editor{height:100vh;height:100dvh}
+body.dsgn-modal-open{overflow:hidden}
+.dsgn-fullpage{margin:0}
+.dsgn-fullpage .dsgn-inline-root--full,.dsgn-fullpage .dsgn-editor{height:100vh;height:100dvh}
+.dsgn-inline-root{min-height:680px;height:86vh;border:1px solid #2f3035;border-radius:14px;overflow:hidden;margin:16px 0;box-shadow:0 12px 36px rgba(15,23,42,.18)}
+.dsgn-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;color:var(--dsgn-muted)}
+.dsgn-spinner{width:34px;height:34px;border:3px solid var(--dsgn-border);border-top-color:var(--dsgn-primary);border-radius:50%;animation:dsgn-spin .8s linear infinite}
+@keyframes dsgn-spin{to{transform:rotate(360deg)}}
+@keyframes dsgn-pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dsgn-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dsgn-spinner{animation-duration:2s}.dsgn-editor *{transition:none!important;animation:none!important}}
+.dsgn-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dsgn-mobile-only{display:none!important}
+.dsgn-logo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--dsgn-primary),#a855f7);color:#fff;font-weight:800;font-size:14px;letter-spacing:-.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.dsgn-logo--lg{width:56px;height:56px;border-radius:16px;font-size:28px}
+/* Product page */
+.dsgn-open-button{display:inline-flex!important;align-items:center;gap:8px;margin:0 0 12px}
+.dsgn-preview{margin:0 0 12px}
+.dsgn-preview img{max-width:180px;border:1px solid #e3e8ef;border-radius:10px;background:#fff}
+.dsgn-notice{padding:10px;border:1px solid #f59e0b;background:#fffbeb;border-radius:8px;font-size:13px}

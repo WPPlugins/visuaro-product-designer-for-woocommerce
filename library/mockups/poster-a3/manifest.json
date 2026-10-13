@@ -1,0 +1,58 @@
+{
+  "id": "poster-a3",
+  "name": "A3 Poster",
+  "category": "print-paper/posters",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 297,
+    "height_mm": 420
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Poster",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 297,
+        "h": 420
+      },
+      "bleed_mm": 3,
+      "safe_mm": 5,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.167,
+        "y": 0.086,
+        "w": 0.667,
+        "h": 0.8
+      },
+      "print_methods": [
+        "digital",
+        "offset",
+        "wide_format"
+      ]
+    }
+  ],
+  "colorways": []
+}

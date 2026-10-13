@@ -1,0 +1,156 @@
+{
+  "id": "tshirt-unisex-crew",
+  "name": "Unisex Crew Neck T-Shirt",
+  "category": "apparel/t-shirts",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 480,
+    "height_mm": 640
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg",
+      "view": "front"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "view": "front",
+      "tint_mode": "multiply"
+    },
+    {
+      "role": "shadow",
+      "src": "shadow.svg",
+      "view": "front",
+      "blend": "multiply",
+      "opacity": 0.85
+    },
+    {
+      "role": "highlight",
+      "src": "highlight.svg",
+      "view": "front",
+      "blend": "screen",
+      "opacity": 0.6
+    },
+    {
+      "role": "base",
+      "src": "base-back.svg",
+      "view": "back"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask-back.svg",
+      "view": "back",
+      "tint_mode": "multiply"
+    },
+    {
+      "role": "shadow",
+      "src": "shadow-back.svg",
+      "view": "back",
+      "blend": "multiply",
+      "opacity": 0.85
+    },
+    {
+      "role": "highlight",
+      "src": "highlight-back.svg",
+      "view": "back",
+      "blend": "screen",
+      "opacity": 0.6
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front-chest",
+      "view": "front",
+      "name": "Front chest",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 305,
+        "h": 406
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.31,
+        "y": 0.3,
+        "w": 0.38,
+        "h": 0.5
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "vinyl"
+      ]
+    },
+    {
+      "id": "back",
+      "view": "back",
+      "name": "Full back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 305,
+        "h": 406
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.31,
+        "y": 0.26,
+        "w": 0.38,
+        "h": 0.5
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "vinyl"
+      ]
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Black",
+      "hex": "#1f2937"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Heather Grey",
+      "hex": "#9ca3af"
+    },
+    {
+      "name": "Forest",
+      "hex": "#166534"
+    }
+  ]
+}

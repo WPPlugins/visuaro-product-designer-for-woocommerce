@@ -1,0 +1,63 @@
+{
+  "id": "mug-11oz",
+  "name": "Ceramic Mug 11oz",
+  "category": "drinkware/mugs",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 240,
+    "height_mm": 95
+  },
+  "views": [
+    {
+      "id": "wrap",
+      "name": "Wrap"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    },
+    {
+      "role": "shadow",
+      "src": "shadow.svg",
+      "blend": "multiply",
+      "opacity": 0.85
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "wrap",
+      "view": "wrap",
+      "name": "Full wrap",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 85
+      },
+      "bleed_mm": 3,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.28,
+        "y": 0.33,
+        "w": 0.45,
+        "h": 0.42
+      },
+      "print_methods": [
+        "sublimation",
+        "uv"
+      ]
+    }
+  ],
+  "colorways": []
+}

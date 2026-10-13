@@ -1,0 +1,86 @@
+[
+ {
+  "name": "Process Cyan",
+  "hex": "#00AEEF"
+ },
+ {
+  "name": "Process Magenta",
+  "hex": "#EC008C"
+ },
+ {
+  "name": "Process Yellow",
+  "hex": "#FFF200"
+ },
+ {
+  "name": "Process Black",
+  "hex": "#231F20"
+ },
+ {
+  "name": "Rich Black",
+  "hex": "#0B0B0B"
+ },
+ {
+  "name": "Reflex Blue",
+  "hex": "#001489"
+ },
+ {
+  "name": "Warm Red",
+  "hex": "#F9423A"
+ },
+ {
+  "name": "Rubine Red",
+  "hex": "#CE0058"
+ },
+ {
+  "name": "Rhodamine Red",
+  "hex": "#E10098"
+ },
+ {
+  "name": "Purple",
+  "hex": "#BB29BB"
+ },
+ {
+  "name": "Violet",
+  "hex": "#440099"
+ },
+ {
+  "name": "Blue 072",
+  "hex": "#10069F"
+ },
+ {
+  "name": "Process Blue",
+  "hex": "#0085CA"
+ },
+ {
+  "name": "Green",
+  "hex": "#00AB84"
+ },
+ {
+  "name": "Yellow 012",
+  "hex": "#FFD700"
+ },
+ {
+  "name": "Orange 021",
+  "hex": "#FE5000"
+ },
+ {
+  "name": "Cool Gray 5",
+  "hex": "#B1B3B3"
+ },
+ {
+  "name": "Cool Gray 9",
+  "hex": "#75787B"
+ },
+ {
+  "name": "Warm Gray 5",
+  "hex": "#ACA39A"
+ },
+ {
+  "name": "Metallic Silver",
+  "hex": "#A7A9AC"
+ },
+ {
+  "name": "Metallic Gold",
+  "hex": "#B08D57"
+ }
+]

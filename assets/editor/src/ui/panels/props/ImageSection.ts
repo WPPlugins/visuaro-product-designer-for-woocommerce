@@ -1,0 +1,73 @@
+import { h, button, field, slider, colorInput, SWATCHES } from '../../dom';
+import type { EditorContext } from '../../EditorContext';
+import type { ImageLayer, Layer, ShapeKind } from '../../../types/document';
+import { effectiveDpi } from '../../../engine/preflight/PreflightRunner';
+
+const MASKS: { kind: ShapeKind | 'none'; label: string }[] = [
+  { kind: 'none', label: 'None' }, { kind: 'ellipse', label: 'Circle' }, { kind: 'heart', label: 'Heart' }, { kind: 'star', label: 'Star' }, { kind: 'polygon', label: 'Hexagon' }, { kind: 'triangle', label: 'Triangle' },
+];
+
+/** Image only controls: print quality, crop, mask, corners, border, adjustments. */
+export function imageSection(ctx: EditorContext, layer: ImageLayer, body: HTMLElement): void {
+  const t = ctx.t;
+  const asset = ctx.assets.get(layer.assetId);
+  if (asset && asset.format === 'raster') {
+    const dpi = Math.round(effectiveDpi(layer, { width: asset.width, height: asset.height, format: 'raster' }));
+    const min = ctx.config.config.profile.minDpi;
+    const cls = dpi >= 300 ? 'is-good' : dpi >= min ? 'is-warn' : 'is-bad';
+    body.appendChild(h('div', { class: `dsgn-dpi ${cls}`, role: 'status' }, h('strong', null, `${dpi} ${t('dpi')}`), h('span', null, dpi >= 300 ? t('dpiGood') : dpi >= min ? t('dpiWarn') : t('dpiBad'))));
+  }
+  const current = (): ImageLayer => ctx.store.layer(layer.id) as ImageLayer;
+  // Crop: edges as percentages, plus aspect presets that keep the layer centred.
+  const crop = layer.crop ?? { x: 0, y: 0, w: 1, h: 1 };
+  const cropWrap = h('div', { class: 'dsgn-effect' }, h('div', { class: 'dsgn-effect__head' }, h('span', null, t('crop'))));
+  const setCrop = (c: { x: number; y: number; w: number; h: number }, key: string | null): void => {
+    const cl = current();
+    const prev = cl.crop ?? { x: 0, y: 0, w: 1, h: 1 };
+    // Keep the on canvas scale of the image constant so cropping trims instead of stretching.
+    const width = (cl.width / prev.w) * c.w;
+    const height = (cl.height / prev.h) * c.h;
+    ctx.updateLayer(layer.id, { crop: c, width, height, x: cl.x + (cl.width - width) / 2, y: cl.y + (cl.height - height) / 2 } as Partial<Layer>, key, 'Crop');
+  };
+  const edge = (label: string, get: () => number, apply: (v: number) => { x: number; y: number; w: number; h: number }): HTMLElement =>
+    field(label, slider(Math.round(get() * 100), 0, 90, 1, (v, final) => setCrop(apply(v / 100), final ? null : `crop:${label}:${layer.id}`)));
+  cropWrap.append(
+    edge(t('left'), () => crop.x, (v) => { const c = current().crop ?? { x: 0, y: 0, w: 1, h: 1 }; const right = c.x + c.w; return { ...c, x: Math.min(v, right - 0.05), w: right - Math.min(v, right - 0.05) }; }),
+    edge(t('right'), () => 1 - (crop.x + crop.w), (v) => { const c = current().crop ?? { x: 0, y: 0, w: 1, h: 1 }; return { ...c, w: Math.max(0.05, 1 - v - c.x) }; }),
+    edge(t('top'), () => crop.y, (v) => { const c = current().crop ?? { x: 0, y: 0, w: 1, h: 1 }; const bottom = c.y + c.h; return { ...c, y: Math.min(v, bottom - 0.05), h: bottom - Math.min(v, bottom - 0.05) }; }),
+    edge(t('bottom'), () => 1 - (crop.y + crop.h), (v) => { const c = current().crop ?? { x: 0, y: 0, w: 1, h: 1 }; return { ...c, h: Math.max(0.05, 1 - v - c.y) }; }),
+  );
+  const presets = h('div', { class: 'dsgn-actions' });
+  for (const [label, ratio] of [['1:1', 1], ['4:5', 0.8], ['16:9', 16 / 9], ['3:2', 1.5]] as [string, number][]) {
+    presets.appendChild(button(label, { class: 'dsgn-btn--xs', onClick: () => {
+      const a = ctx.assets.get(layer.assetId);
+      if (!a) return;
+      const full = a.width / a.height;
+      const w = ratio >= full ? 1 : ratio / full;
+      const hh = ratio >= full ? full / ratio : 1;
+      setCrop({ x: (1 - w) / 2, y: (1 - hh) / 2, w, h: hh }, null);
+    } }));
+  }
+  presets.appendChild(button(t('reset'), { class: 'dsgn-btn--xs', onClick: () => setCrop({ x: 0, y: 0, w: 1, h: 1 }, null) }));
+  cropWrap.appendChild(presets);
+  body.appendChild(cropWrap);
+  // Mask and corners
+  const masks = h('div', { class: 'dsgn-actions' });
+  for (const m of MASKS) masks.appendChild(button(m.label, { class: 'dsgn-btn--xs', pressed: (layer.mask ?? 'none') === m.kind, onClick: () => ctx.updateSelected({ mask: m.kind } as Partial<Layer>, null, 'Mask') }));
+  body.appendChild(field(t('mask'), masks));
+  if (!layer.mask || layer.mask === 'none') body.appendChild(field(t('corners'), slider(layer.cornerRadius ?? 0, 0, Math.min(layer.width, layer.height) / 2, 1, (v, final) => ctx.updateSelected({ cornerRadius: v } as Partial<Layer>, final ? null : `cr:${layer.id}`, 'Corners'))));
+  body.appendChild(field(t('border'), h('div', { class: 'dsgn-inline' }, colorInput(layer.stroke ?? '#ffffff', (hex, final) => ctx.updateSelected({ stroke: hex, strokeWidth: layer.strokeWidth || 4 }, final ? null : `stroke:${layer.id}`, 'Border'), SWATCHES), slider(layer.strokeWidth, 0, 40, 0.5, (v, final) => ctx.updateSelected({ strokeWidth: v }, final ? null : `sw:${layer.id}`, 'Border')))));
+  // Adjustments
+  const filters = layer.filters ?? {};
+  const adj = h('div', { class: 'dsgn-effect' }, h('div', { class: 'dsgn-effect__head' }, h('span', null, t('adjust')), button(t('reset'), { class: 'dsgn-btn--xs', onClick: () => ctx.updateSelected({ filters: {} } as Partial<Layer>, null, 'Reset') })));
+  for (const [key, label, min, max] of [['brightness', t('brightness'), -100, 100], ['contrast', t('contrast'), -100, 100], ['saturation', t('saturation'), -100, 100], ['hue', t('hue'), 0, 360], ['grayscale', t('grayscale'), 0, 100], ['sepia', t('sepia'), 0, 100], ['blur', t('blur'), 0, 20], ['invert', t('invert'), 0, 100]] as [string, string, number, number][]) {
+    adj.appendChild(field(label, slider(filters[key] ?? 0, min, max, 1, (v, final) => ctx.updateSelected({ filters: { ...(current().filters ?? {}), [key]: v } } as Partial<Layer>, final ? null : `f:${key}:${layer.id}`, label))));
+  }
+  const looks = h('div', { class: 'dsgn-actions' });
+  for (const [label, f] of [['B&W', { grayscale: 100, contrast: 15 }], ['Vintage', { sepia: 45, contrast: -10, brightness: 5 }], ['Pop', { saturation: 40, contrast: 20 }], ['Soft', { brightness: 10, contrast: -15 }]] as [string, Record<string, number>][]) {
+    looks.appendChild(button(label, { class: 'dsgn-btn--xs', onClick: () => ctx.updateSelected({ filters: f } as Partial<Layer>, null, label) }));
+  }
+  adj.appendChild(looks);
+  body.appendChild(adj);
+  if (asset?.format === 'svg') body.appendChild(field(t('tint'), colorInput(layer.tint ?? '#000000', (hex, final) => ctx.updateSelected({ tint: hex } as Partial<Layer>, final ? null : `tint:${layer.id}`, 'Tint'), SWATCHES)));
+}

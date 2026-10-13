@@ -1,0 +1,98 @@
+[
+ {
+  "name": "RAL 1003 Signal yellow",
+  "hex": "#F9A800"
+ },
+ {
+  "name": "RAL 1021 Rape yellow",
+  "hex": "#F3B800"
+ },
+ {
+  "name": "RAL 2004 Pure orange",
+  "hex": "#E75B12"
+ },
+ {
+  "name": "RAL 3000 Flame red",
+  "hex": "#A72920"
+ },
+ {
+  "name": "RAL 3020 Traffic red",
+  "hex": "#BB1E10"
+ },
+ {
+  "name": "RAL 4006 Traffic purple",
+  "hex": "#8F2F7B"
+ },
+ {
+  "name": "RAL 5002 Ultramarine blue",
+  "hex": "#1E2460"
+ },
+ {
+  "name": "RAL 5005 Signal blue",
+  "hex": "#005387"
+ },
+ {
+  "name": "RAL 5012 Light blue",
+  "hex": "#3481B8"
+ },
+ {
+  "name": "RAL 5015 Sky blue",
+  "hex": "#2271B3"
+ },
+ {
+  "name": "RAL 6001 Emerald green",
+  "hex": "#2D5D2E"
+ },
+ {
+  "name": "RAL 6018 Yellow green",
+  "hex": "#57A639"
+ },
+ {
+  "name": "RAL 6029 Mint green",
+  "hex": "#20603D"
+ },
+ {
+  "name": "RAL 7016 Anthracite grey",
+  "hex": "#383E42"
+ },
+ {
+  "name": "RAL 7035 Light grey",
+  "hex": "#C5C7C4"
+ },
+ {
+  "name": "RAL 8017 Chocolate brown",
+  "hex": "#45322E"
+ },
+ {
+  "name": "RAL 9005 Jet black",
+  "hex": "#0A0A0A"
+ },
+ {
+  "name": "RAL 9010 Pure white",
+  "hex": "#F7F9EF"
+ },
+ {
+  "name": "RAL 9016 Traffic white",
+  "hex": "#F1F0EA"
+ },
+ {
+  "name": "RAL 3015 Light pink",
+  "hex": "#D8A0A6"
+ },
+ {
+  "name": "RAL 1015 Light ivory",
+  "hex": "#E6D2B5"
+ },
+ {
+  "name": "RAL 6005 Moss green",
+  "hex": "#0F4336"
+ },
+ {
+  "name": "RAL 5010 Gentian blue",
+  "hex": "#004F7C"
+ },
+ {
+  "name": "RAL 2009 Traffic orange",
+  "hex": "#DE5308"
+ }
+]

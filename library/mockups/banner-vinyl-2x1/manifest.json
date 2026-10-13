@@ -1,0 +1,56 @@
+{
+  "id": "banner-vinyl-2x1",
+  "name": "Vinyl Banner 2m x 1m",
+  "category": "signage-vehicle/banners",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 2000,
+    "height_mm": 1000
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Banner",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 2000,
+        "h": 1000
+      },
+      "bleed_mm": 25,
+      "safe_mm": 50,
+      "target_dpi": 100,
+      "mockup": {
+        "x": 0.067,
+        "y": 0.25,
+        "w": 0.867,
+        "h": 0.5
+      },
+      "print_methods": [
+        "wide_format"
+      ]
+    }
+  ],
+  "colorways": []
+}

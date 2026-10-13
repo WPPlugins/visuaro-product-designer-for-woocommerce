@@ -1,0 +1,56 @@
+{
+  "id": "social-post-square",
+  "name": "Social Post 1080x1080",
+  "category": "digital/social",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 381,
+    "height_mm": 381
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Artboard"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Artboard",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 381,
+        "h": 381
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 72,
+      "mockup": {
+        "x": 0.067,
+        "y": 0.067,
+        "w": 0.867,
+        "h": 0.867
+      },
+      "print_methods": [
+        "digital"
+      ]
+    }
+  ],
+  "colorways": []
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://propluginslab.com/schemas/visuaro/design-document/v1.json",
+  "title": "Visuaro Design Document",
+  "description": "Single source of truth for the design format. Geometry is in PostScript points relative to the print area's top left corner. schemaVersion 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "views"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "maxLength": 64 },
+    "name": { "type": "string", "maxLength": 190 },
+    "productId": { "type": "integer", "minimum": 0 },
+    "variationId": { "type": "integer", "minimum": 0 },
+    "templateId": { "type": "integer", "minimum": 0 },
+    "dpi": { "type": "integer", "minimum": 36, "maximum": 2400 },
+    "colorSpace": { "type": "string", "enum": ["srgb", "adobe-rgb", "display-p3"] },
+    "printMethod": { "type": "string", "maxLength": 32 },
+    "colorway": { "type": "string", "maxLength": 32 },
+    "meta": { "type": "object", "maxProperties": 32 },
+    "views": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/view" }
+    }
+  },
+  "$defs": {
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "layers"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "printAreaId": { "type": "string", "maxLength": 64 },
+        "width": { "type": "number", "minimum": 1 },
+        "height": { "type": "number", "minimum": 1 },
+        "background": { "$ref": "#/$defs/color" },
+        "layers": { "type": "array", "maxItems": 2000, "items": { "$ref": "#/$defs/layer" } }
+      }
+    },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$|^transparent$" },
+    "gradient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "stops"],
+      "properties": {
+        "type": { "enum": ["linear", "radial"] },
+        "angle": { "type": "number" },
+        "stops": {
+          "type": "array", "minItems": 2, "maxItems": 16,
+          "items": { "type": "object", "required": ["offset", "color"], "properties": { "offset": { "type": "number", "minimum": 0, "maximum": 1 }, "color": { "$ref": "#/$defs/color" } } }
+        }
+      }
+    },
+    "layerBase": {
+      "type": "object",
+      "required": ["id", "type", "x", "y", "width", "height"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "type": { "enum": ["text", "image", "shape", "path", "group", "qrcode", "barcode", "placeholder", "field"] },
+        "name": { "type": "string", "maxLength": 120 },
+        "x": { "type": "number" }, "y": { "type": "number" },
+        "width": { "type": "number", "minimum": 0 }, "height": { "type": "number", "minimum": 0 },
+        "rotation": { "type": "number", "minimum": -360, "maximum": 360 },
+        "scaleX": { "type": "number", "minimum": -100, "maximum": 100 },
+        "scaleY": { "type": "number", "minimum": -100, "maximum": 100 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "blendMode": { "enum": ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] },
+        "visible": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "editable": { "type": "boolean", "description": "Template authors set false to freeze a layer for customers." },
+        "removable": { "type": "boolean" },
+        "fill": { "$ref": "#/$defs/color" },
+        "gradient": { "$ref": "#/$defs/gradient" },
+        "stroke": { "$ref": "#/$defs/color" },
+        "strokeWidth": { "type": "number", "minimum": 0, "maximum": 500 },
+        "shadow": { "type": "object", "properties": { "color": { "$ref": "#/$defs/color" }, "blur": { "type": "number", "minimum": 0, "maximum": 200 }, "x": { "type": "number" }, "y": { "type": "number" } } },
+        "flipX": { "type": "boolean" }, "flipY": { "type": "boolean" }
+      }
+    },
+    "layer": {
+      "allOf": [
+        { "$ref": "#/$defs/layerBase" },
+        { "oneOf": [
+          { "properties": { "type": { "const": "text" }, "text": { "type": "string", "maxLength": 5000 }, "fontFamily": { "type": "string", "maxLength": 100 }, "fontSize": { "type": "number", "minimum": 1, "maximum": 2000 }, "fontWeight": { "type": "integer", "minimum": 100, "maximum": 900 }, "fontStyle": { "enum": ["normal", "italic"] }, "align": { "enum": ["left", "center", "right", "justify"] }, "lineHeight": { "type": "number", "minimum": 0.5, "maximum": 5 }, "letterSpacing": { "type": "number", "minimum": -50, "maximum": 200 }, "underline": { "type": "boolean" }, "uppercase": { "type": "boolean" }, "curve": { "type": "number", "minimum": -360, "maximum": 360 }, "autoFit": { "type": "boolean" }, "maxChars": { "type": "integer", "minimum": 0 } } },
+          { "properties": { "type": { "const": "image" }, "assetId": { "type": "string", "maxLength": 64 }, "source": { "enum": ["upload", "clipart", "template", "ai"] }, "format": { "enum": ["raster", "svg"] }, "crop": { "type": "object", "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } } }, "filters": { "type": "object", "maxProperties": 16 }, "tint": { "$ref": "#/$defs/color" }, "allowDistortion": { "type": "boolean" } } },
+          { "properties": { "type": { "const": "shape" }, "shape": { "enum": ["rect", "ellipse", "triangle", "polygon", "star", "line", "arrow", "heart"] }, "cornerRadius": { "type": "number", "minimum": 0 }, "sides": { "type": "integer", "minimum": 3, "maximum": 64 }, "innerRadius": { "type": "number", "minimum": 0, "maximum": 1 } } },
+          { "properties": { "type": { "const": "path" }, "d": { "type": "string", "maxLength": 200000 }, "viewBox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, "fillRule": { "enum": ["nonzero", "evenodd"] } } },
+          { "properties": { "type": { "const": "group" }, "children": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/layer" } } } },
+          { "properties": { "type": { "const": "qrcode" }, "data": { "type": "string", "maxLength": 1000 }, "ecLevel": { "enum": ["L", "M", "Q", "H"] }, "color": { "$ref": "#/$defs/color" }, "background": { "$ref": "#/$defs/color" } } },
+          { "properties": { "type": { "const": "barcode" }, "data": { "type": "string", "maxLength": 200 }, "symbology": { "enum": ["code128", "ean13", "upca", "code39"] }, "color": { "$ref": "#/$defs/color" }, "showText": { "type": "boolean" } } },
+          { "properties": { "type": { "const": "placeholder" }, "label": { "type": "string", "maxLength": 120 }, "fit": { "enum": ["cover", "contain"] }, "assetId": { "type": "string", "maxLength": 64 } } },
+          { "properties": { "type": { "const": "field" }, "key": { "type": "string", "maxLength": 64 }, "label": { "type": "string", "maxLength": 120 }, "value": { "type": "string", "maxLength": 500 }, "fontFamily": { "type": "string" }, "fontSize": { "type": "number" } } }
+        ] }
+      ]
+    }
+  }
+}

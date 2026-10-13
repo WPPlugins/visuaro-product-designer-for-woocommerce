@@ -1,0 +1,58 @@
+{
+  "id": "skateboard-deck",
+  "name": "Skateboard Deck",
+  "category": "footwear-sport/boards",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 210,
+    "height_mm": 810
+  },
+  "views": [
+    {
+      "id": "bottom",
+      "name": "Bottom"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "bottom",
+      "view": "bottom",
+      "name": "Bottom",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 790
+      },
+      "bleed_mm": 5,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.39,
+        "y": 0.07,
+        "w": 0.23,
+        "h": 0.88
+      },
+      "print_methods": [
+        "sublimation",
+        "uv",
+        "digital"
+      ]
+    }
+  ],
+  "colorways": []
+}

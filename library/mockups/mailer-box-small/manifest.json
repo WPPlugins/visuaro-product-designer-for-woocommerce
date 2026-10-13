@@ -1,0 +1,58 @@
+{
+  "id": "mailer-box-small",
+  "name": "Small Mailer Box",
+  "category": "packaging/boxes",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 300,
+    "height_mm": 200
+  },
+  "views": [
+    {
+      "id": "top",
+      "name": "Lid"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "lid",
+      "view": "top",
+      "name": "Lid",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 140
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.25,
+        "y": 0.22,
+        "w": 0.5,
+        "h": 0.24
+      },
+      "print_methods": [
+        "digital",
+        "offset",
+        "screen"
+      ]
+    }
+  ],
+  "colorways": []
+}

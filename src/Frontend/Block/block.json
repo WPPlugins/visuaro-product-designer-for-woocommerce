@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "visuaro/designer",
+  "title": "Visuaro Product Designer",
+  "category": "woocommerce",
+  "icon": "art",
+  "description": "Embed the product designer for a customizable product.",
+  "textdomain": "visuaro-product-designer-for-woocommerce",
+  "attributes": {
+    "productId": { "type": "integer", "default": 0 },
+    "label": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "editorScript": "file:./index.js"
+}

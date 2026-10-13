@@ -1,0 +1,86 @@
+{
+  "id": "business-card-standard",
+  "name": "Business Card 85x55",
+  "category": "print-paper/business-cards",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 85,
+    "height_mm": 55
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Front",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 55
+      },
+      "bleed_mm": 3,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.1,
+        "y": 0.286,
+        "w": 0.8,
+        "h": 0.43
+      },
+      "print_methods": [
+        "digital",
+        "offset"
+      ]
+    },
+    {
+      "id": "back",
+      "view": "back",
+      "name": "Back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 55
+      },
+      "bleed_mm": 3,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.1,
+        "y": 0.286,
+        "w": 0.8,
+        "h": 0.43
+      },
+      "print_methods": [
+        "digital",
+        "offset"
+      ]
+    }
+  ],
+  "colorways": []
+}

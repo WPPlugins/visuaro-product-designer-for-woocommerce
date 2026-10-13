@@ -1,0 +1,57 @@
+{
+  "id": "keychain-acrylic",
+  "name": "Acrylic Keychain",
+  "category": "awards-gifts/keychains",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 60,
+    "height_mm": 35
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Front",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 55,
+        "h": 32
+      },
+      "bleed_mm": 2,
+      "safe_mm": 2,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.22,
+        "y": 0.39,
+        "w": 0.55,
+        "h": 0.32
+      },
+      "print_methods": [
+        "uv",
+        "digital"
+      ]
+    }
+  ],
+  "colorways": []
+}

@@ -1,0 +1,531 @@
+[
+ {
+  "id": "grinning-face",
+  "name": "Grinning face",
+  "group": "smileys",
+  "emoji": [
+   "😀"
+  ]
+ },
+ {
+  "id": "tears-of-joy",
+  "name": "Tears of joy",
+  "group": "smileys",
+  "emoji": [
+   "😂"
+  ]
+ },
+ {
+  "id": "heart-eyes",
+  "name": "Heart eyes",
+  "group": "smileys",
+  "emoji": [
+   "😍"
+  ]
+ },
+ {
+  "id": "cool-face",
+  "name": "Cool face",
+  "group": "smileys",
+  "emoji": [
+   "😎"
+  ]
+ },
+ {
+  "id": "star-struck",
+  "name": "Star struck",
+  "group": "smileys",
+  "emoji": [
+   "🤩"
+  ]
+ },
+ {
+  "id": "party-face",
+  "name": "Party face",
+  "group": "smileys",
+  "emoji": [
+   "🥳"
+  ]
+ },
+ {
+  "id": "winking-tongue",
+  "name": "Winking with tongue",
+  "group": "smileys",
+  "emoji": [
+   "😜"
+  ]
+ },
+ {
+  "id": "sleeping-face",
+  "name": "Sleeping face",
+  "group": "smileys",
+  "emoji": [
+   "😴"
+  ]
+ },
+ {
+  "id": "halo-face",
+  "name": "Smiling with halo",
+  "group": "smileys",
+  "emoji": [
+   "😇"
+  ]
+ },
+ {
+  "id": "red-heart",
+  "name": "Red heart",
+  "group": "hearts",
+  "emoji": [
+   "❤️"
+  ]
+ },
+ {
+  "id": "orange-heart",
+  "name": "Orange heart",
+  "group": "hearts",
+  "emoji": [
+   "🧡"
+  ]
+ },
+ {
+  "id": "yellow-heart",
+  "name": "Yellow heart",
+  "group": "hearts",
+  "emoji": [
+   "💛"
+  ]
+ },
+ {
+  "id": "green-heart",
+  "name": "Green heart",
+  "group": "hearts",
+  "emoji": [
+   "💚"
+  ]
+ },
+ {
+  "id": "blue-heart",
+  "name": "Blue heart",
+  "group": "hearts",
+  "emoji": [
+   "💙"
+  ]
+ },
+ {
+  "id": "purple-heart",
+  "name": "Purple heart",
+  "group": "hearts",
+  "emoji": [
+   "💜"
+  ]
+ },
+ {
+  "id": "black-heart",
+  "name": "Black heart",
+  "group": "hearts",
+  "emoji": [
+   "🖤"
+  ]
+ },
+ {
+  "id": "white-heart",
+  "name": "White heart",
+  "group": "hearts",
+  "emoji": [
+   "🤍"
+  ]
+ },
+ {
+  "id": "sparkling-heart",
+  "name": "Sparkling heart",
+  "group": "hearts",
+  "emoji": [
+   "💖"
+  ]
+ },
+ {
+  "id": "sparkles",
+  "name": "Sparkles",
+  "group": "hearts",
+  "emoji": [
+   "✨"
+  ]
+ },
+ {
+  "id": "star",
+  "name": "Star",
+  "group": "hearts",
+  "emoji": [
+   "⭐"
+  ]
+ },
+ {
+  "id": "glowing-star",
+  "name": "Glowing star",
+  "group": "hearts",
+  "emoji": [
+   "🌟"
+  ]
+ },
+ {
+  "id": "fire",
+  "name": "Fire",
+  "group": "hearts",
+  "emoji": [
+   "🔥"
+  ]
+ },
+ {
+  "id": "sunflower",
+  "name": "Sunflower",
+  "group": "nature",
+  "emoji": [
+   "🌻"
+  ]
+ },
+ {
+  "id": "cherry-blossom",
+  "name": "Cherry blossom",
+  "group": "nature",
+  "emoji": [
+   "🌸"
+  ]
+ },
+ {
+  "id": "hibiscus",
+  "name": "Hibiscus",
+  "group": "nature",
+  "emoji": [
+   "🌺"
+  ]
+ },
+ {
+  "id": "rose",
+  "name": "Rose",
+  "group": "nature",
+  "emoji": [
+   "🌹"
+  ]
+ },
+ {
+  "id": "cactus",
+  "name": "Cactus",
+  "group": "nature",
+  "emoji": [
+   "🌵"
+  ]
+ },
+ {
+  "id": "four-leaf-clover",
+  "name": "Four leaf clover",
+  "group": "nature",
+  "emoji": [
+   "🍀"
+  ]
+ },
+ {
+  "id": "rainbow",
+  "name": "Rainbow",
+  "group": "nature",
+  "emoji": [
+   "🌈"
+  ]
+ },
+ {
+  "id": "sun",
+  "name": "Sun",
+  "group": "nature",
+  "emoji": [
+   "☀️"
+  ]
+ },
+ {
+  "id": "crescent-moon",
+  "name": "Crescent moon",
+  "group": "nature",
+  "emoji": [
+   "🌙"
+  ]
+ },
+ {
+  "id": "lightning",
+  "name": "Lightning",
+  "group": "nature",
+  "emoji": [
+   "⚡"
+  ]
+ },
+ {
+  "id": "snowflake",
+  "name": "Snowflake",
+  "group": "nature",
+  "emoji": [
+   "❄️"
+  ]
+ },
+ {
+  "id": "butterfly",
+  "name": "Butterfly",
+  "group": "nature",
+  "emoji": [
+   "🦋"
+  ]
+ },
+ {
+  "id": "water-wave",
+  "name": "Wave",
+  "group": "nature",
+  "emoji": [
+   "🌊"
+  ]
+ },
+ {
+  "id": "maple-leaf",
+  "name": "Maple leaf",
+  "group": "nature",
+  "emoji": [
+   "🍁"
+  ]
+ },
+ {
+  "id": "honeybee",
+  "name": "Honeybee",
+  "group": "nature",
+  "emoji": [
+   "🐝"
+  ]
+ },
+ {
+  "id": "cat-face",
+  "name": "Cat",
+  "group": "animals",
+  "emoji": [
+   "🐱"
+  ]
+ },
+ {
+  "id": "dog-face",
+  "name": "Dog",
+  "group": "animals",
+  "emoji": [
+   "🐶"
+  ]
+ },
+ {
+  "id": "panda-face",
+  "name": "Panda",
+  "group": "animals",
+  "emoji": [
+   "🐼"
+  ]
+ },
+ {
+  "id": "fox-face",
+  "name": "Fox",
+  "group": "animals",
+  "emoji": [
+   "🦊"
+  ]
+ },
+ {
+  "id": "frog-face",
+  "name": "Frog",
+  "group": "animals",
+  "emoji": [
+   "🐸"
+  ]
+ },
+ {
+  "id": "koala-face",
+  "name": "Koala",
+  "group": "animals",
+  "emoji": [
+   "🐨"
+  ]
+ },
+ {
+  "id": "lion-face",
+  "name": "Lion",
+  "group": "animals",
+  "emoji": [
+   "🦁"
+  ]
+ },
+ {
+  "id": "octopus",
+  "name": "Octopus",
+  "group": "animals",
+  "emoji": [
+   "🐙"
+  ]
+ },
+ {
+  "id": "pizza",
+  "name": "Pizza",
+  "group": "food",
+  "emoji": [
+   "🍕"
+  ]
+ },
+ {
+  "id": "doughnut",
+  "name": "Doughnut",
+  "group": "food",
+  "emoji": [
+   "🍩"
+  ]
+ },
+ {
+  "id": "ice-cream",
+  "name": "Ice cream",
+  "group": "food",
+  "emoji": [
+   "🍦"
+  ]
+ },
+ {
+  "id": "strawberry",
+  "name": "Strawberry",
+  "group": "food",
+  "emoji": [
+   "🍓"
+  ]
+ },
+ {
+  "id": "watermelon",
+  "name": "Watermelon",
+  "group": "food",
+  "emoji": [
+   "🍉"
+  ]
+ },
+ {
+  "id": "avocado",
+  "name": "Avocado",
+  "group": "food",
+  "emoji": [
+   "🥑"
+  ]
+ },
+ {
+  "id": "hot-beverage",
+  "name": "Coffee",
+  "group": "food",
+  "emoji": [
+   "☕"
+  ]
+ },
+ {
+  "id": "cupcake",
+  "name": "Cupcake",
+  "group": "food",
+  "emoji": [
+   "🧁"
+  ]
+ },
+ {
+  "id": "hamburger",
+  "name": "Burger",
+  "group": "food",
+  "emoji": [
+   "🍔"
+  ]
+ },
+ {
+  "id": "party-popper",
+  "name": "Party popper",
+  "group": "fun",
+  "emoji": [
+   "🎉"
+  ]
+ },
+ {
+  "id": "balloon",
+  "name": "Balloon",
+  "group": "fun",
+  "emoji": [
+   "🎈"
+  ]
+ },
+ {
+  "id": "wrapped-gift",
+  "name": "Gift",
+  "group": "fun",
+  "emoji": [
+   "🎁"
+  ]
+ },
+ {
+  "id": "rocket",
+  "name": "Rocket",
+  "group": "fun",
+  "emoji": [
+   "🚀"
+  ]
+ },
+ {
+  "id": "soccer-ball",
+  "name": "Soccer ball",
+  "group": "fun",
+  "emoji": [
+   "⚽"
+  ]
+ },
+ {
+  "id": "trophy",
+  "name": "Trophy",
+  "group": "fun",
+  "emoji": [
+   "🏆"
+  ]
+ },
+ {
+  "id": "crown",
+  "name": "Crown",
+  "group": "fun",
+  "emoji": [
+   "👑"
+  ]
+ },
+ {
+  "id": "musical-notes",
+  "name": "Music notes",
+  "group": "fun",
+  "emoji": [
+   "🎵",
+   "🎶"
+  ]
+ },
+ {
+  "id": "light-bulb",
+  "name": "Light bulb",
+  "group": "fun",
+  "emoji": [
+   "💡"
+  ]
+ },
+ {
+  "id": "video-game",
+  "name": "Game controller",
+  "group": "fun",
+  "emoji": [
+   "🎮"
+  ]
+ },
+ {
+  "id": "basketball",
+  "name": "Basketball",
+  "group": "fun",
+  "emoji": [
+   "🏀"
+  ]
+ },
+ {
+  "id": "bullseye",
+  "name": "Target",
+  "group": "fun",
+  "emoji": [
+   "🎯"
+  ]
+ }
+]

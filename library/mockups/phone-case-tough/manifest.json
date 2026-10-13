@@ -1,0 +1,57 @@
+{
+  "id": "phone-case-tough",
+  "name": "Phone Case (Tough)",
+  "category": "tech-accessories/phone-cases",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 75,
+    "height_mm": 150
+  },
+  "views": [
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "back",
+      "view": "back",
+      "name": "Back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 145
+      },
+      "bleed_mm": 3,
+      "safe_mm": 4,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.3,
+        "y": 0.08,
+        "w": 0.41,
+        "h": 0.85
+      },
+      "print_methods": [
+        "uv",
+        "sublimation"
+      ]
+    }
+  ],
+  "colorways": []
+}

@@ -1,0 +1,57 @@
+{
+  "id": "sticker-die-cut-round",
+  "name": "Round Die Cut Sticker 75mm",
+  "category": "stickers-labels",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 80,
+    "height_mm": 80
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "base.svg"
+    },
+    {
+      "role": "colorable",
+      "src": "color-mask.svg",
+      "tint_mode": "multiply"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Sticker",
+      "shape": "ellipse",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 75,
+        "h": 75
+      },
+      "bleed_mm": 2,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.117,
+        "y": 0.117,
+        "w": 0.767,
+        "h": 0.767
+      },
+      "print_methods": [
+        "digital",
+        "vinyl"
+      ]
+    }
+  ],
+  "colorways": []
+}
