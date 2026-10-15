@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Support;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Small, dependency free array utilities used across layers.
  */

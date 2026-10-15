@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.0.0\n"
+"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visuaro-product-designer-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T17:37:33+00:00\n"
+"POT-Creation-Date: 2026-10-15T16:16:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visuaro-product-designer-for-woocommerce\n"
@@ -197,7 +197,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:58
 #: src/Application/Service/ProductConfigService.php:166
-#: src/Application/Service/TemplateMediaService.php:111
+#: src/Application/Service/TemplateMediaService.php:112
 msgid "Print area"
 msgstr ""
 
@@ -385,151 +385,155 @@ msgstr ""
 msgid "Set each row's production status (Pending, Ready, In production, Completed, On hold, Cancelled) to track work. Changes are recorded in the audit log."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:117
+#: src/Admin/Docs/Documentation.php:115
+msgid "Click \"Export to CSV\" to download the queue as a spreadsheet (order, date, customer, product, quantity, design, production status and print files). When a status filter is selected, only those rows are exported."
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:118
 msgid "Each file is made at the print area's true size: PDF with live text and embedded fonts, SVG for vector work and a transparent PNG at the target DPI. Direct to Film files are mirrored automatically."
 msgstr ""
 
 #. translators: %s: link
-#: src/Admin/Docs/Documentation.php:122
+#: src/Admin/Docs/Documentation.php:123
 #: src/Admin/Screens/FontManagerScreen.php:32
 #: src/Admin/Settings/SettingsSchema.php:274
 #: templates/admin/dashboard.php:36
 msgid "Fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:126
+#: src/Admin/Docs/Documentation.php:127
 #: templates/admin/fonts.php:14
 msgid "Add Google Fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:126
+#: src/Admin/Docs/Documentation.php:127
 msgid "Visuaro, Fonts: type family names (for example Montserrat, Pacifico), pick weights and click \"Add fonts\". The files are downloaded once and served from your site."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:127
+#: src/Admin/Docs/Documentation.php:128
 #: templates/admin/fonts.php:33
 msgid "Upload a font"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:127
+#: src/Admin/Docs/Documentation.php:128
 msgid "TTF and OTF files work in the designer and in print files; WOFF and WOFF2 work in the designer only. Check that the font licence allows embedding in print files."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:128
+#: src/Admin/Docs/Documentation.php:129
 #: src/Admin/Settings/SettingsSchema.php:280
 msgid "System fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:128
+#: src/Admin/Docs/Documentation.php:129
 msgid "Listed in Settings, Fonts. They use the shopper's own device fonts and print with a fallback unless you upload the same family."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:135
+#: src/Admin/Docs/Documentation.php:136
 msgid "Privacy, security and data"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:139
-msgid "Designs, uploads and print files are stored in wp-content/uploads/visuaro. Private files are never linked directly; they are served through signed, expiring links after a permission check."
-msgstr ""
-
 #: src/Admin/Docs/Documentation.php:140
-msgid "Uploads are identified by their content, size limited, rate limited and stripped of location metadata; SVG files are rebuilt from a strict allow list."
+msgid "Designs, uploads and print files are stored in wp-content/uploads/visuaro-product-designer-for-woocommerce. Private files are never linked directly; they are served through signed, expiring links after a permission check."
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:141
-msgid "Every admin action checks a nonce and a Visuaro capability; every database query uses prepared statements."
+msgid "Uploads are identified by their content, size limited, rate limited and stripped of location metadata; SVG files are rebuilt from a strict allow list."
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:142
-msgid "Designs are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data)."
+msgid "Every admin action checks a nonce and a Visuaro capability; every database query uses prepared statements."
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:143
+msgid "Designs are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data)."
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:144
 msgid "Designer statistics are anonymous and stay in your database."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:150
+#: src/Admin/Docs/Documentation.php:151
 msgid "External services"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:152
+#: src/Admin/Docs/Documentation.php:153
 msgid "Visuaro works without any external service. One optional feature contacts a third party, and only when you use it:"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:155
+#: src/Admin/Docs/Documentation.php:156
 #: src/Admin/Settings/SettingsSchema.php:287
 msgid "Google Fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:155
+#: src/Admin/Docs/Documentation.php:156
 msgid "When you add Google Fonts (Visuaro, Fonts or Settings, Fonts), your server downloads the font files from fonts.googleapis.com and fonts.gstatic.com once. No visitor data is sent; visitors load the fonts from your site. Terms: https://developers.google.com/terms, privacy: https://policies.google.com/privacy."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:162
+#: src/Admin/Docs/Documentation.php:163
 msgid "Troubleshooting"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:166
+#: src/Admin/Docs/Documentation.php:167
 msgid "The Customize button does not appear"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:166
+#: src/Admin/Docs/Documentation.php:167
 msgid "Tick \"Enable designer\" in the product's Designer tab and choose a template. Visuaro, Status and tools shows whether everything required is in place."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:167
+#: src/Admin/Docs/Documentation.php:168
 msgid "No print files on an order"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:167
+#: src/Admin/Docs/Documentation.php:168
 msgid "Files are made when the order reaches a status listed in Settings, Print output. For other orders click Generate in Visuaro, Production queue."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:168
+#: src/Admin/Docs/Documentation.php:169
 msgid "A row shows a memory note"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:168
+#: src/Admin/Docs/Documentation.php:169
 msgid "Very large print areas at high DPI need server memory. Raise WP_MAX_MEMORY_LIMIT (512M is comfortable) or lower the area's DPI, then click Generate."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:169
+#: src/Admin/Docs/Documentation.php:170
 msgid "Text prints in a different font"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:169
+#: src/Admin/Docs/Documentation.php:170
 msgid "The font has no TrueType file on the server. Add it under Visuaro, Fonts (Google Fonts or upload a TTF with the same family name)."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:170
+#: src/Admin/Docs/Documentation.php:171
 msgid "Uploads are rejected"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:170
+#: src/Admin/Docs/Documentation.php:171
 msgid "Check Settings, Uploads and privacy for the allowed types and size. Renamed files are refused on purpose because the type is read from the content."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:171
+#: src/Admin/Docs/Documentation.php:172
 msgid "The print area does not sit where I drew it"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:171
+#: src/Admin/Docs/Documentation.php:172
 msgid "Check which template the product uses. In the template, use \"Fit box to size\" when the box shape differs from the width and height in millimetres, then save."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:172
+#: src/Admin/Docs/Documentation.php:173
 msgid "A cached page shows an old design"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:172
+#: src/Admin/Docs/Documentation.php:173
 msgid "Turn on Settings, Advanced, Page cache exclusions, or exclude URLs containing visuaro_ from your page cache."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:179
+#: src/Admin/Docs/Documentation.php:180
 msgid "Developers"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:181
+#: src/Admin/Docs/Documentation.php:182
 msgid "Visuaro exposes actions and filters prefixed visuaro/ (for example visuaro/render/print_files_generated, visuaro/pricing/breakdown, visuaro/render/writers and visuaro/settings/sections), a REST API under visuaro/v1 and WP-CLI commands under \"wp visuaro\" (doctor, migrate, cache, template, render, purge)."
 msgstr ""
 
@@ -578,6 +582,92 @@ msgstr ""
 #: src/Admin/Screens/ProductionQueueScreen.php:27
 #: templates/admin/order-item-panel.php:40
 msgid "Production queue"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:64
+msgid "All"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:65
+msgid "Pending"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:66
+msgid "Ready"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:67
+msgid "Partial"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:68
+msgid "In production"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:69
+msgid "Completed"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:70
+msgid "On hold"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:71
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:72
+msgid "Cancelled"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:89
+msgid "Queue ID"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:90
+#: templates/admin/production-queue.php:43
+msgid "Order"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:91
+msgid "Order date"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:92
+msgid "Order status"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:93
+#: templates/admin/production-queue.php:43
+msgid "Customer"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:94
+#: src/Privacy/PrivacyHandlers.php:83
+#: src/Frontend/Block/index.js:7
+msgid "Product"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:95
+msgid "Quantity"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:96
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:227
+msgid "Design"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:97
+msgid "Production status"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:98
+#: templates/admin/production-queue.php:43
+msgid "Print files"
+msgstr ""
+
+#: src/Admin/Screens/ProductionQueueScreen.php:99
+msgid "Notes"
 msgstr ""
 
 #: src/Admin/Screens/SettingsScreen.php:33
@@ -1235,6 +1325,7 @@ msgstr ""
 
 #: src/Application/Service/AssetService.php:105
 #: src/Application/Service/AssetService.php:122
+#: src/Application/Service/TemplateMediaService.php:365
 msgid "The image file is corrupt or contains unexpected data."
 msgstr ""
 
@@ -1273,60 +1364,60 @@ msgid "Nothing to print: none of the design's views has a print area on this pro
 msgstr ""
 
 #: src/Application/Service/PrintFileService.php:222
-msgid "The file could not be saved. Check that the uploads folder (wp-content/uploads/visuaro) is writable by the web server."
+msgid "The file could not be saved. Check that the uploads folder (wp-content/uploads/visuaro-product-designer-for-woocommerce) is writable by the web server."
 msgstr ""
 
 #: src/Application/Service/StickerLibrary.php:95
 msgid "Sticker not found."
 msgstr ""
 
-#: src/Application/Service/TemplateMediaService.php:69
+#: src/Application/Service/TemplateMediaService.php:70
 msgid "Give the template a name."
 msgstr ""
 
-#: src/Application/Service/TemplateMediaService.php:156
-#: src/Application/Service/TemplateMediaService.php:214
-#: src/Application/Service/TemplateMediaService.php:247
-#: src/Application/Service/TemplateMediaService.php:303
-#: src/Rest/Controllers/TemplateController.php:123
-#: src/Rest/Controllers/TemplateController.php:229
+#: src/Application/Service/TemplateMediaService.php:157
+#: src/Application/Service/TemplateMediaService.php:215
+#: src/Application/Service/TemplateMediaService.php:248
+#: src/Application/Service/TemplateMediaService.php:304
+#: src/Rest/Controllers/TemplateController.php:121
+#: src/Rest/Controllers/TemplateController.php:227
 msgid "Template not found."
 msgstr ""
 
-#: src/Application/Service/TemplateMediaService.php:160
-#: src/Application/Service/TemplateMediaService.php:363
+#: src/Application/Service/TemplateMediaService.php:161
+#: src/Application/Service/TemplateMediaService.php:372
 msgid "The image could not be stored."
 msgstr ""
 
 #. translators: %s: template name
-#: src/Application/Service/TemplateMediaService.php:307
+#: src/Application/Service/TemplateMediaService.php:308
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: src/Application/Service/TemplateMediaService.php:341
+#: src/Application/Service/TemplateMediaService.php:342
 msgid "The file content does not match an image type."
 msgstr ""
 
 #. translators: %s: file format such as TIFF
-#: src/Application/Service/TemplateMediaService.php:355
+#: src/Application/Service/TemplateMediaService.php:356
 #, php-format
 msgid "Browsers cannot show %s product photos and this server cannot convert them. Save the photo as JPEG, PNG or WebP and upload it again."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:88
+#: src/Application/Service/TemplateService.php:89
 msgid "The manifest needs an id and a name."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:126
+#: src/Application/Service/TemplateService.php:127
 msgid "The template could not be saved."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:189
+#: src/Application/Service/TemplateService.php:190
 msgid "The archive has no manifest.json at its root."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:194
+#: src/Application/Service/TemplateService.php:195
 msgid "manifest.json is not valid JSON."
 msgstr ""
 
@@ -1425,7 +1516,7 @@ msgid "Writable"
 msgstr ""
 
 #: src/Boot/Requirements.php:104
-msgid "Not writable by the web server: uploads, previews and print files cannot be saved. Fix the permissions of wp-content/uploads/visuaro."
+msgid "Not writable by the web server: uploads, previews and print files cannot be saved. Fix the permissions of wp-content/uploads/visuaro-product-designer-for-woocommerce."
 msgstr ""
 
 #: src/Boot/Requirements.php:108
@@ -2376,7 +2467,7 @@ msgid "Object"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:133
-#: templates/admin/production-queue.php:59
+#: templates/admin/production-queue.php:55
 msgid "Select"
 msgstr ""
 
@@ -2532,7 +2623,7 @@ msgid "Search fonts"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:176
-#: templates/admin/production-queue.php:47
+#: templates/admin/production-queue.php:43
 msgid "Select all"
 msgstr ""
 
@@ -2827,39 +2918,35 @@ msgstr ""
 msgid "Designer"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:85
 #: src/Integrations/WooCommerce/Cart/CartIntegration.php:86
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:246
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:87
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:248
 #: src/Integrations/WooCommerce/Order/OrderIntegration.php:221
 #: templates/editor/mount.php:32
 msgid "Your design"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:102
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:103
 msgid "Please customize this product before adding it to the cart."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:109
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:110
 msgid "The design could not be found. Please open the designer and try again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:113
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:114
 msgid "The design changed since it was last saved. Please save it again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:135
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:136
 msgid "The design has problems that must be fixed before ordering. Open the designer to review them."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:226
-msgid "Design"
-msgstr ""
-
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:232
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:233
 msgid "(one time)"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:267
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:269
 msgid "Edit design"
 msgstr ""
 
@@ -2910,14 +2997,9 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: src/Privacy/PrivacyHandlers.php:83
-#: src/Frontend/Block/index.js:7
-msgid "Product"
-msgstr ""
-
 #: src/Privacy/PrivacyHandlers.php:87
 #: templates/admin/dashboard.php:46
-#: templates/admin/production-queue.php:47
+#: templates/admin/production-queue.php:43
 #: templates/admin/status.php:53
 msgid "Status"
 msgstr ""
@@ -2930,28 +3012,32 @@ msgstr ""
 msgid "Designs attached to orders were kept for order fulfilment records."
 msgstr ""
 
-#: src/Rest/AbstractController.php:64
+#: src/Rest/AbstractController.php:65
 msgid "Your session expired. Reload the page and try again."
 msgstr ""
 
-#: src/Rest/AbstractController.php:84
+#: src/Rest/AbstractController.php:151
+msgid "Changes are only accepted from the WordPress dashboard. Reload the page and try again."
+msgstr ""
+
+#: src/Rest/AbstractController.php:160
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: src/Rest/Controllers/AdminController.php:79
-#: src/Rest/Controllers/AdminController.php:132
+#: src/Rest/Controllers/AdminController.php:77
+#: src/Rest/Controllers/AdminController.php:130
 msgid "Order design not found."
 msgstr ""
 
-#: src/Rest/Controllers/AdminController.php:115
+#: src/Rest/Controllers/AdminController.php:113
 msgid "Job not found."
 msgstr ""
 
-#: src/Rest/Controllers/AssetController.php:83
+#: src/Rest/Controllers/AssetController.php:81
 msgid "No file was uploaded."
 msgstr ""
 
-#: src/Rest/Controllers/AssetController.php:105
+#: src/Rest/Controllers/AssetController.php:103
 msgid "Asset not found."
 msgstr ""
 
@@ -2960,45 +3046,45 @@ msgid "Product not found."
 msgstr ""
 
 #: src/Rest/Controllers/ConfigController.php:49
-#: src/Rest/Controllers/DesignController.php:136
-#: src/Rest/Controllers/QuoteController.php:114
+#: src/Rest/Controllers/DesignController.php:135
+#: src/Rest/Controllers/QuoteController.php:113
 msgid "This product cannot be customized."
 msgstr ""
 
-#: src/Rest/Controllers/DesignController.php:129
-#: src/Rest/Controllers/QuoteController.php:109
+#: src/Rest/Controllers/DesignController.php:128
+#: src/Rest/Controllers/QuoteController.php:108
 msgid "The design document is missing."
 msgstr ""
 
-#: src/Rest/Controllers/TemplateController.php:175
+#: src/Rest/Controllers/TemplateController.php:173
 msgid "Send a JSON body."
 msgstr ""
 
-#: src/Rest/Controllers/TemplateController.php:193
+#: src/Rest/Controllers/TemplateController.php:191
 msgid "Attach an image file."
 msgstr ""
 
-#: src/Rest/Controllers/TemplateController.php:216
+#: src/Rest/Controllers/TemplateController.php:214
 msgid "Invalid print area list."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:53
+#: src/Security/Validator/UploadValidator.php:70
 msgid "The file is larger than the server allows (upload_max_filesize and post_max_size in PHP settings)."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:56
+#: src/Security/Validator/UploadValidator.php:73
 msgid "No file was chosen."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:59
+#: src/Security/Validator/UploadValidator.php:76
 msgid "The upload was interrupted. Please try again."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:63
+#: src/Security/Validator/UploadValidator.php:80
 msgid "The server could not store the upload (missing or read only temporary folder)."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:66
+#: src/Security/Validator/UploadValidator.php:83
 msgid "The upload failed. Please try again."
 msgstr ""
 
@@ -3256,75 +3342,35 @@ msgstr ""
 msgid "Per square cm covered"
 msgstr ""
 
-#: templates/admin/production-queue.php:15
-msgid "All"
+#: templates/admin/production-queue.php:25
+msgid "Export these rows to CSV"
 msgstr ""
 
-#: templates/admin/production-queue.php:16
-msgid "Pending"
+#: templates/admin/production-queue.php:25
+msgid "Export to CSV"
 msgstr ""
 
-#: templates/admin/production-queue.php:17
-msgid "Ready"
-msgstr ""
-
-#: templates/admin/production-queue.php:18
-msgid "Partial"
-msgstr ""
-
-#: templates/admin/production-queue.php:19
-msgid "In production"
-msgstr ""
-
-#: templates/admin/production-queue.php:20
-msgid "Completed"
-msgstr ""
-
-#: templates/admin/production-queue.php:21
-msgid "On hold"
-msgstr ""
-
-#: templates/admin/production-queue.php:22
-msgid "Failed"
-msgstr ""
-
-#: templates/admin/production-queue.php:23
-msgid "Cancelled"
-msgstr ""
-
-#: templates/admin/production-queue.php:31
+#: templates/admin/production-queue.php:27
 msgid "Print files are created automatically when an order becomes Processing or Completed (change this in Settings). Click Generate to create them now, then download each file from the Print files column."
 msgstr ""
 
-#: templates/admin/production-queue.php:34
+#: templates/admin/production-queue.php:30
 msgid "Generate print files for selected"
 msgstr ""
 
-#: templates/admin/production-queue.php:47
-msgid "Order"
-msgstr ""
-
-#: templates/admin/production-queue.php:47
-msgid "Customer"
-msgstr ""
-
-#: templates/admin/production-queue.php:47
-msgid "Print files"
-msgstr ""
-
-#: templates/admin/production-queue.php:52
+#: templates/admin/production-queue.php:48
 msgid "Nothing in the queue."
 msgstr ""
 
-#: templates/admin/production-queue.php:94
+#: templates/admin/production-queue.php:90
 msgid "Not generated yet."
 msgstr ""
 
-#: templates/admin/production-queue.php:107
+#: templates/admin/production-queue.php:103
 msgid "Generate"
 msgstr ""
 
-#: templates/admin/production-queue.php:107
+#: templates/admin/production-queue.php:103
 msgid "Regenerate"
 msgstr ""
 

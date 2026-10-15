@@ -12,6 +12,8 @@ namespace Visuaro\ProductDesigner\Infrastructure\Render\Pdf;
 use Visuaro\ProductDesigner\Infrastructure\Font\TtfParser;
 use Visuaro\ProductDesigner\Infrastructure\Font\TtfSubsetter;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Embeds fonts as CIDFontType2 with Identity-H encoding, so any Unicode
  * text (Latin, Cyrillic, CJK, emoji outlines) stays live and searchable.

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Security\Sanitizer;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Stored names are always random; this only keeps a display friendly
  * original name for the UI, free of path separators and control characters.

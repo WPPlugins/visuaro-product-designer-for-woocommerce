@@ -40,7 +40,7 @@ final class UpgradeBanner {
 		if ( 'visuaro' !== $page && 0 !== strpos( $page, 'visuaro-' ) ) {
 			return false;
 		}
-		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return false;
 		}
 		$dismissed = (int) get_user_meta( get_current_user_id(), self::META, true );
@@ -86,7 +86,7 @@ final class UpgradeBanner {
 
 	/** Remembers that this user dismissed the banner, then goes back. */
 	public function dismiss(): void {
-		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do that.', 'visuaro-product-designer-for-woocommerce' ), 403 );
 		}
 		check_admin_referer( self::ACTION );

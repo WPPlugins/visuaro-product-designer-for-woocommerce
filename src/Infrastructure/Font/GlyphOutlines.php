@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Font;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Converts glyf table glyphs (simple and composite) to SVG path data in
  * font units, with quadratic curves. Used to outline text for cut files,

@@ -10,6 +10,9 @@ declare(strict_types=1);
 namespace Visuaro\ProductDesigner\Domain\Design;
 
 use Visuaro\ProductDesigner\Support\Arr;
+
+defined( 'ABSPATH' ) || exit;
+
 /**
  * The hash is what the cart, the order and the render cache key on. It is
  * computed over a canonical (key sorted) JSON encoding, so two documents with

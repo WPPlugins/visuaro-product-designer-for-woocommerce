@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Transform;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Layers store x, y (top left), width, height, rotation (degrees, around the
  * center) and optional scaleX / scaleY. This helper returns the world space

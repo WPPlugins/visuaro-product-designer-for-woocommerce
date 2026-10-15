@@ -13,6 +13,8 @@ use Visuaro\ProductDesigner\Domain\Design\DesignDocument;
 use Visuaro\ProductDesigner\Domain\Transform\LayerBounds;
 use Visuaro\ProductDesigner\Support\Units;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Computed server side from the document, never sent by the client, so the
  * pricing rules can never be gamed by editing a request.

@@ -12,6 +12,8 @@ namespace Visuaro\ProductDesigner\Security\Sanitizer;
 use Visuaro\ProductDesigner\Support\Result;
 use ZipArchive;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Checks a template archive before extraction: entry count, uncompressed
  * size, compression ratio (zip bombs), path traversal and allowed extensions.

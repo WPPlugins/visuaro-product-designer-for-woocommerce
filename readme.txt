@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ Everything is explained inside the plugin: every setting has a short description
 * Vector PDF print files with live text and embedded TrueType fonts, plus SVG and transparent PNG at the target DPI.
 * Print method profiles (DTG, DTF, sublimation, screen print, vinyl, embroidery, UV, laser, CNC, offset, wide format, digital) that drive the print check.
 * Design surcharges: a customization fee, and charges per print area, text, image, upload or square centimetre, each with free allowances, set store wide or per product.
-* A production queue with previews, downloads, status tracking, bulk generation and regeneration.
+* A production queue with previews, downloads, status tracking, bulk generation, regeneration and CSV export.
 * A "Print files ready" WooCommerce email with signed download links, and optional attachments.
 * Print files are only served through signed, expiring links; no private file has a guessable URL.
 * Fonts: upload TrueType fonts or import Google Fonts once; they are then served from your own site.
@@ -93,6 +93,7 @@ Free on WordPress.org:
 * [Kitero - Product Configurator for WooCommerce](https://wordpress.org/plugins/kitero-product-configurator-for-woocommerce/) - Build composite products and kits.
 * [Plusero - Extra Fees for WooCommerce](https://wordpress.org/plugins/plusero-extra-fees-for-woocommerce/) - Add conditional checkout fees and surcharges.
 * [Inputo - Name Your Price for WooCommerce](https://wordpress.org/plugins/inputo-name-your-price-for-woocommerce/) - Let customers choose what they pay.
+* [Mercenza - B2B for WooCommerce](https://wordpress.org/plugins/mercenza-b2b-for-woocommerce/) - Sell wholesale with customer groups, wholesale prices and trade accounts.
 * [Christmas Snow - Festive Snowfall Effect](https://wordpress.org/plugins/christmas-snow-festive-snowfall-effect/) - Add a lightweight snowfall effect to any site.
 
 Pro plugins at [propluginslab.io](https://propluginslab.io/product-category/pro-plugins/):
@@ -106,6 +107,8 @@ Pro plugins at [propluginslab.io](https://propluginslab.io/product-category/pro-
 * [Kitero Pro](https://propluginslab.io/shop/plugins/pro-plugins/kitero-product-configurator-for-woocommerce/)
 * [Plusero Pro](https://propluginslab.io/shop/plugins/pro-plugins/plusero-extra-fees-for-woocommerce/)
 * [Inputo Pro](https://propluginslab.io/shop/plugins/pro-plugins/inputo-name-your-price-for-woocommerce/)
+* [Mercenza Pro](https://propluginslab.io/shop/plugins/pro-plugins/mercenza-b2b-for-woocommerce/)
+* [Visuaro Pro](https://propluginslab.io/shop/plugins/pro-plugins/visuaro-product-designer-for-woocommerce/)
 * [Back In Stock Notifier Add-ons](https://propluginslab.io/product-category/back-in-stock-notifier/) - 26 add-ons incl. Mailchimp, Klaviyo, Twilio SMS, WPML, or all of them in the [Bundle](https://propluginslab.io/shop/add-ons/back-in-stock-notifier/bundle-add-ons/).
 
 == Installation ==
@@ -173,11 +176,22 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
-= 1.0.0 on 13th October 2026 =
+= 1.1.0 - 2026-10-15 =
+* New: Export the production queue to CSV (Visuaro, Production queue, "Export to CSV"). The file lists order, date, customer, product, quantity, design, production status and print files, and follows the status filter you have selected.
+* Security hardening: changes through the REST API to templates, clipart and the production queue are accepted only from a logged in dashboard session; every route checks its capability in a named permission method.
+* Security hardening: uploaded file names must carry an allowed extension, product photos and imported template images have their metadata removed, and template ZIP imports read only the files that passed the size check.
+* Change: files are now stored in wp-content/uploads/visuaro-product-designer-for-woocommerce. The previous uploads/visuaro folder is moved there automatically on first use, so existing designs, uploads and print files keep working.
+* Improvement: every PHP file refuses direct access, and the upgrade notice is shown only to users who can manage plugins.
+* Tested with WordPress 7.1.3 and WooCommerce 11.2.1.
+
+= 1.0.0 - 2026-10-13 =
 * First release.
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a CSV export of the production queue and security hardening. The uploads folder moves to uploads/visuaro-product-designer-for-woocommerce automatically.
 
 = 1.0.0 =
 First release.

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Font;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Produces a subset that keeps the original glyph ids (so Identity-H text
  * strings stay valid) but zeroes every unused glyph's outline. The glyf table

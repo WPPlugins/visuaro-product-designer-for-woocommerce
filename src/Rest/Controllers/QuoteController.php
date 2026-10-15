@@ -24,20 +24,19 @@ defined( 'ABSPATH' ) || exit;
 final class QuoteController extends AbstractController {
 
 	public function registerRoutes(): void {
-		$editor = array( $this, 'editorPermission' );
 		$args   = array(
 			'product_id'   => $this->intArg( true, 1 ),
 			'variation_id' => $this->intArg( false ),
 			'quantity'     => $this->intArg( false, 1 ),
 			'document'     => array( 'required' => true ),
 		);
-		$this->route( '/pricing/quote', 'POST', array( $this, 'quote' ), $editor, $args );
-		$this->route( '/preflight', 'POST', array( $this, 'preflight' ), $editor, $args );
+		$this->route( '/pricing/quote', 'POST', array( $this, 'quote' ), array( $this, 'editorPermission' ), $args );
+		$this->route( '/preflight', 'POST', array( $this, 'preflight' ), array( $this, 'editorPermission' ), $args );
 		$this->route(
 			'/events',
 			'POST',
 			array( $this, 'event' ),
-			$editor,
+			array( $this, 'editorPermission' ),
 			array(
 				'event'      => array(
 					'required' => true,

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Transform;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Parses SVG "d" attributes into absolute segments of only four kinds
  * (move, line, cubic, close). Quadratics are elevated to cubics and arcs

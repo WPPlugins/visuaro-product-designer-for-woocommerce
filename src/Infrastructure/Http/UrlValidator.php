@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Infrastructure\Http;
 
 use Visuaro\ProductDesigner\Support\Result;
 
+defined( 'ABSPATH' ) || exit;
+
 final class UrlValidator {
 
 	/**

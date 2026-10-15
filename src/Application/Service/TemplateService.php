@@ -11,6 +11,7 @@ namespace Visuaro\ProductDesigner\Application\Service;
 
 use Visuaro\ProductDesigner\Database\Repositories\PrintAreaRepository;
 use Visuaro\ProductDesigner\Database\Repositories\TemplateRepository;
+use Visuaro\ProductDesigner\Infrastructure\Image\MetadataStripper;
 use Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager;
 use Visuaro\ProductDesigner\Security\Audit\AuditLogger;
 use Visuaro\ProductDesigner\Security\Sanitizer\SvgSanitizer;
@@ -193,13 +194,19 @@ final class TemplateService {
 			$zip->close();
 			return Result::fail( 'invalid_manifest', __( 'manifest.json is not valid JSON.', 'visuaro-product-designer-for-woocommerce' ) );
 		}
-		$driver = $this->storage->driver();
-		$layers = is_array( $manifest['layers'] ?? null ) ? $manifest['layers'] : array();
+		$driver   = $this->storage->driver();
+		$stripper = new MetadataStripper();
+		// Only entries the inspector checked (allowed type, counted in the size limit) are read.
+		$checked = array_flip( (array) $inspected->value() );
+		$layers  = is_array( $manifest['layers'] ?? null ) ? $manifest['layers'] : array();
 		foreach ( $layers as $index => $layer ) {
 			if ( ! is_array( $layer ) || empty( $layer['src'] ) ) {
 				continue;
 			}
 			$entry = (string) $layer['src'];
+			if ( ! isset( $checked[ $entry ] ) ) {
+				continue;
+			}
 			$bytes = $zip->getFromName( $entry );
 			if ( false === $bytes ) {
 				continue;
@@ -217,6 +224,12 @@ final class TemplateService {
 				$bytes = (string) $clean->value();
 			} elseif ( ! in_array( $mime, array( 'image/png', 'image/jpeg', 'image/webp' ), true ) ) {
 				continue;
+			} else {
+				// Public files: drop EXIF, GPS and text metadata and anything after the image data.
+				$bytes = $stripper->strip( $bytes, (string) $mime );
+				if ( null === $bytes ) {
+					continue;
+				}
 			}
 			$key = $this->storage->newKey( 'public', \Visuaro\ProductDesigner\Security\Sanitizer\FilenameSanitizer::extensionFor( (string) $mime ), 'mockups' );
 			if ( $driver->put( $key, $bytes ) ) {

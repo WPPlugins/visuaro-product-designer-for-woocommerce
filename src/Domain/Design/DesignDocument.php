@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Design;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Read only accessor over a validated design document array.
  *

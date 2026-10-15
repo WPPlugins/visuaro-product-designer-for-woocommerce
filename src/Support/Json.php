@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Support;
 
 use JsonException;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Json {
 
 	/** Depth cap protects against deeply nested payloads exhausting the stack. */

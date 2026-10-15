@@ -18,7 +18,6 @@ use Visuaro\ProductDesigner\Database\Repositories\JobRepository;
 use Visuaro\ProductDesigner\Infrastructure\Queue\Queue;
 use Visuaro\ProductDesigner\Rest\AbstractController;
 use Visuaro\ProductDesigner\Security\Audit\AuditLogger;
-use Visuaro\ProductDesigner\Security\Policy\CapabilityMap;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -27,13 +26,12 @@ defined( 'ABSPATH' ) || exit;
 final class AdminController extends AbstractController {
 
 	public function registerRoutes(): void {
-		$production = $this->capability( CapabilityMap::MANAGE_PRODUCTION );
-		$this->route( '/production/(?P<id>\d+)/regenerate', 'POST', array( $this, 'regenerate' ), $production, array( 'id' => $this->intArg( true, 1 ) ) );
+		$this->route( '/production/(?P<id>\d+)/regenerate', 'POST', array( $this, 'regenerate' ), array( $this, 'canManageProduction' ), array( 'id' => $this->intArg( true, 1 ) ) );
 		$this->route(
 			'/production/(?P<id>\d+)/status',
 			'POST',
 			array( $this, 'status' ),
-			$production,
+			array( $this, 'canManageProduction' ),
 			array(
 				'id'     => $this->intArg( true, 1 ),
 				'status' => array(
@@ -47,14 +45,14 @@ final class AdminController extends AbstractController {
 			'/production/(?P<id>\d+)',
 			'GET',
 			array( $this, 'show' ),
-			$production,
+			array( $this, 'canManageProduction' ),
 			array(
 				'id'  => $this->intArg( true, 1 ),
 				'job' => $this->intArg( false, 1 ),
 			)
 		);
-		$this->route( '/production/jobs/(?P<job>\d+)/run', 'POST', array( $this, 'runJob' ), $production, array( 'job' => $this->intArg( true, 1 ) ) );
-		$this->route( '/analytics', 'GET', array( $this, 'analytics' ), $this->capability( CapabilityMap::VIEW_ANALYTICS ), array( 'days' => $this->intArg( false, 1 ) ) );
+		$this->route( '/production/jobs/(?P<job>\d+)/run', 'POST', array( $this, 'runJob' ), array( $this, 'canManageProduction' ), array( 'job' => $this->intArg( true, 1 ) ) );
+		$this->route( '/analytics', 'GET', array( $this, 'analytics' ), array( $this, 'canViewAnalytics' ), array( 'days' => $this->intArg( false, 1 ) ) );
 	}
 
 	public function regenerate( WP_REST_Request $request ): WP_REST_Response {

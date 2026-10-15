@@ -13,6 +13,7 @@ use Visuaro\ProductDesigner\Database\Repositories\PrintAreaRepository;
 use Visuaro\ProductDesigner\Database\Repositories\TemplateRepository;
 use Visuaro\ProductDesigner\Domain\PrintArea\TemplatePresets;
 use Visuaro\ProductDesigner\Infrastructure\Image\ImageProcessor;
+use Visuaro\ProductDesigner\Infrastructure\Image\MetadataStripper;
 use Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager;
 use Visuaro\ProductDesigner\Security\Audit\AuditLogger;
 use Visuaro\ProductDesigner\Security\Sanitizer\FilenameSanitizer;
@@ -357,6 +358,14 @@ final class TemplateMediaService {
 			}
 			$bytes = $png;
 			$mime  = 'image/png';
+		} else {
+			// Public files: drop EXIF, GPS and text metadata and anything after the image data.
+			$stripped = ( new MetadataStripper() )->strip( $bytes, $mime );
+			if ( null === $stripped ) {
+				$this->store_error = __( 'The image file is corrupt or contains unexpected data.', 'visuaro-product-designer-for-woocommerce' );
+				return null;
+			}
+			$bytes = $stripped;
 		}
 		$key = $this->storage->newKey( 'public', FilenameSanitizer::extensionFor( $mime ), 'mockups' );
 		if ( ! $this->storage->driver()->put( $key, $bytes ) ) {

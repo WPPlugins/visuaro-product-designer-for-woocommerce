@@ -219,7 +219,7 @@ final class PrintFileService {
 
 	/** Shown when a rendered print file cannot be written to storage. */
 	public static function notSavedMessage(): string {
-		return __( 'The file could not be saved. Check that the uploads folder (wp-content/uploads/visuaro) is writable by the web server.', 'visuaro-product-designer-for-woocommerce' );
+		return __( 'The file could not be saved. Check that the uploads folder (wp-content/uploads/visuaro-product-designer-for-woocommerce) is writable by the web server.', 'visuaro-product-designer-for-woocommerce' );
 	}
 
 	/**

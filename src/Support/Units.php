@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Support;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Document geometry is stored in PostScript points (1/72 inch). Every physical
  * conversion goes through here so rounding is consistent between the editor,

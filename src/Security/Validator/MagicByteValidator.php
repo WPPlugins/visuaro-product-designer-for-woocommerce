@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Security\Validator;
 
 use Visuaro\ProductDesigner\Support\LocalFile;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Detects the real file type from leading bytes (and a fileinfo cross check),
  * never from the extension or the client supplied Content-Type.

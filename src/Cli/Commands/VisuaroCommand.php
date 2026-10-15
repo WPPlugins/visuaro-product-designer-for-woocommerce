@@ -133,7 +133,7 @@ final class VisuaroCommand {
 
 	/**
 	 * Renders a design to a print file in the Visuaro exports folder
-	 * (uploads/visuaro/private/exports, protected from direct access).
+	 * (uploads/visuaro-product-designer-for-woocommerce/private/exports, protected from direct access).
 	 *
 	 * ## OPTIONS
 	 *

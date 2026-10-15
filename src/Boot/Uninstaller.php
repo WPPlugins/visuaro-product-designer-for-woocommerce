@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Visuaro\ProductDesigner\Boot;
 
 use Visuaro\ProductDesigner\Database\Schema\SchemaDefinition;
+use Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver;
 use Visuaro\ProductDesigner\Security\Policy\RoleInstaller;
 
 defined( 'ABSPATH' ) || exit;
@@ -66,10 +67,13 @@ final class Uninstaller {
 		delete_metadata( 'user', 0, 'visuaro_upgrade_banner_dismissed', '', true );
 		( new RoleInstaller() )->remove();
 
+		// The uploads folder named after the slug, and the folder used before 1.1.0.
 		$upload = wp_get_upload_dir();
-		$dir    = trailingslashit( $upload['basedir'] ) . 'visuaro';
-		if ( is_dir( $dir ) ) {
-			self::deleteTree( $dir );
+		foreach ( array( LocalDriver::FOLDER, LocalDriver::LEGACY_FOLDER ) as $folder ) {
+			$dir = trailingslashit( $upload['basedir'] ) . $folder;
+			if ( is_dir( $dir ) ) {
+				self::deleteTree( $dir );
+			}
 		}
 		wp_cache_flush();
 	}
@@ -90,7 +94,7 @@ final class Uninstaller {
 				wp_delete_file( $path );
 			}
 		}
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir, WordPress.PHP.NoSilencedErrors.Discouraged -- Best effort removal of the plugin's own folder.
 		@rmdir( $dir );
 	}
 }

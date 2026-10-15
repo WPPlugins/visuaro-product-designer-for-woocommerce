@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Render\Pdf;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Manages the object table, the xref and streams. Higher level classes only
  * add objects and never deal with byte offsets.

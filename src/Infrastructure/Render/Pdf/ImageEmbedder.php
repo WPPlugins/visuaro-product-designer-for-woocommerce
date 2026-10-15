@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Render\Pdf;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * JPEG data is passed through untouched (DCTDecode), so the source is never
  * re-encoded. PNG and other formats are decoded once to raw RGB plus an alpha

@@ -23,13 +23,12 @@ defined( 'ABSPATH' ) || exit;
 final class DesignController extends AbstractController {
 
 	public function registerRoutes(): void {
-		$editor = array( $this, 'editorPermission' );
-		$this->route( '/designs', 'GET', array( $this, 'index' ), $editor );
-		$this->route( '/designs', 'POST', array( $this, 'save' ), $editor, $this->saveArgs() );
-		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})', 'GET', array( $this, 'show' ), $editor, array( 'uuid' => $this->uuidArg() ) );
-		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})', 'PUT', array( $this, 'save' ), $editor, array_merge( $this->saveArgs(), array( 'uuid' => $this->uuidArg() ) ) );
-		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})', 'DELETE', array( $this, 'delete' ), $editor, array( 'uuid' => $this->uuidArg() ) );
-		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})/duplicate', 'POST', array( $this, 'duplicate' ), $editor, array( 'uuid' => $this->uuidArg() ) );
+		$this->route( '/designs', 'GET', array( $this, 'index' ), array( $this, 'editorPermission' ) );
+		$this->route( '/designs', 'POST', array( $this, 'save' ), array( $this, 'editorPermission' ), $this->saveArgs() );
+		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})', 'GET', array( $this, 'show' ), array( $this, 'editorPermission' ), array( 'uuid' => $this->uuidArg() ) );
+		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})', 'PUT', array( $this, 'save' ), array( $this, 'editorPermission' ), array_merge( $this->saveArgs(), array( 'uuid' => $this->uuidArg() ) ) );
+		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})', 'DELETE', array( $this, 'delete' ), array( $this, 'editorPermission' ), array( 'uuid' => $this->uuidArg() ) );
+		$this->route( '/designs/(?P<uuid>[0-9a-fA-F-]{36})/duplicate', 'POST', array( $this, 'duplicate' ), array( $this, 'editorPermission' ), array( 'uuid' => $this->uuidArg() ) );
 	}
 
 	/** @return array<string, mixed> */

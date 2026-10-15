@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Security\Audit;
 
+defined( 'ABSPATH' ) || exit;
+
 final class DiffBuilder {
 
 	/** @var list<string> Keys whose values are never logged. */

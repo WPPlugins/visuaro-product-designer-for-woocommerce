@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Support;
 
 use InvalidArgumentException;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Assert {
 
 	public static function that( bool $condition, string $message ): void {

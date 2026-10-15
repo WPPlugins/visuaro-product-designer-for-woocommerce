@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Generator;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Code128Encoder {
 
 	/** @var list<string> Bar widths per symbol value 0..106. */

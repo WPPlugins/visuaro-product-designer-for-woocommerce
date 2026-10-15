@@ -12,6 +12,8 @@ namespace Visuaro\ProductDesigner\Security\Validator;
 use Visuaro\ProductDesigner\Support\LocalFile;
 use Visuaro\ProductDesigner\Support\Result;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Validates a customer or merchant upload end to end: PHP upload status,
  * size limit, real content type, allowlisted purpose and image dimensions.
@@ -29,6 +31,21 @@ final class UploadValidator {
 		'mockup'   => array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif', 'image/tiff', 'image/heic' ),
 		'profile'  => array( 'application/octet-stream' ),
 		'pdf'      => array( 'application/pdf' ),
+	);
+	/**
+	 * File name extensions accepted per purpose. The stored file always gets a
+	 * random name and the extension of its detected content; this only refuses
+	 * names that claim a type the purpose never accepts (for example .php).
+	 *
+	 * @var array<string, list<string>>
+	 */
+	private const EXTENSIONS = array(
+		'image'    => array( 'jpg', 'jpeg', 'jpe', 'jfif', 'png', 'gif', 'webp', 'svg', 'avif', 'tif', 'tiff', 'heic', 'heif' ),
+		'font'     => array( 'ttf', 'otf', 'woff', 'woff2' ),
+		'template' => array( 'zip' ),
+		'mockup'   => array( 'jpg', 'jpeg', 'jpe', 'jfif', 'png', 'gif', 'webp', 'svg', 'avif', 'tif', 'tiff', 'heic', 'heif' ),
+		'profile'  => array( 'icc', 'icm' ),
+		'pdf'      => array( 'pdf' ),
 	);
 
 	public function __construct( MagicByteValidator $magic, DimensionValidator $dimensions, int $max_bytes ) {
@@ -71,6 +88,9 @@ final class UploadValidator {
 		$path = (string) ( $file['tmp_name'] ?? '' );
 		if ( '' === $path || ! is_uploaded_file( $path ) ) {
 			return Result::fail( 'upload_error', 'Invalid upload.' );
+		}
+		if ( ! self::allowedName( (string) ( $file['name'] ?? '' ), $purpose ) ) {
+			return Result::fail( 'file_type_not_allowed', 'This file type is not allowed.' );
 		}
 		$size = (int) filesize( $path );
 		if ( $size <= 0 || $size > $this->max_bytes ) {
@@ -139,6 +159,26 @@ final class UploadValidator {
 				'name'   => $name,
 			)
 		);
+	}
+
+	/**
+	 * Whether a client supplied file name is acceptable for the purpose: every
+	 * extension in the name (so "photo.php.png" is refused) must be on the
+	 * purpose's allow list. A name without an extension (a browser blob) passes;
+	 * the content check decides.
+	 */
+	public static function allowedName( string $name, string $purpose ): bool {
+		$allowed = self::EXTENSIONS[ $purpose ] ?? array();
+		$base    = strtolower( basename( str_replace( '\\', '/', $name ) ) );
+		$parts   = explode( '.', trim( $base, '.' ) );
+		array_shift( $parts );
+		foreach ( $parts as $extension ) {
+			if ( '' !== $extension && ! in_array( $extension, $allowed, true ) && preg_match( '/^(php\d*|phtml|phar|pht|phps|cgi|pl|py|sh|asp|aspx|jsp|exe|js|html?|htaccess|svgz)$/', $extension ) ) {
+				return false;
+			}
+		}
+		$last = end( $parts );
+		return false === $last || '' === $last || in_array( $last, $allowed, true );
 	}
 
 	private function looksLikeIcc( string $path ): bool {

@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Security\Validator;
 
 use Visuaro\ProductDesigner\Support\Result;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Rejects decompression bombs before any decoder touches the file.
  */

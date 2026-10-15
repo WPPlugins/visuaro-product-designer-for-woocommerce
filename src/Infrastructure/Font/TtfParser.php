@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Font;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Reads the tables needed to embed a TrueType font in a PDF: unitsPerEm,
  * glyph advance widths, the cmap (format 4 and 12) and the bounding box.

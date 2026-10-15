@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Color;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Estimates the worst case total area coverage across a set of solid fills.
  * Rasters are sampled separately by the image processor.

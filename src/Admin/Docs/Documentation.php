@@ -112,6 +112,7 @@ final class Documentation {
 							__( 'The store receives the "Print files ready" email with secure links (WooCommerce, Settings, Emails, to change the recipient or switch it off).', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Click Generate (or Regenerate) to make files by hand, for example for an on hold order, or tick several rows and click "Generate print files for selected".', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Set each row\'s production status (Pending, Ready, In production, Completed, On hold, Cancelled) to track work. Changes are recorded in the audit log.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Click "Export to CSV" to download the queue as a spreadsheet (order, date, customer, product, quantity, design, production status and print files). When a status filter is selected, only those rows are exported.', 'visuaro-product-designer-for-woocommerce' ),
 						),
 					),
 					array( 'p' => __( 'Each file is made at the print area\'s true size: PDF with live text and embedded fonts, SVG for vector work and a transparent PNG at the target DPI. Direct to Film files are mirrored automatically.', 'visuaro-product-designer-for-woocommerce' ) ),
@@ -136,7 +137,7 @@ final class Documentation {
 				'blocks' => array(
 					array(
 						'list' => array(
-							__( 'Designs, uploads and print files are stored in wp-content/uploads/visuaro. Private files are never linked directly; they are served through signed, expiring links after a permission check.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Designs, uploads and print files are stored in wp-content/uploads/visuaro-product-designer-for-woocommerce. Private files are never linked directly; they are served through signed, expiring links after a permission check.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Uploads are identified by their content, size limited, rate limited and stripped of location metadata; SVG files are rebuilt from a strict allow list.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Every admin action checks a nonce and a Visuaro capability; every database query uses prepared statements.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Designs are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data).', 'visuaro-product-designer-for-woocommerce' ),

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Color;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Implementation of Sharma, Wu and Dalal (2005). A value under 1 is
  * imperceptible, 2 to 3 is visible side by side, above 5 is obviously different.

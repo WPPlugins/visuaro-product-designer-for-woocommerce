@@ -16,6 +16,8 @@ use Visuaro\ProductDesigner\Domain\PrintMethod\PrintMethodProfile;
 use Visuaro\ProductDesigner\Domain\Transform\LayerBounds;
 use Visuaro\ProductDesigner\Support\Units;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Runs every check against a document and produces a structured report.
  * The same checks run in the browser for live feedback; this server copy is

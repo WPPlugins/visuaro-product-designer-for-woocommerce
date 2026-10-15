@@ -75,6 +75,7 @@ final class CartIntegration {
 		if ( empty( $thumb ) ) {
 			return $images;
 		}
+		$thumb = \Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::currentUrl( (string) $thumb );
 		return array(
 			(object) array(
 				'id'        => 0,
@@ -243,6 +244,7 @@ final class CartIntegration {
 		if ( empty( $thumb ) ) {
 			return $html;
 		}
+		$thumb = \Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::currentUrl( (string) $thumb );
 		return sprintf( '<img src="%s" alt="%s" class="dsgn-cart-thumb" width="80" height="80" loading="lazy" style="object-fit:contain;background:#fff"/>', esc_url( (string) $thumb ), esc_attr__( 'Your design', 'visuaro-product-designer-for-woocommerce' ) );
 	}
 

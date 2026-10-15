@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Render;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Breaks a text layer into lines with the same rules as the editor: explicit
  * newlines, then greedy word wrap on the layer width. Width measurement is

@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Infrastructure\Queue;
 
 use Visuaro\ProductDesigner\Support\Result;
 
+defined( 'ABSPATH' ) || exit;
+
 interface JobHandler {
 
 	public function type(): string;

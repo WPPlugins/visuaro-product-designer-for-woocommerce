@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Image;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Removes EXIF, XMP, IPTC, GPS and text chunks by rewriting the container
  * (JPEG segments, PNG chunks) without touching the compressed pixel data,

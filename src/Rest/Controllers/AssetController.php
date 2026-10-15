@@ -13,7 +13,6 @@ use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Application\Service\AssetService;
 use Visuaro\ProductDesigner\Database\Repositories\AssetRepository;
 use Visuaro\ProductDesigner\Rest\AbstractController;
-use Visuaro\ProductDesigner\Security\Policy\CapabilityMap;
 use Visuaro\ProductDesigner\Security\Policy\DesignPolicy;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -23,15 +22,14 @@ defined( 'ABSPATH' ) || exit;
 final class AssetController extends AbstractController {
 
 	public function registerRoutes(): void {
-		$editor = array( $this, 'editorPermission' );
-		$this->route( '/assets', 'GET', array( $this, 'index' ), $editor );
-		$this->route( '/assets', 'POST', array( $this, 'upload' ), $editor );
-		$this->route( '/assets/(?P<uuid>[0-9a-fA-F-]{36})', 'DELETE', array( $this, 'delete' ), $editor, array( 'uuid' => $this->uuidArg() ) );
+		$this->route( '/assets', 'GET', array( $this, 'index' ), array( $this, 'editorPermission' ) );
+		$this->route( '/assets', 'POST', array( $this, 'upload' ), array( $this, 'editorPermission' ) );
+		$this->route( '/assets/(?P<uuid>[0-9a-fA-F-]{36})', 'DELETE', array( $this, 'delete' ), array( $this, 'editorPermission' ), array( 'uuid' => $this->uuidArg() ) );
 		$this->route(
 			'/stickers/(?P<id>[a-z0-9-]{1,40})',
 			'POST',
 			array( $this, 'sticker' ),
-			$editor,
+			array( $this, 'editorPermission' ),
 			array(
 				'id' => array(
 					'required' => true,
@@ -40,8 +38,8 @@ final class AssetController extends AbstractController {
 				),
 			)
 		);
-		$this->route( '/clipart', 'POST', array( $this, 'uploadClipart' ), $this->capability( CapabilityMap::MANAGE_ASSETS ) );
-		$this->route( '/clipart/(?P<uuid>[0-9a-fA-F-]{36})', 'DELETE', array( $this, 'deleteClipart' ), $this->capability( CapabilityMap::MANAGE_ASSETS ), array( 'uuid' => $this->uuidArg() ) );
+		$this->route( '/clipart', 'POST', array( $this, 'uploadClipart' ), array( $this, 'canManageAssets' ) );
+		$this->route( '/clipart/(?P<uuid>[0-9a-fA-F-]{36})', 'DELETE', array( $this, 'deleteClipart' ), array( $this, 'canManageAssets' ), array( 'uuid' => $this->uuidArg() ) );
 	}
 
 	public function index(): WP_REST_Response {

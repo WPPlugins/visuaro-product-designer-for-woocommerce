@@ -17,7 +17,6 @@ use Visuaro\ProductDesigner\Domain\PrintArea\PrintArea;
 use Visuaro\ProductDesigner\Domain\PrintArea\TemplatePresets;
 use Visuaro\ProductDesigner\Rest\AbstractController;
 use Visuaro\ProductDesigner\Security\Audit\AuditLogger;
-use Visuaro\ProductDesigner\Security\Policy\CapabilityMap;
 use Visuaro\ProductDesigner\Security\Validator\UploadValidator;
 use Visuaro\ProductDesigner\Support\Result;
 use WP_REST_Request;
@@ -28,9 +27,8 @@ defined( 'ABSPATH' ) || exit;
 final class TemplateController extends AbstractController {
 
 	public function registerRoutes(): void {
-		$manage = $this->capability( CapabilityMap::MANAGE_TEMPLATES );
-		$id     = array( 'id' => $this->intArg( true, 1 ) );
-		$view   = $id + array(
+		$id   = array( 'id' => $this->intArg( true, 1 ) );
+		$view = $id + array(
 			'view' => array(
 				'required' => true,
 				'type'     => 'string',
@@ -46,7 +44,7 @@ final class TemplateController extends AbstractController {
 			'/templates',
 			'GET',
 			array( $this, 'index' ),
-			$this->capability( CapabilityMap::MANAGE_PRODUCTS ),
+			array( $this, 'canManageProducts' ),
 			array(
 				'type' => array(
 					'type'    => 'string',
@@ -59,7 +57,7 @@ final class TemplateController extends AbstractController {
 			'/templates',
 			'POST',
 			array( $this, 'create' ),
-			$manage,
+			array( $this, 'canManageTemplates' ),
 			array(
 				'name'      => array(
 					'required' => true,
@@ -83,14 +81,14 @@ final class TemplateController extends AbstractController {
 				),
 			)
 		);
-		$this->route( '/templates/presets', 'GET', array( $this, 'presets' ), $manage );
-		$this->route( '/templates/(?P<id>\d+)', 'GET', array( $this, 'show' ), $manage, $id );
-		$this->route( '/templates/(?P<id>\d+)', 'PUT', array( $this, 'update' ), $manage, $id );
-		$this->route( '/templates/(?P<id>\d+)', 'DELETE', array( $this, 'delete' ), $manage, $id );
-		$this->route( '/templates/(?P<id>\d+)/duplicate', 'POST', array( $this, 'duplicate' ), $manage, $id );
-		$this->route( '/templates/(?P<id>\d+)/print-areas', 'POST', array( $this, 'savePrintAreas' ), $manage, $id + array( 'areas' => array( 'required' => true ) ) );
-		$this->route( '/templates/(?P<id>\d+)/views/(?P<view>[a-z0-9-]+)/image', 'POST', array( $this, 'setImage' ), $manage, $view );
-		$this->route( '/templates/(?P<id>\d+)/views/(?P<view>[a-z0-9-]+)/image', 'DELETE', array( $this, 'removeImage' ), $manage, $view );
+		$this->route( '/templates/presets', 'GET', array( $this, 'presets' ), array( $this, 'canManageTemplates' ) );
+		$this->route( '/templates/(?P<id>\d+)', 'GET', array( $this, 'show' ), array( $this, 'canManageTemplates' ), $id );
+		$this->route( '/templates/(?P<id>\d+)', 'PUT', array( $this, 'update' ), array( $this, 'canManageTemplates' ), $id );
+		$this->route( '/templates/(?P<id>\d+)', 'DELETE', array( $this, 'delete' ), array( $this, 'canManageTemplates' ), $id );
+		$this->route( '/templates/(?P<id>\d+)/duplicate', 'POST', array( $this, 'duplicate' ), array( $this, 'canManageTemplates' ), $id );
+		$this->route( '/templates/(?P<id>\d+)/print-areas', 'POST', array( $this, 'savePrintAreas' ), array( $this, 'canManageTemplates' ), $id + array( 'areas' => array( 'required' => true ) ) );
+		$this->route( '/templates/(?P<id>\d+)/views/(?P<view>[a-z0-9-]+)/image', 'POST', array( $this, 'setImage' ), array( $this, 'canManageTemplates' ), $view );
+		$this->route( '/templates/(?P<id>\d+)/views/(?P<view>[a-z0-9-]+)/image', 'DELETE', array( $this, 'removeImage' ), array( $this, 'canManageTemplates' ), $view );
 	}
 
 	public function index( WP_REST_Request $request ): WP_REST_Response {

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Support;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Uuid {
 
 	public static function v4(): string {

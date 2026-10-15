@@ -11,6 +11,8 @@ namespace Visuaro\ProductDesigner\Domain\PrintArea;
 
 use Visuaro\ProductDesigner\Support\Units;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * A printable region on one product view, described in real world units.
  * Bleed grows outward from the trim box, safe zone shrinks inward.

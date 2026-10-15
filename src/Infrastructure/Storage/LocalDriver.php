@@ -12,11 +12,24 @@ namespace Visuaro\ProductDesigner\Infrastructure\Storage;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Stores under wp-content/uploads/visuaro/. The "private" tree is denied
- * to web clients by .htaccess, web.config and an index.php; script execution
- * is disabled in the whole tree. Multisite sites get their own subtree.
+ * Stores under wp-content/uploads/visuaro-product-designer-for-woocommerce/,
+ * the folder named after the plugin slug. The "private" tree is denied to web
+ * clients by .htaccess, web.config and an index.php; script execution is
+ * disabled in the whole tree. Multisite sites get their own subtree.
+ *
+ * Versions before 1.1.0 used uploads/visuaro/. That folder is moved to the new
+ * name on first use, so existing designs, uploads and print files stay in place.
  */
 final class LocalDriver implements StorageDriver {
+
+	/**
+	 * Uploads folder, named after the plugin slug. Shared by the free and Pro
+	 * editions (double quoted so the Pro build keeps the same folder name).
+	 */
+	public const FOLDER = "visuaro-product-designer-for-woocommerce"; // phpcs:ignore Squiz.Strings.DoubleQuoteUsage.NotRequired
+
+	/** Folder used before 1.1.0, moved to FOLDER on first use. */
+	public const LEGACY_FOLDER = 'visuaro';
 
 	public function name(): string {
 		return 'local';
@@ -24,8 +37,57 @@ final class LocalDriver implements StorageDriver {
 
 	public static function baseDir(): string {
 		$upload = wp_get_upload_dir();
-		$site   = is_multisite() ? '/sites/' . get_current_blog_id() : '';
-		return trailingslashit( $upload['basedir'] ) . 'visuaro' . $site;
+		return trailingslashit( $upload['basedir'] ) . self::folder() . self::siteSuffix();
+	}
+
+	/**
+	 * The folder in use: the slug folder, after moving the pre 1.1.0 folder
+	 * there when needed. Stays on the old folder only when it cannot be moved.
+	 */
+	private static function folder(): string {
+		$root   = trailingslashit( wp_get_upload_dir()['basedir'] );
+		$site   = self::siteSuffix();
+		$target = $root . self::FOLDER . $site;
+		$legacy = $root . self::LEGACY_FOLDER . $site;
+		if ( is_dir( $target ) || ! is_dir( $legacy ) ) {
+			return self::FOLDER;
+		}
+		if ( wp_mkdir_p( dirname( $target ) ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged -- Moves the plugin's own folder inside uploads; a parallel request may have moved it already, checked below.
+			@rename( $legacy, $target );
+		}
+		if ( is_dir( $target ) ) {
+			if ( is_multisite() && is_dir( $root . self::LEGACY_FOLDER . '/sites' ) ) {
+				self::removeIfEmpty( $root . self::LEGACY_FOLDER . '/sites' );
+				self::removeIfEmpty( $root . self::LEGACY_FOLDER );
+			}
+			return self::FOLDER;
+		}
+		return self::LEGACY_FOLDER;
+	}
+
+	private static function removeIfEmpty( string $dir ): void {
+		$entries = scandir( $dir );
+		if ( is_array( $entries ) && array() === array_diff( $entries, array( '.', '..' ) ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir, WordPress.PHP.NoSilencedErrors.Discouraged -- Removes an empty folder the plugin created.
+			@rmdir( $dir );
+		}
+	}
+
+	private static function siteSuffix(): string {
+		return is_multisite() ? '/sites/' . get_current_blog_id() : '';
+	}
+
+	/**
+	 * A stored URL to a public file, pointed at the current folder. Cart
+	 * sessions created before 1.1.0 still carry the old uploads/visuaro URL.
+	 */
+	public static function currentUrl( string $url ): string {
+		$legacy = trailingslashit( wp_get_upload_dir()['baseurl'] ) . self::LEGACY_FOLDER . self::siteSuffix() . '/';
+		if ( strncmp( $url, $legacy, strlen( $legacy ) ) === 0 ) {
+			return self::baseUrl() . '/' . substr( $url, strlen( $legacy ) );
+		}
+		return $url;
 	}
 
 	/**
@@ -40,8 +102,7 @@ final class LocalDriver implements StorageDriver {
 
 	public static function baseUrl(): string {
 		$upload = wp_get_upload_dir();
-		$site   = is_multisite() ? '/sites/' . get_current_blog_id() : '';
-		return trailingslashit( $upload['baseurl'] ) . 'visuaro' . $site;
+		return trailingslashit( $upload['baseurl'] ) . self::folder() . self::siteSuffix();
 	}
 
 	public static function ensureDirectories(): void {
@@ -64,7 +125,7 @@ final class LocalDriver implements StorageDriver {
 
 	private static function writeIfMissing( string $path, string $contents ): void {
 		if ( ! file_exists( $path ) ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.PHP.NoSilencedErrors.Discouraged -- Protection files; an unwritable folder is reported on the Status screen.
 			@file_put_contents( $path, $contents );
 		}
 	}

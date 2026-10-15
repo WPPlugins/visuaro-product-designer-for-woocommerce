@@ -101,7 +101,7 @@ final class Requirements {
 			'storage'   => array(
 				'ok'     => $writable,
 				'label'  => __( 'Storage folder', 'visuaro-product-designer-for-woocommerce' ),
-				'detail' => $writable ? __( 'Writable', 'visuaro-product-designer-for-woocommerce' ) : __( 'Not writable by the web server: uploads, previews and print files cannot be saved. Fix the permissions of wp-content/uploads/visuaro.', 'visuaro-product-designer-for-woocommerce' ),
+				'detail' => $writable ? __( 'Writable', 'visuaro-product-designer-for-woocommerce' ) : __( 'Not writable by the web server: uploads, previews and print files cannot be saved. Fix the permissions of wp-content/uploads/visuaro-product-designer-for-woocommerce.', 'visuaro-product-designer-for-woocommerce' ),
 			),
 			'memory'    => array(
 				'ok'     => $memory >= 256 * 1024 * 1024 || -1 === $memory,

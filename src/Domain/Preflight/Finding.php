@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Preflight;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Finding {
 
 	/**

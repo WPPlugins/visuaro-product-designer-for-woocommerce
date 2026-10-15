@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Visuaro\ProductDesigner\Rest;
 
 use Visuaro\ProductDesigner\Boot\Container;
+use Visuaro\ProductDesigner\Security\Policy\CapabilityMap;
 use Visuaro\ProductDesigner\Security\RateLimiter\RateLimiter;
 use Visuaro\ProductDesigner\Support\Result;
 use WP_Error;
@@ -74,17 +75,89 @@ abstract class AbstractController {
 	}
 
 	/**
-	 * Permission factory for a capability.
+	 * Permission: manage the production queue (print files, statuses, jobs).
 	 *
-	 * @return callable(WP_REST_Request): (bool|WP_Error)
+	 * @return bool|\WP_Error
 	 */
-	protected function capability( string $capability ): callable {
-		return static function () use ( $capability ) {
-			if ( ! current_user_can( $capability ) ) {
-				return new WP_Error( 'visuaro_forbidden', __( 'You are not allowed to do that.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 403 ) );
-			}
+	public function canManageProduction( WP_REST_Request $request ) {
+		if ( ! current_user_can( CapabilityMap::MANAGE_PRODUCTION ) ) {
+			return $this->forbidden();
+		}
+		return $this->dashboardSession( $request );
+	}
+
+	/**
+	 * Permission: read the analytics summary.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canViewAnalytics( WP_REST_Request $request ) {
+		if ( ! current_user_can( CapabilityMap::VIEW_ANALYTICS ) ) {
+			return $this->forbidden();
+		}
+		return $this->dashboardSession( $request );
+	}
+
+	/**
+	 * Permission: manage the shared clipart library.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canManageAssets( WP_REST_Request $request ) {
+		if ( ! current_user_can( CapabilityMap::MANAGE_ASSETS ) ) {
+			return $this->forbidden();
+		}
+		return $this->dashboardSession( $request );
+	}
+
+	/**
+	 * Permission: create, edit and delete templates.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canManageTemplates( WP_REST_Request $request ) {
+		if ( ! current_user_can( CapabilityMap::MANAGE_TEMPLATES ) ) {
+			return $this->forbidden();
+		}
+		return $this->dashboardSession( $request );
+	}
+
+	/**
+	 * Permission: list templates while setting up a product.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canManageProducts( WP_REST_Request $request ) {
+		if ( ! current_user_can( CapabilityMap::MANAGE_PRODUCTS ) ) {
+			return $this->forbidden();
+		}
+		return $this->dashboardSession( $request );
+	}
+
+	/**
+	 * No remote administration: requests that change data are accepted only from
+	 * a logged in dashboard session carrying a valid REST nonce. Application
+	 * passwords and other header based logins may read but never change data.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	protected function dashboardSession( WP_REST_Request $request ) {
+		if ( in_array( $request->get_method(), array( 'GET', 'HEAD', 'OPTIONS' ), true ) ) {
 			return true;
-		};
+		}
+		$app_password = function_exists( 'rest_get_authenticated_app_password' ) ? rest_get_authenticated_app_password() : null;
+		$nonce        = (string) $request->get_header( 'X-WP-Nonce' );
+		if ( null !== $app_password || '' === $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			return new WP_Error( 'visuaro_dashboard_only', __( 'Changes are only accepted from the WordPress dashboard. Reload the page and try again.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 403 ) );
+		}
+		return true;
+	}
+
+	/**
+	 * The standard refusal for a missing capability.
+	 */
+	private function forbidden(): WP_Error {
+		return new WP_Error( 'visuaro_forbidden', __( 'You are not allowed to do that.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 403 ) );
 	}
 
 	protected function rateLimit( string $bucket, int $limit, int $window ): ?WP_REST_Response {

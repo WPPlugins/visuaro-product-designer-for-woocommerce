@@ -80,6 +80,7 @@ final class CacheBridges {
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Standard constant read by CDN plugins.
 			define( 'DONOTCDN', true );
 		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache's documented action.
 		do_action( 'litespeed_control_set_nocache', 'visuaro dynamic page' );
 		nocache_headers();
 		if ( ! headers_sent() ) {
@@ -103,6 +104,7 @@ final class CacheBridges {
 			wp_cache_clear_cache();
 		}
 		if ( class_exists( 'LiteSpeed\Purge' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache's documented action.
 			do_action( 'litespeed_purge_all' );
 		}
 		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {

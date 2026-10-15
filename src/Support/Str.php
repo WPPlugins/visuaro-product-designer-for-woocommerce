@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Support;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Str {
 
 	public static function startsWith( string $haystack, string $needle ): bool {

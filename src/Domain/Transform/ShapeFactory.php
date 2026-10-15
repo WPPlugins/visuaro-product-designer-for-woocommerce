@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Transform;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Produces SVG path data in the layer's local box (0,0)-(w,h) for every
  * shape kind, so all writers (PDF, SVG, raster) share one geometry source.

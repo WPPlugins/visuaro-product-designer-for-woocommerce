@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\PrintMethod;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Constraint set that drives preflight rules and export behaviour for one
  * method. Merchants override any value through the visuaro/print_method/profile filter.

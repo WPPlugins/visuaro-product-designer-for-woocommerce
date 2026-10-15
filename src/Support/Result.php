@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Support;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Used instead of exceptions for expected failures (validation, policy denial),
  * so callers must handle both branches explicitly.

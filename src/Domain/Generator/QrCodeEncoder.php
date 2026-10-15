@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Generator;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Self contained ISO 18004 encoder. Returns a boolean module matrix that the
  * writers turn into vector rectangles, so QR codes print as crisp vectors.

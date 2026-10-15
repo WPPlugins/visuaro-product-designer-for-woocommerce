@@ -14,6 +14,8 @@ use Visuaro\ProductDesigner\Domain\Design\BlendMode;
 use Visuaro\ProductDesigner\Domain\Design\LayerType;
 use Visuaro\ProductDesigner\Support\Result;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Hand written mirror of assets/shared/design-schema/design-schema.json.
  *

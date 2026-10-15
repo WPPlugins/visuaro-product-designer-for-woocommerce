@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Queue;
 
+defined( 'ABSPATH' ) || exit;
+
 interface Queue {
 
 	/**

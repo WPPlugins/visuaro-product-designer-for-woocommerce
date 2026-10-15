@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Domain\Pricing;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Pure evaluation: rules in, breakdown out. The WooCommerce layer supplies the
  * base price and quantity and applies the result to the cart item.

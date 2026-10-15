@@ -14,6 +14,8 @@ use DOMElement;
 use DOMNode;
 use Visuaro\ProductDesigner\Support\Result;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Rebuilds an SVG from an allowlist of elements and attributes. The input
  * document is only ever read; the output is a brand new DOM, so nothing that

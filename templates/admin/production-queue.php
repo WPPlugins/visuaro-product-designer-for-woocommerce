@@ -11,23 +11,19 @@
 
 defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template variables are local to the method that includes this file.
-$statuses = array(
-	''              => __( 'All', 'visuaro-product-designer-for-woocommerce' ),
-	'pending'       => __( 'Pending', 'visuaro-product-designer-for-woocommerce' ),
-	'ready'         => __( 'Ready', 'visuaro-product-designer-for-woocommerce' ),
-	'partial'       => __( 'Partial', 'visuaro-product-designer-for-woocommerce' ),
-	'in_production' => __( 'In production', 'visuaro-product-designer-for-woocommerce' ),
-	'completed'     => __( 'Completed', 'visuaro-product-designer-for-woocommerce' ),
-	'on_hold'       => __( 'On hold', 'visuaro-product-designer-for-woocommerce' ),
-	'failed'        => __( 'Failed', 'visuaro-product-designer-for-woocommerce' ),
-	'cancelled'     => __( 'Cancelled', 'visuaro-product-designer-for-woocommerce' ),
-);
+$statuses = \Visuaro\ProductDesigner\Admin\Screens\ProductionQueueScreen::statusLabels();
 ?>
 <ul class="subsubsub">
 	<?php foreach ( $statuses as $key => $label ) : ?>
 		<li><a href="<?php echo esc_url( admin_url( 'admin.php?page=visuaro-production' . ( '' !== $key ? '&status=' . $key : '' ) ) ); ?>" class="<?php echo $status === $key ? 'current' : ''; ?>"><?php echo esc_html( $label ); ?></a><?php echo array_key_last( $statuses ) !== $key ? ' | ' : ''; ?></li>
 	<?php endforeach; ?>
 </ul>
+<form method="post" class="dsgn-inline-form" style="float:right;margin:0">
+	<?php wp_nonce_field( 'visuaro_production_export', '_dsgn_nonce' ); ?>
+	<input type="hidden" name="dsgn_action" value="export_csv">
+	<input type="hidden" name="status" value="<?php echo esc_attr( $status ); ?>">
+	<button type="submit" class="button"><?php '' !== $status ? esc_html_e( 'Export these rows to CSV', 'visuaro-product-designer-for-woocommerce' ) : esc_html_e( 'Export to CSV', 'visuaro-product-designer-for-woocommerce' ); ?></button>
+</form>
 <p class="description" style="clear:both;margin:8px 0 0"><?php esc_html_e( 'Print files are created automatically when an order becomes Processing or Completed (change this in Settings). Click Generate to create them now, then download each file from the Print files column.', 'visuaro-product-designer-for-woocommerce' ); ?></p>
 <?php if ( $can_manage ) : ?>
 <div class="dsgn-inline-form" style="clear:both;margin:8px 0">
