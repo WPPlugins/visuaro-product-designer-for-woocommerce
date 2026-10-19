@@ -174,11 +174,17 @@ final class SvgSanitizer {
 		}
 
 		$previous = libxml_use_internal_errors( true );
+		// Block external entities while parsing, then put back whatever loader the site had (PHP 8.2+ can read it; older versions get the default back).
+		$loader = function_exists( 'libxml_get_external_entity_loader' ) ? libxml_get_external_entity_loader() : null;
 		libxml_set_external_entity_loader( static fn() => null );
-		$source = new DOMDocument();
-		$loaded = $source->loadXML( $svg, LIBXML_NONET | LIBXML_NOBLANKS | LIBXML_NOCDATA );
-		libxml_clear_errors();
-		libxml_use_internal_errors( $previous );
+		try {
+			$source = new DOMDocument();
+			$loaded = $source->loadXML( $svg, LIBXML_NONET | LIBXML_NOBLANKS | LIBXML_NOCDATA );
+		} finally {
+			libxml_set_external_entity_loader( $loader );
+			libxml_clear_errors();
+			libxml_use_internal_errors( $previous );
+		}
 
 		if ( ! $loaded || null === $source->documentElement || 'svg' !== $source->documentElement->localName ) {
 			return Result::fail( 'svg_invalid', 'The file is not a valid SVG document.' );

@@ -7,6 +7,7 @@
  * @var string      $csp_nonce
  * @var string      $design_uuid Design being edited, if any.
  * @var string      $cart_key    Cart item being edited, if any.
+ * @var array{id: int, attributes: array<string, string>} $variation Variation chosen on the product page.
  * @package Visuaro\ProductDesigner
  */
 
@@ -30,6 +31,12 @@ defined( 'ABSPATH' ) || exit;
 			<input type="hidden" name="visuaro_hash" class="dsgn-field-hash" value="" />
 			<input type="hidden" name="visuaro_replace" class="dsgn-field-replace" value="<?php echo esc_attr( $cart_key ); ?>" />
 			<input type="hidden" name="quantity" value="1" />
+			<?php if ( ! empty( $variation['id'] ) ) : ?>
+				<input type="hidden" name="variation_id" value="<?php echo esc_attr( (string) $variation['id'] ); ?>" />
+				<?php foreach ( $variation['attributes'] as $attribute_key => $attribute_value ) : ?>
+					<input type="hidden" name="<?php echo esc_attr( $attribute_key ); ?>" value="<?php echo esc_attr( $attribute_value ); ?>" />
+				<?php endforeach; ?>
+			<?php endif; ?>
 		</form>
 		<div class="dsgn-inline-root dsgn-inline-root--full" data-dsgn-inline-root></div>
 	</div>

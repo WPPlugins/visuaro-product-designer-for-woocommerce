@@ -130,6 +130,7 @@ final class TemplateService {
 			$this->savePrintAreas( $id, array_values( array_filter( $manifest['print_areas'] ?? array(), 'is_array' ) ) );
 		}
 		wp_cache_flush_group( 'visuaro' );
+		self::saved( $id );
 		return Result::ok( $id );
 	}
 
@@ -162,7 +163,7 @@ final class TemplateService {
 					),
 					'bleed_mm'    => max( 0, (float) ( $area['bleed_mm'] ?? 0 ) ),
 					'safe_mm'     => max( 0, (float) ( $area['safe_mm'] ?? 3 ) ),
-					'target_dpi'  => max( 36, (int) ( $area['target_dpi'] ?? 300 ) ),
+					'target_dpi'  => max( 36, (int) ( $area['target_dpi'] ?? \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi() ) ),
 					'methods'     => Json::encode( array_values( array_map( 'sanitize_key', (array) ( $area['print_methods'] ?? array() ) ) ) ),
 					'sort_order'  => (int) $index,
 				)
@@ -170,6 +171,21 @@ final class TemplateService {
 		}
 		$this->audit->record( 'template.print_areas_saved', 'template', $template_id );
 		wp_cache_flush_group( 'visuaro' );
+		self::saved( $template_id );
+	}
+
+	/**
+	 * Tell page caches and CDNs that a template changed (product pages show its mockup and print areas).
+	 */
+	public static function saved( int $template_id ): void {
+		/**
+		 * Fires after a product template or its print areas were saved, imported or deleted.
+		 * Page caches and Cloudflare are purged on this action.
+		 *
+		 * @since 1.0.0
+		 * @param int $template_id Template id.
+		 */
+		do_action( 'visuaro/template/saved', $template_id );
 	}
 
 	/**

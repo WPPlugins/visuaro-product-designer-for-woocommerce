@@ -4,7 +4,7 @@ import { assertNever } from '../../types/document';
 import { shapePath } from '../../engine/vector/ShapeFactory';
 import { drawText, drawField } from '../../engine/text/TextEngine';
 import { encodeQr } from '../../engine/generator/QrCode';
-import { encodeCode128 } from '../../engine/generator/Code128';
+import { encodeBarcode } from '../../engine/generator/Barcodes';
 import type { ImageCache } from '../../engine/image/ImageCache';
 import { layerMatrix } from '../geometry/Matrix';
 
@@ -214,7 +214,8 @@ function paintQr(ctx: CanvasRenderingContext2D, layer: QrLayer): void {
 }
 
 function paintBarcode(ctx: CanvasRenderingContext2D, layer: BarcodeLayer): void {
-  const bars = encodeCode128(layer.data);
+  // The same bars as the print files for every symbology.
+  const bars = encodeBarcode(layer.symbology, layer.data);
   if (!bars) return;
   const modules = bars.reduce((sum, [b, s]) => sum + b + s, 0);
   const unit = layer.width / (modules + 20);

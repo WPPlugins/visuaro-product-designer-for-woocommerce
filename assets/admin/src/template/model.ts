@@ -185,8 +185,14 @@ export function syncShape(area: Area): void {
   area.path = d;
 }
 
+/** The store's Default DPI (Settings, Print output), passed in the admin script data. */
+function defaultDpi(): number {
+  const dpi = Number((window as unknown as { VisuaroAdmin?: { defaultDpi?: number } }).VisuaroAdmin?.defaultDpi);
+  return dpi >= 36 ? dpi : 300;
+}
+
 export function newArea(viewId: string, name: string): Area {
-  return { key: `area-${Date.now().toString(36)}`, viewId, name, widthMm: 200, heightMm: 250, bleedMm: 0, safeMm: 3, targetDpi: 300, shape: 'rect', path: null, params: { kind: 'rect' }, methods: [], mockup: { x: 0.3, y: 0.25, w: 0.4, h: 0.5 } };
+  return { key: `area-${Date.now().toString(36)}`, viewId, name, widthMm: 200, heightMm: 250, bleedMm: 0, safeMm: 3, targetDpi: defaultDpi(), shape: 'rect', path: null, params: { kind: 'rect' }, methods: [], mockup: { x: 0.3, y: 0.25, w: 0.4, h: 0.5 } };
 }
 
 /** Payload shape expected by POST /templates/{id}/print-areas. */

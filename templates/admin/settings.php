@@ -64,7 +64,9 @@ defined( 'ABSPATH' ) || exit;
 									printf( '<span class="dsgn-money">%1$s <input type="number" id="%2$s" name="%3$s" value="%4$s" min="0" step="0.01" class="small-text"></span>', esc_html( $currency ), esc_attr( $id ), esc_attr( $name ), esc_attr( (string) (float) $value ) );
 									break;
 								case 'color':
-									printf( '<input type="text" id="%1$s" name="%2$s" value="%3$s" class="dsgn-color" data-dsgn-color>', esc_attr( $id ), esc_attr( $name ), esc_attr( is_scalar( $value ) ? (string) $value : '' ) );
+									// Native colour picker: it needs a six digit hex value, so an empty or short value shows the default.
+									$hex = is_scalar( $value ) && preg_match( '/^#[0-9a-fA-F]{6}$/', (string) $value ) ? (string) $value : (string) ( $field['default'] ?? '#2563eb' );
+									printf( '<input type="color" id="%1$s" name="%2$s" value="%3$s" class="dsgn-color" data-dsgn-color>', esc_attr( $id ), esc_attr( $name ), esc_attr( $hex ) );
 									break;
 								case 'list':
 									printf( '<input type="text" id="%1$s" name="%2$s" value="%3$s" class="large-text">', esc_attr( $id ), esc_attr( $name ), esc_attr( implode( ', ', array_map( 'strval', (array) $value ) ) ) );

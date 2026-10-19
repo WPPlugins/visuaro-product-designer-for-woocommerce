@@ -45,7 +45,10 @@ export class ColorPanel {
     const ws = e.workspace;
     const hex = this.currentColor();
     this.picker.setValue(hex);
-    const sig = [ws.s.colorTarget, ws.s.recentColors.join(), ws.s.swatches.join(), documentColors(e.store.doc).join(), e.store.selection.length > 0].join('|');
+    // A product with a colour palette offers only its colours.
+    const palette = e.colorPalette();
+    this.picker.hidden = !!palette;
+    const sig = [palette?.join() ?? '', ws.s.colorTarget, ws.s.recentColors.join(), ws.s.swatches.join(), documentColors(e.store.doc).join(), e.store.selection.length > 0].join('|');
     if (sig !== this.signature) {
       this.signature = sig;
       this.target.replaceChildren(h('div', { class: 'dsgn-colorpanel__head' },
@@ -53,6 +56,11 @@ export class ColorPanel {
         e.store.selection.length ? segmented([{ value: 'fill', icon: 'fillIcon', label: t('fill') }, { value: 'stroke', icon: 'stroke', label: t('stroke') }], ws.s.colorTarget, (v) => ws.set({ colorTarget: v })) : null,
       ));
       const group = (title: string, colors: string[], removable = false): HTMLElement | null => colors.length ? h('div', { class: 'dsgn-colorpanel__group' }, h('div', { class: 'dsgn-colorpanel__title' }, title), h('div', { class: 'dsgn-cp__swatches' }, ...colors.map((c) => h('button', { type: 'button', class: 'dsgn-cp__swatch', style: { background: c }, 'aria-label': c, 'data-tip': removable ? `${c}  (${t('rightClickRemove')})` : c, onClick: () => this.pick(c), onContextmenu: (ev: MouseEvent) => { if (!removable) return; ev.preventDefault(); ws.set({ swatches: ws.s.swatches.filter((s) => s !== c) }); } })))) : null;
+      if (palette) {
+        this.swatches.replaceChildren(group(t('productPalette'), palette)!);
+        this.ink.replaceChildren();
+        return;
+      }
       this.swatches.replaceChildren(...[
         group(t('documentColors'), documentColors(e.store.doc)),
         group(t('recentColors'), ws.s.recentColors),

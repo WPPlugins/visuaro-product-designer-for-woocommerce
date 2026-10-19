@@ -61,13 +61,17 @@ final class QuoteController extends AbstractController {
 		$pricing           = $this->container->get( PricingService::class );
 		$breakdown         = $pricing->quote( $document, (int) $request['product_id'], (int) ( $request['variation_id'] ?? 0 ), (int) ( $request['quantity'] ?? 1 ) );
 		$data              = $breakdown->toArray();
+		$product_id        = (int) $request['product_id'];
+		$variation_id      = (int) ( $request['variation_id'] ?? 0 );
+		// Shown the way the shop shows prices (including or excluding tax).
+		$shown             = static fn( float $amount ): string => html_entity_decode( wp_strip_all_tags( wc_price( $pricing->display( $amount, $product_id, $variation_id ) ) ), ENT_QUOTES, 'UTF-8' );
 		$data['formatted'] = array(
-			'unit_price' => html_entity_decode( wp_strip_all_tags( wc_price( $breakdown->unitPrice() ) ), ENT_QUOTES, 'UTF-8' ),
-			'total'      => html_entity_decode( wp_strip_all_tags( wc_price( $breakdown->total() ) ), ENT_QUOTES, 'UTF-8' ),
+			'unit_price' => $shown( $breakdown->unitPrice() ),
+			'total'      => $shown( $breakdown->total() ),
 			'lines'      => array_map(
 				static fn( array $l ): array => array(
 					'label'    => $l['label'],
-					'amount'   => html_entity_decode( wp_strip_all_tags( wc_price( $l['amount'] ) ), ENT_QUOTES, 'UTF-8' ),
+					'amount'   => $shown( (float) $l['amount'] ),
 					'per_unit' => $l['per_unit'],
 				),
 				$breakdown->lines()

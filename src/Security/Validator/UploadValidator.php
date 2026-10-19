@@ -31,6 +31,7 @@ final class UploadValidator {
 		'mockup'   => array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif', 'image/tiff', 'image/heic' ),
 		'profile'  => array( 'application/octet-stream' ),
 		'pdf'      => array( 'application/pdf' ),
+		'clipart'  => array( 'image/jpeg', 'image/png', 'image/webp', 'image/svg+xml' ),
 	);
 	/**
 	 * File name extensions accepted per purpose. The stored file always gets a
@@ -46,6 +47,7 @@ final class UploadValidator {
 		'mockup'   => array( 'jpg', 'jpeg', 'jpe', 'jfif', 'png', 'gif', 'webp', 'svg', 'avif', 'tif', 'tiff', 'heic', 'heif' ),
 		'profile'  => array( 'icc', 'icm' ),
 		'pdf'      => array( 'pdf' ),
+		'clipart'  => array( 'jpg', 'jpeg', 'jpe', 'png', 'webp', 'svg' ),
 	);
 
 	public function __construct( MagicByteValidator $magic, DimensionValidator $dimensions, int $max_bytes ) {
@@ -105,7 +107,7 @@ final class UploadValidator {
 		}
 		$width  = 0;
 		$height = 0;
-		if ( in_array( $purpose, array( 'image', 'mockup' ), true ) && 'image/svg+xml' !== $mime ) {
+		if ( in_array( $purpose, array( 'image', 'mockup', 'clipart' ), true ) && 'image/svg+xml' !== $mime ) {
 			$dims = $this->dimensions->check( $path );
 			if ( $dims->isFail() ) {
 				return $dims;

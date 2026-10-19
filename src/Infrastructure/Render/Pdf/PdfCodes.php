@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Infrastructure\Render\Pdf;
 
-use Visuaro\ProductDesigner\Domain\Generator\Code128Encoder;
+use Visuaro\ProductDesigner\Infrastructure\Render\BarcodeBars;
 use Visuaro\ProductDesigner\Domain\Generator\QrCodeEncoder;
 
 defined( 'ABSPATH' ) || exit;
@@ -50,7 +50,7 @@ final class PdfCodes {
 	/** @param callable(string): string $fill Fill colour operators for a hex. */
 	public static function barcode( array $layer, callable $fill ): string {
 		$out  = '';
-		$bars = Code128Encoder::encode( (string) ( $layer['data'] ?? '' ) );
+		$bars = BarcodeBars::forLayer( $layer );
 		if ( null === $bars ) {
 			return '';
 		}

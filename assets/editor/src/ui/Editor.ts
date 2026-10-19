@@ -35,7 +35,8 @@ import { SelectTool } from '../core/tools/SelectTool';
 import { HandTool, ZoomTool, EyedropperTool } from '../core/tools/NavigationTools';
 import { TextTool, ShapeTool } from '../core/tools/CreateTools';
 import { PenTool, BrushTool } from '../core/tools/DrawTools';
-import { toolAllowed } from './ProductRules';
+import { toolAllowed, productPalette, productFonts } from './ProductRules';
+import { checkChange, setAuthoring, isAuthoring, type ConstraintIssue } from '../core/state/LayerConstraints';
 
 export interface EditorOptions {
   root: HTMLElement;
@@ -115,6 +116,7 @@ export class Editor implements EditorContext, RouterHost {
     this.root.appendChild(h('div', { class: 'dsgn-loading' }, h('div', { class: 'dsgn-spinner' }), this.t('loading')));
     this.config = await this.api.config(this.bootstrap.productId, this.variationId);
     this.api.setEditorNonce(this.config.nonce, this.config.settings.image_formats);
+    this.restrictFonts();
     for (const area of this.config.config.print_areas) this.areas.set(area.viewId, area);
     for (const asset of this.config.clipart) this.assets.set(asset.id, asset);
     loadFonts(this.config, () => this.renderer?.invalidate());
@@ -133,6 +135,8 @@ export class Editor implements EditorContext, RouterHost {
       }
     }
     this.store = new DocumentStore(doc);
+    this.store.guard = (before, after) => checkChange(before, after, { palette: this.colorPalette(), fonts: productFonts(this.config.config.settings) });
+    this.store.onRefused = (reason) => this.refused(reason as ConstraintIssue);
     this.mockup = new MockupCompositor(this.config.config.template, this.images);
     this.colorway = doc.colorway || (this.config.config.template?.colorways?.[0]?.hex ?? null);
     this.mockup.setColorway(this.colorway);
@@ -162,7 +166,7 @@ export class Editor implements EditorContext, RouterHost {
     this.persist.scheduleQuote(0);
     if (this.bootstrap.designUuid && this.persist.designUuid) this.bus.emit('design:loaded', { id: this.persist.designUuid });
     this.api.event('editor_open', this.bootstrap.productId);
-    this.bus.emit('editor:ready', { productId: this.bootstrap.productId });
+    this.bus.emit('editor:ready', { productId: this.bootstrap.productId, total: this.config.product.price, currency: this.bootstrap.currency ?? '' });
     if (this.config.config.print_areas.length === 0 || !this.store.view()) this.announce(this.t('error'));
   }
 
@@ -214,6 +218,39 @@ export class Editor implements EditorContext, RouterHost {
 
   announce(text: string): void {
     if (this.live) this.live.textContent = text;
+  }
+
+  /** The product's colour palette, or null when every colour is allowed. */
+  colorPalette(): string[] | null {
+    return productPalette(this.config.config.settings);
+  }
+
+  /** Store staff authoring a ready-made design are not held to the layer constraints. */
+  get authoring(): boolean {
+    return isAuthoring();
+  }
+
+  setAuthoring(on: boolean): void {
+    setAuthoring(on);
+    this.renderer?.invalidate();
+    this.refreshUi();
+  }
+
+  private refused(reason: ConstraintIssue): void {
+    const keys: Record<ConstraintIssue, string> = { required: 'lockedRequired', moved: 'lockedPosition', style: 'lockedStyle', content: 'lockedContent', tooLong: 'lockedTooLong', flags: 'lockedByStore', color: 'paletteOnly', font: 'fontNotOffered' };
+    const text = this.t(keys[reason]);
+    this.announce(text);
+    this.shell?.status.flash(text);
+  }
+
+  /** Only the fonts the product offers (Product Designer tab), when it limits them. */
+  private restrictFonts(): void {
+    const allowed = productFonts(this.config.config.settings);
+    if (!allowed) return;
+    const wanted = allowed.map((f) => f.toLowerCase());
+    const kept = this.config.fonts.filter((f) => wanted.includes(f.family.toLowerCase()));
+    const missing = allowed.filter((f) => !kept.some((k) => k.family.toLowerCase() === f.toLowerCase()));
+    this.config.fonts = [...kept, ...missing.map((family) => ({ family, weight: 400, style: 'normal', url: null, source: 'system' }))];
   }
 
   /* Tools and input */

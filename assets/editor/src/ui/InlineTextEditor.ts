@@ -3,6 +3,7 @@ import { h } from './dom';
 import type { Editor } from './Editor';
 import { fontString } from '../engine/text/TextEngine';
 import { RemoveLayerCommand } from '../core/history/Command';
+import { isAuthoring, isFrozen, isRemovable } from '../core/state/LayerConstraints';
 
 /**
  * In place text editing. The textarea sits exactly over the layer's box and
@@ -14,7 +15,7 @@ import { RemoveLayerCommand } from '../core/history/Command';
  */
 export function openInlineTextEditor(e: Editor, id: string): HTMLTextAreaElement | null {
   const layer = e.store.layer(id);
-  if (!layer || (layer.type !== 'text' && layer.type !== 'field') || layer.locked) return null;
+  if (!layer || (layer.type !== 'text' && layer.type !== 'field') || layer.locked || isFrozen(layer)) return null;
   const z = e.viewport.zoom;
   const stage = e.canvas.parentElement!;
   const tl = e.viewport.docToScreen(layer.x, layer.y);
@@ -40,6 +41,9 @@ export function openInlineTextEditor(e: Editor, id: string): HTMLTextAreaElement
     transform: layer.rotation ? `rotate(${layer.rotation}deg)` : 'none',
   });
   ta.value = text ? text.text : layer.type === 'field' ? layer.value : '';
+  // The store's maximum length (a longer text that was already there is kept but cannot grow).
+  if (text && text.maxChars > 0 && !isAuthoring()) ta.maxLength = Math.max(text.maxChars, Array.from(text.text).length);
+  if (text?.label) ta.setAttribute('aria-label', text.label);
   const key = text ? 'text' : 'value';
   const grow = (): void => {
     ta.style.height = 'auto';
@@ -61,7 +65,8 @@ export function openInlineTextEditor(e: Editor, id: string): HTMLTextAreaElement
     if (e.textEditor === ta) e.textEditor = null;
     if (e.renderer.editingId === id) e.renderer.editingId = null;
     const viewId = e.store.viewIdOf(id);
-    if (text && viewId && ta.value.trim() === '') e.store.execute(new RemoveLayerCommand(viewId, id, 'Delete'));
+    const current = e.store.layer(id);
+    if (text && viewId && ta.value.trim() === '' && current && isRemovable(current)) e.store.execute(new RemoveLayerCommand(viewId, id, 'Delete'));
     e.store.seal();
     e.renderer.invalidate();
     e.canvas.focus({ preventScroll: true });

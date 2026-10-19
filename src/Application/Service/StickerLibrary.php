@@ -52,6 +52,15 @@ final class StickerLibrary {
 		return $this->manifest;
 	}
 
+	/**
+	 * Asset UUIDs of the stickers registered so far (kept out of the clipart library lists).
+	 *
+	 * @return list<string>
+	 */
+	public static function assetIds(): array {
+		return array_values( array_filter( array_map( 'strval', (array) get_option( self::OPTION, array() ) ) ) );
+	}
+
 	/** @return array{id: string, name: string, group: string, emoji: list<string>}|null */
 	public function find( string $id ): ?array {
 		foreach ( $this->manifest() as $sticker ) {

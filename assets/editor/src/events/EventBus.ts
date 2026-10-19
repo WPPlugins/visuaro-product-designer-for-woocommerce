@@ -4,10 +4,11 @@
  * without importing the SDK.
  */
 export interface EditorEvents {
-  'editor:ready': { productId: number };
+  /** total is the price shown when the editor opens, currency an ISO 4217 code ('' when the page does not provide one). */
+  'editor:ready': { productId: number; total: number; currency: string };
   'editor:close': Record<string, never>;
   'design:changed': { label: string };
-  'design:saved': { id: string; hash: string };
+  'design:saved': { id: string; hash: string; total: number; currency: string };
   'design:loaded': { id: string };
   'layer:added': { id: string; type: string };
   'layer:removed': { id: string };
@@ -15,7 +16,8 @@ export interface EditorEvents {
   'view:changed': { viewId: string };
   'price:updated': { total: number; unitPrice: number };
   'preflight:updated': { passed: boolean; blockers: number };
-  'cart:add': { designId: string; hash: string };
+  /** total is the latest server price quote for the design (one unit), currency an ISO 4217 code. */
+  'cart:add': { designId: string; hash: string; total: number; currency: string };
   'export:complete': { format: string };
   'error': { message: string };
 }

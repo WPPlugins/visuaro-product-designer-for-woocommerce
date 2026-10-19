@@ -28,6 +28,20 @@ export class StatusBar {
     this.el = h('footer', { class: 'dsgn-statusbar' }, this.zoom, h('span', { class: 'dsgn-vsep' }), this.doc, this.cursor, this.selection, this.hint, this.toggles, this.meta);
   }
 
+  private flashUntil = 0;
+
+  /** Shows a short message in place of the tool hint for a few seconds (for example why an edit was refused). */
+  flash(text: string): void {
+    this.flashUntil = Date.now() + 4000;
+    this.hint.textContent = text;
+    this.hint.classList.add('is-flash');
+    window.setTimeout(() => {
+      if (Date.now() < this.flashUntil) return;
+      this.hint.classList.remove('is-flash');
+      this.update();
+    }, 4100);
+  }
+
   update(): void {
     const e = this.e;
     const t = e.t;
@@ -38,7 +52,7 @@ export class StatusBar {
     this.cursor.textContent = c ? `X ${(c.x * PT_TO_MM).toFixed(1)}  Y ${(c.y * PT_TO_MM).toFixed(1)}` : '';
     const b = childrenBounds(e.store.selectedLayers());
     this.selection.textContent = b ? `${t('selectionSize')} ${(b.w * PT_TO_MM).toFixed(1)} × ${(b.h * PT_TO_MM).toFixed(1)} mm` : '';
-    this.hint.textContent = t(e.tool().hintKey);
+    if (Date.now() > this.flashUntil) this.hint.textContent = t(e.tool().hintKey);
     const ws = e.workspace.s;
     const toggle = (id: string, iconName: string, on: boolean): HTMLElement => {
       const cmd = e.commands.get(id);

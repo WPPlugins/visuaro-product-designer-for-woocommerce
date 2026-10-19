@@ -7,6 +7,8 @@ import type { DesignDocument, Layer, View } from '../../types/document';
  */
 export interface Command {
   label: string;
+  /** Skips the store's constraint check (for example applying a ready-made design chosen by the customer). */
+  trusted?: boolean;
   apply(doc: DesignDocument): DesignDocument;
   invert(before: DesignDocument): Command;
 }
@@ -155,7 +157,7 @@ export class UpdateDocumentCommand implements Command {
 }
 
 export class BatchCommand implements Command {
-  constructor(public commands: Command[], public label = 'Batch') {}
+  constructor(public commands: Command[], public label = 'Batch', public trusted = false) {}
 
   apply(doc: DesignDocument): DesignDocument {
     return this.commands.reduce((current, command) => command.apply(current), doc);

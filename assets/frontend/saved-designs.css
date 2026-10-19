@@ -5,4 +5,5 @@
 .dsgn-saved-card__thumb img{max-width:100%;max-height:100%;object-fit:contain}
 .dsgn-saved-card__body{padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .dsgn-saved-card__status{color:#6b7280;font-size:12px}
-.dsgn-saved-card__actions{padding:0 12px 12px}
+.dsgn-saved-card__actions{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.dsgn-saved-card__form{display:flex;gap:6px;margin:0}

@@ -12,6 +12,7 @@ namespace Visuaro\ProductDesigner\Frontend;
 use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Application\Service\ProductConfigService;
 use Visuaro\ProductDesigner\Rest\AbstractController;
+use Visuaro\ProductDesigner\Security\Headers\ContentSecurityPolicy;
 use Visuaro\ProductDesigner\Security\Headers\SecurityHeaders;
 
 defined( 'ABSPATH' ) || exit;
@@ -75,7 +76,7 @@ final class EditorMount {
 		}
 		$this->mounted = true;
 		$handle        = $this->assets->enqueue( 'editor' );
-		$label         = (string) ( $config['settings']['button_text'] ?? '' ) ?: $this->settings->string( 'button_text' );
+		$label         = $this->buttonLabel( (string) ( $config['settings']['button_text'] ?? '' ) ?: $this->settings->string( 'button_text' ), $product->get_id() );
 		$design        = isset( $_GET['visuaro_design'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['visuaro_design'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$cart          = isset( $_GET['visuaro_cart'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['visuaro_cart'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$mode          = $this->settings->string( 'editor_mode' );
@@ -95,6 +96,17 @@ final class EditorMount {
 		);
 	}
 
+	private function buttonLabel( string $label, int $product_id ): string {
+		/**
+		 * Filter the customize button label (multilingual plugins translate it here).
+		 *
+		 * @since 1.2.0
+		 * @param string $label      Label from the product or the store settings.
+		 * @param int    $product_id Product.
+		 */
+		return (string) apply_filters( 'visuaro/editor/button_label', $label, $product_id );
+	}
+
 	/**
 	 * Shortcode and block mount for an arbitrary product.
 	 */
@@ -110,7 +122,7 @@ final class EditorMount {
 			'editor/mount.php',
 			array(
 				'product'     => $product,
-				'label'       => '' !== $label ? $label : $this->settings->string( 'button_text' ),
+				'label'       => $this->buttonLabel( '' !== $label ? $label : $this->settings->string( 'button_text' ), $product_id ),
 				'built'       => null !== $handle,
 				'design_uuid' => '',
 				'cart_key'    => '',
@@ -129,7 +141,7 @@ final class EditorMount {
 		if ( ! $product || null === $this->configs->resolve( $product_id ) ) {
 			return;
 		}
-		$nonce = wp_create_nonce( 'visuaro_csp' );
+		$nonce = ContentSecurityPolicy::newNonce();
 		( new SecurityHeaders() )->sendForEditorPage( $nonce );
 		// The page's Content Security Policy only runs scripts that carry its nonce.
 		$with_nonce = static fn( array $attributes ): array => $attributes + array( 'nonce' => $nonce );
@@ -140,6 +152,7 @@ final class EditorMount {
 		$design = isset( $_GET['visuaro_design'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['visuaro_design'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$cart   = isset( $_GET['visuaro_cart'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['visuaro_cart'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$this->printBootstrap( $handle, $product_id, 'fullpage', $design, $cart );
+		$variation = $this->requestedVariation( $product );
 		$this->view(
 			'editor/standalone.php',
 			array(
@@ -148,9 +161,41 @@ final class EditorMount {
 				'csp_nonce'   => $nonce,
 				'design_uuid' => $design,
 				'cart_key'    => $cart,
+				'variation'   => $variation,
 			)
 		);
 		exit;
+	}
+
+	/**
+	 * The variation chosen on the product page, carried to the full page
+	 * designer in the link, so a variable product can be added to the cart.
+	 *
+	 * @return array{id: int, attributes: array<string, string>}
+	 */
+	private function requestedVariation( \WC_Product $product ): array {
+		$out = array(
+			'id'         => 0,
+			'attributes' => array(),
+		);
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read only link parameters, checked against the product's variations.
+		$id = isset( $_GET['variation_id'] ) ? absint( $_GET['variation_id'] ) : 0;
+		if ( ! $product->is_type( 'variable' ) || $id <= 0 ) {
+			return $out;
+		}
+		$variation = wc_get_product( $id );
+		if ( ! $variation instanceof \WC_Product_Variation || $variation->get_parent_id() !== $product->get_id() ) {
+			return $out;
+		}
+		$out['id'] = $id;
+		foreach ( array_keys( $product->get_variation_attributes() ) as $name ) {
+			$key = 'attribute_' . sanitize_title( (string) $name );
+			if ( isset( $_GET[ $key ] ) ) {
+				$out['attributes'][ $key ] = sanitize_text_field( wp_unslash( (string) $_GET[ $key ] ) );
+			}
+		}
+		// phpcs:enable
+		return $out;
 	}
 
 	public function footer(): void {
@@ -179,6 +224,9 @@ final class EditorMount {
 			'branding'    => $this->settings->bool( 'show_branding' ),
 			'renderer'    => $this->settings->string( 'renderer_backend' ) ?: 'auto',
 			'cartUrl'     => wc_get_cart_url(),
+			// Block themes add to the cart through the Store API, which needs its own nonce.
+			'storeApiUrl'   => esc_url_raw( rest_url( 'wc/store/v1/cart/add-item' ) ),
+			'storeApiNonce' => wp_create_nonce( 'wc_store_api' ),
 			'assetsUrl'   => VISUARO_URL . 'assets/',
 			'i18n'        => I18n::strings(),
 		);

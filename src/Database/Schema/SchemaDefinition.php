@@ -84,6 +84,7 @@ final class SchemaDefinition {
   author_id bigint(20) unsigned NOT NULL DEFAULT 0,
   note varchar(255) NOT NULL DEFAULT '',
   created_at datetime NOT NULL,
+  pinned_until datetime NULL DEFAULT NULL,
   PRIMARY KEY  (id),
   KEY design_version (design_id, version)
 ) {$charset};",

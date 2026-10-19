@@ -7,6 +7,7 @@ import type { MockupCompositor } from '../../engine/mockup/MockupCompositor';
 import type { PrintAreaDto } from '../../types/config';
 import { paintLayer } from './LayerPainter';
 import { selectionHandles } from './SelectionHandles';
+import { isTransformFixed } from '../state/LayerConstraints';
 import { layerCorners } from '../geometry/Matrix';
 
 export interface RendererDeps {
@@ -261,7 +262,7 @@ export class Canvas2dRenderer implements Renderer {
       pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
       ctx.closePath();
       ctx.stroke();
-      if (layers.length !== 1 || layer.locked) continue;
+      if (layers.length !== 1 || isTransformFixed(layer)) continue;
       for (const handle of selectionHandles(layer, viewport)) {
         ctx.beginPath();
         if (handle.type === 'rotate') {

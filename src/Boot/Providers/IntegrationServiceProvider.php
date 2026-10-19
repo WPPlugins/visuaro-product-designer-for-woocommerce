@@ -48,7 +48,7 @@ final class IntegrationServiceProvider extends ServiceProvider {
 		$c->get( SavedDesignsEndpoint::class )->register();
 		$c->get( GuestClaim::class )->register();
 		( new \Visuaro\ProductDesigner\Integrations\Caching\CacheBridges( $c->get( Settings::class ) ) )->register();
-		( new \Visuaro\ProductDesigner\Integrations\Multilingual\MultilingualBridge( $c->get( Settings::class ), $c->get( \Visuaro\ProductDesigner\Database\Repositories\TemplateRepository::class ) ) )->register();
+		( new \Visuaro\ProductDesigner\Integrations\Multilingual\MultilingualBridge( $c->get( Settings::class ), $c->get( \Visuaro\ProductDesigner\Database\Repositories\TemplateRepository::class ), $c->get( \Visuaro\ProductDesigner\Database\Repositories\PrintAreaRepository::class ) ) )->register();
 		( new \Visuaro\ProductDesigner\Integrations\PageBuilders\PageBuilderBridge( $c->get( \Visuaro\ProductDesigner\Frontend\EditorMount::class ) ) )->register();
 	}
 }

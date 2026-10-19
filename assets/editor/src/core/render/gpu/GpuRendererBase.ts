@@ -8,6 +8,7 @@ import type { Layer } from '../../../types/document';
 import { LayerTextureCache } from './LayerTextureCache';
 import { layerMatrix, layerCorners } from '../../geometry/Matrix';
 import { selectionHandles } from '../SelectionHandles';
+import { isTransformFixed } from '../../state/LayerConstraints';
 import { paintLayer } from '../LayerPainter';
 import { areaPath2D, areaSafePath2D } from '../../geometry/AreaShape';
 
@@ -280,7 +281,7 @@ export abstract class GpuRendererBase implements Renderer {
     if (hover) outline(hover, 0.5, 1);
     for (const layer of layers) {
       const pts = outline(layer, 1, 1.5);
-      if (layers.length !== 1 || layer.locked) continue;
+      if (layers.length !== 1 || isTransformFixed(layer)) continue;
       for (const handle of selectionHandles(layer, viewport)) {
         ctx.beginPath();
         if (handle.type === 'rotate') {

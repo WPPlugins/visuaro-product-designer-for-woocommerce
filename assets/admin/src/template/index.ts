@@ -3,10 +3,11 @@ import { Panel, el } from './panel';
 import { syncShape, toPayload, type Area, type Colorway, type TemplateData, type View } from './model';
 import { detectGarment } from '../../../editor/src/engine/mockup/GarmentMask';
 import { IMAGE_ACCEPT, WEB_DISPLAY, readableImage } from '../../../editor/src/engine/image/ServerFormat';
+import { str, fmt } from '../api';
 
 interface Globals { restUrl: string; restNonce: string; i18n: Record<string, string> }
 
-const ROLE_LABELS: Record<string, string> = { base: 'Product photo', colorable: 'Colour mask (optional; marks the garment to recolour)', shadow: 'Shading overlay (optional)', occlusion: 'Overlay in front (optional)' };
+const roleLabels = (): Record<string, string> => ({ base: str('teRoleBase', 'Product photo'), colorable: str('teRoleColorable', 'Colour mask (optional; marks the garment to recolour)'), shadow: str('teRoleShadow', 'Shading overlay (optional)'), occlusion: str('teRoleOcclusion', 'Overlay in front (optional)') });
 
 /** Mounts the template editor: header (name, category, colorways), view tabs with images, stage and panel. */
 export function mountTemplateEditor(root: HTMLElement): void {
@@ -50,15 +51,15 @@ export function mountTemplateEditor(root: HTMLElement): void {
   const title = el('input', 'dsgn-te-title');
   title.type = 'text';
   title.value = data.name;
-  title.setAttribute('aria-label', 'Template name');
+  title.setAttribute('aria-label', str('teTemplateName', 'Template name'));
   const category = el('input', 'dsgn-te-category');
   category.type = 'text';
   category.value = data.category;
-  category.placeholder = 'Category (apparel/t-shirts)';
+  category.placeholder = str('teCategory', 'Category (apparel/t-shirts)');
   const saveMeta = async (patch: Record<string, unknown>): Promise<void> => {
     try {
       await api(`templates/${data.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
-      flash('Template details saved.');
+      flash(str('teDetailsSaved', 'Template details saved.'));
     } catch (error) { flash((error as Error).message, true); }
   };
   title.addEventListener('change', () => void saveMeta({ name: title.value }));
@@ -67,20 +68,20 @@ export function mountTemplateEditor(root: HTMLElement): void {
   const flash = (text: string, error = false): void => { note.textContent = text; note.className = `dsgn-te-flash ${error ? 'is-error' : 'is-ok'}`; window.setTimeout(() => { note.textContent = ''; }, 4000); };
   const colorwaysWrap = el('div', 'dsgn-te-colorways');
   function renderColorways(): void {
-    colorwaysWrap.replaceChildren(el('span', 'dsgn-te-colorways__label', 'Colours customers can choose'));
+    colorwaysWrap.replaceChildren(el('span', 'dsgn-te-colorways__label', str('teColorways', 'Colours customers can choose')));
     data.colorways.forEach((c, i) => {
       const chip = el('span', 'dsgn-te-chip');
       const swatch = el('input'); swatch.type = 'color'; swatch.value = c.hex;
       swatch.addEventListener('change', () => { c.hex = swatch.value; void saveMeta({ colorways: data.colorways }); });
       const name = el('input'); name.type = 'text'; name.value = c.name; name.size = Math.max(4, c.name.length);
       name.addEventListener('change', () => { c.name = name.value; void saveMeta({ colorways: data.colorways }); });
-      const x = el('button', 'dsgn-te-chip__x', 'x'); x.type = 'button'; x.title = 'Remove colour';
+      const x = el('button', 'dsgn-te-chip__x', 'x'); x.type = 'button'; x.title = str('teRemoveColour', 'Remove colour');
       x.addEventListener('click', () => { data.colorways.splice(i, 1); renderColorways(); void saveMeta({ colorways: data.colorways }); });
       chip.append(swatch, name, x);
       colorwaysWrap.appendChild(chip);
     });
-    const add = el('button', 'button button-small', '+ Colour'); add.type = 'button';
-    add.addEventListener('click', () => { const c: Colorway = { name: 'New colour', hex: '#2563eb' }; data.colorways.push(c); renderColorways(); void saveMeta({ colorways: data.colorways }); });
+    const add = el('button', 'button button-small', str('teAddColour', '+ Colour')); add.type = 'button';
+    add.addEventListener('click', () => { const c: Colorway = { name: str('teNewColour', 'New colour'), hex: '#2563eb' }; data.colorways.push(c); renderColorways(); void saveMeta({ colorways: data.colorways }); });
     colorwaysWrap.appendChild(add);
   }
   renderColorways();
@@ -97,12 +98,12 @@ export function mountTemplateEditor(root: HTMLElement): void {
       b.addEventListener('click', () => { viewId = v.id; active = data.areas.findIndex((a) => a.viewId === viewId); stage.pen = false; refresh(); });
       viewsBar.appendChild(b);
     }
-    const add = el('button', 'dsgn-te-tab dsgn-te-tab--add', '+ Add view'); add.type = 'button';
+    const add = el('button', 'dsgn-te-tab dsgn-te-tab--add', str('teAddView', '+ Add view')); add.type = 'button';
     add.addEventListener('click', () => {
-      const name = window.prompt('Name of the new view (for example Back, Left sleeve, Lid)');
+      const name = window.prompt(str('teViewPrompt', 'Name of the new view (for example Back, Left sleeve, Lid)'));
       if (!name) return;
       const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `view-${data.views.length + 1}`;
-      if (data.views.some((x) => x.id === id)) return flash('A view with that name exists.', true);
+      if (data.views.some((x) => x.id === id)) return flash(str('teViewExists', 'A view with that name exists.'), true);
       const view: View = { id, name };
       data.views.push(view);
       void saveMeta({ views: data.views });
@@ -110,9 +111,9 @@ export function mountTemplateEditor(root: HTMLElement): void {
     });
     viewsBar.appendChild(add);
     if (data.views.length > 1) {
-      const remove = el('button', 'dsgn-te-tab dsgn-te-tab--remove', 'Remove this view'); remove.type = 'button';
+      const remove = el('button', 'dsgn-te-tab dsgn-te-tab--remove', str('teRemoveView', 'Remove this view')); remove.type = 'button';
       remove.addEventListener('click', () => {
-        if (!window.confirm(`Remove the "${viewId}" view, its photo and its print areas?`)) return;
+        if (!window.confirm(fmt('teRemoveViewConfirm', 'Remove the "%s" view, its photo and its print areas?', viewId))) return;
         data.views = data.views.filter((v) => v.id !== viewId);
         data.areas = data.areas.filter((a) => a.viewId !== viewId);
         data.layers = data.layers.filter((l) => l.view !== viewId);
@@ -127,9 +128,9 @@ export function mountTemplateEditor(root: HTMLElement): void {
       const card = el('div', `dsgn-te-image ${layer ? 'has-image' : ''}`);
       const thumb = el('div', 'dsgn-te-image__thumb');
       if (layer) { const img = new Image(); img.src = layer.url; img.alt = ''; thumb.appendChild(img); }
-      const label = el('div', 'dsgn-te-image__label', ROLE_LABELS[role] ?? role);
+      const label = el('div', 'dsgn-te-image__label', roleLabels()[role] ?? role);
       const input = el('input'); input.type = 'file'; input.accept = IMAGE_ACCEPT; input.hidden = true;
-      const pick = el('button', 'button button-small', layer ? 'Replace' : 'Upload'); pick.type = 'button';
+      const pick = el('button', 'button button-small', layer ? str('teReplace', 'Replace') : str('teUpload', 'Upload')); pick.type = 'button';
       pick.addEventListener('click', () => input.click());
       input.addEventListener('change', async () => {
         const picked = input.files?.[0];
@@ -143,18 +144,18 @@ export function mountTemplateEditor(root: HTMLElement): void {
           const res = await api(`templates/${data.id}/views/${viewId}/image`, { method: 'POST', body: form }) as { url: string };
           data.layers = data.layers.filter((l) => !(l.role === role && l.view === viewId));
           data.layers.push({ role, view: viewId, url: `${res.url}${res.url.includes('?') ? '&' : '?'}v=${Date.now()}`, src: '' });
-          flash('Image saved.');
+          flash(str('teImageSaved', 'Image saved.'));
           refresh();
         } catch (error) { flash((error as Error).message, true); pick.disabled = false; }
       });
       const actions = el('div', 'dsgn-te-image__actions');
       actions.append(pick, input);
       if (role === 'colorable') {
-        const detect = el('button', 'button button-small', 'Detect garment'); detect.type = 'button';
-        detect.title = 'Builds the mask from the product photo, starting from the print area on the garment.';
+        const detect = el('button', 'button button-small', str('teDetect', 'Detect garment')); detect.type = 'button';
+        detect.title = str('teDetectHint', 'Builds the mask from the product photo, starting from the print area on the garment.');
         detect.addEventListener('click', async () => {
           detect.disabled = true;
-          detect.textContent = 'Detecting...';
+          detect.textContent = str('teDetecting', 'Detecting...');
           try {
             const blob = await garmentMaskPng(viewId);
             const form = new FormData();
@@ -163,14 +164,14 @@ export function mountTemplateEditor(root: HTMLElement): void {
             const res = await api(`templates/${data.id}/views/${viewId}/image`, { method: 'POST', body: form }) as { url: string };
             data.layers = data.layers.filter((l) => !(l.role === 'colorable' && l.view === viewId));
             data.layers.push({ role: 'colorable', view: viewId, url: `${res.url}${res.url.includes('?') ? '&' : '?'}v=${Date.now()}`, src: '' });
-            flash('Garment mask saved. Check it on the product page with each colour.');
+            flash(str('teMaskSaved', 'Garment mask saved. Check it on the product page with each colour.'));
             refresh();
-          } catch (error) { flash((error as Error).message, true); detect.disabled = false; detect.textContent = 'Detect garment'; }
+          } catch (error) { flash((error as Error).message, true); detect.disabled = false; detect.textContent = str('teDetect', 'Detect garment'); }
         });
         actions.appendChild(detect);
       }
       if (layer && layer.view === viewId) {
-        const del = el('button', 'button-link-delete', 'Remove'); del.type = 'button';
+        const del = el('button', 'button-link-delete', str('remove', 'Remove')); del.type = 'button';
         del.addEventListener('click', async () => { await api(`templates/${data.id}/views/${viewId}/image?role=${role}`, { method: 'DELETE' }); data.layers = data.layers.filter((l) => l !== layer); refresh(); });
         actions.appendChild(del);
       }
@@ -183,8 +184,8 @@ export function mountTemplateEditor(root: HTMLElement): void {
   async function garmentMaskPng(forView: string): Promise<Blob> {
     const url = data.layers.find((l) => l.role === 'base' && (l.view === forView || l.view === '*'))?.url;
     const area = data.areas.find((a) => a.viewId === forView);
-    if (!url) throw new Error('Upload the product photo for this view first.');
-    if (!area) throw new Error('Add a print area on the garment first; detection starts from it.');
+    if (!url) throw new Error(str('teNeedPhoto', 'Upload the product photo for this view first.'));
+    if (!area) throw new Error(str('teNeedArea', 'Add a print area on the garment first; detection starts from it.'));
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = url;
@@ -197,18 +198,18 @@ export function mountTemplateEditor(root: HTMLElement): void {
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const found = detectGarment(pixels.data, canvas.width, canvas.height, { x: area.mockup.x, y: area.mockup.y, w: area.mockup.w, h: area.mockup.h });
-    if (!found) throw new Error('No garment found around the print area. Move the area onto the garment or upload a mask.');
+    if (!found) throw new Error(str('teNoGarment', 'No garment found around the print area. Move the area onto the garment or upload a mask.'));
     for (let i = 0, p = 0; i < found.mask.length; i++, p += 4) {
       pixels.data[p] = 255; pixels.data[p + 1] = 255; pixels.data[p + 2] = 255; pixels.data[p + 3] = found.mask[i]!;
     }
     ctx.putImageData(pixels, 0, 0);
-    return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not encode the mask.'))), 'image/png'));
+    return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error(str('teEncodeFailed', 'Could not encode the mask.')))), 'image/png'));
   }
 
   const zoombar = el('div', 'dsgn-te-zoom');
   const zoomLabel = el('span', '', '100%');
   const zoomBtn = (label: string, f: number): HTMLButtonElement => { const b = el('button', 'button button-small', label); b.type = 'button'; b.addEventListener('click', () => { stage.setZoom(f ? stage.getZoom() * f : 1); zoomLabel.textContent = `${Math.round(stage.getZoom() * 100)}%`; }); return b; };
-  zoombar.append(zoomBtn('-', 1 / 1.25), zoomLabel, zoomBtn('+', 1.25), zoomBtn('Fit', 0), el('span', 'dsgn-te-hint', 'Drag the box to place the area. Corners resize at the real aspect ratio, hold Shift to change the size in mm. The handle above rotates.'));
+  zoombar.append(zoomBtn('-', 1 / 1.25), zoomLabel, zoomBtn('+', 1.25), zoomBtn(str('teFit', 'Fit'), 0), el('span', 'dsgn-te-hint', str('teStageHint', 'Drag the box to place the area. Corners resize at the real aspect ratio, hold Shift to change the size in mm. The handle above rotates.')));
 
   const body = el('div', 'dsgn-te-body');
   const main = el('div', 'dsgn-te-main');

@@ -84,10 +84,9 @@ final class AdminMenu {
 			'restUrl'   => esc_url_raw( rest_url( AbstractController::NAMESPACE . '/' ) ),
 			'restNonce' => wp_create_nonce( 'wp_rest' ),
 			'pluginUrl' => VISUARO_URL,
-			'i18n'      => array(
-				'saved'      => __( 'Saved', 'visuaro-product-designer-for-woocommerce' ),
+			'defaultDpi' => \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi(),
+			'i18n'      => TemplateEditorStrings::strings() + array(
 				'error'      => __( 'Something went wrong.', 'visuaro-product-designer-for-woocommerce' ),
-				'queued'     => __( 'Print files queued for generation. Refresh in a moment.', 'visuaro-product-designer-for-woocommerce' ),
 				'generating' => __( 'Generating...', 'visuaro-product-designer-for-woocommerce' ),
 				'genFailed'  => __( 'Print files could not be generated.', 'visuaro-product-designer-for-woocommerce' ),
 				'genSlow'    => __( 'Still generating in the background. Reload this page in a minute.', 'visuaro-product-designer-for-woocommerce' ),

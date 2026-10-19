@@ -26,10 +26,15 @@ final class GdEffects {
 	 * Paint a gradient through the alpha of $shape (white where paint goes) onto $target.
 	 *
 	 * @param array{type: string, angle: float|int, stops: list<array{offset: float|int, color: string}>} $gradient Gradient.
+	 * @param array{0: int, 1: int, 2: int, 3: int}|null                                                 $box      Layer box (x, y, w, h) the gradient spans when the image is padded, or null for the whole image.
 	 */
-	public static function gradientThrough( $target, $shape, array $gradient ): void {
+	public static function gradientThrough( $target, $shape, array $gradient, ?array $box = null ): void {
 		$w     = imagesx( $target );
 		$h     = imagesy( $target );
+		$bx    = null !== $box ? (float) $box[0] : 0.0;
+		$by    = null !== $box ? (float) $box[1] : 0.0;
+		$bw    = null !== $box ? max( 1.0, (float) $box[2] ) : (float) $w;
+		$bh    = null !== $box ? max( 1.0, (float) $box[3] ) : (float) $h;
 		$stops = array();
 		foreach ( $gradient['stops'] as $stop ) {
 			$stops[] = array( max( 0.0, min( 1.0, (float) $stop['offset'] ) ), self::rgba( (string) $stop['color'] ) );
@@ -40,9 +45,9 @@ final class GdEffects {
 		}
 		$radial = 'radial' === ( $gradient['type'] ?? 'linear' );
 		$angle  = deg2rad( (float) ( $gradient['angle'] ?? 90 ) );
-		$len    = abs( cos( $angle ) ) * $w + abs( sin( $angle ) ) * $h;
-		$cx     = $w / 2;
-		$cy     = $h / 2;
+		$len    = abs( cos( $angle ) ) * $bw + abs( sin( $angle ) ) * $bh;
+		$cx     = $bx + $bw / 2;
+		$cy     = $by + $bh / 2;
 		imagealphablending( $target, false );
 		for ( $y = 0; $y < $h; $y++ ) {
 			for ( $x = 0; $x < $w; $x++ ) {
@@ -50,7 +55,7 @@ final class GdEffects {
 				if ( $a <= 0 ) {
 					continue;
 				}
-				$t                      = $radial ? hypot( $x - $cx, $y - $cy ) / max( 1.0, max( $w, $h ) / 2 ) : ( ( ( $x - $cx ) * cos( $angle ) + ( $y - $cy ) * sin( $angle ) ) / max( 1.0, $len ) ) + 0.5;
+				$t                      = $radial ? hypot( $x - $cx, $y - $cy ) / max( 1.0, max( $bw, $bh ) / 2 ) : ( ( ( $x - $cx ) * cos( $angle ) + ( $y - $cy ) * sin( $angle ) ) / max( 1.0, $len ) ) + 0.5;
 				list( $r, $g, $b, $sa ) = self::sample( $stops, max( 0.0, min( 1.0, $t ) ) );
 				$existing               = imagecolorat( $target, $x, $y );
 				$ea                     = 127 - ( ( $existing >> 24 ) & 0x7F );
@@ -291,6 +296,66 @@ final class GdEffects {
 				imagefilter( $image, IMG_FILTER_GAUSSIAN_BLUR );
 			}
 		}
+	}
+
+	/**
+	 * One colour through the CSS filter chain the canvas applies (brightness,
+	 * contrast, saturate, hue-rotate, grayscale, sepia, invert), for vector
+	 * artwork whose colours can be adjusted exactly. Blur has no vector form.
+	 *
+	 * @param array<string, float|int> $filters Filters.
+	 */
+	public static function filterHex( array $filters, string $hex ): string {
+		$rgb = Rgb::fromHex( substr( $hex, 0, 7 ) );
+		if ( null === $rgb ) {
+			return $hex;
+		}
+		$c = array( $rgb->r / 255, $rgb->g / 255, $rgb->b / 255 );
+		if ( isset( $filters['brightness'] ) ) {
+			$k = max( 0.0, 1 + (float) $filters['brightness'] / 100 );
+			$c = array_map( static fn( float $v ): float => $v * $k, $c );
+		}
+		if ( isset( $filters['contrast'] ) ) {
+			$k = max( 0.0, 1 + (float) $filters['contrast'] / 100 );
+			$c = array_map( static fn( float $v ): float => ( $v - 0.5 ) * $k + 0.5, $c );
+		}
+		$c = array_map( static fn( float $v ): float => max( 0.0, min( 1.0, $v ) ), $c );
+		if ( isset( $filters['saturation'] ) ) {
+			$s = max( 0.0, 1 + (float) $filters['saturation'] / 100 );
+			$c = self::matrix( $c, array( 0.213 + 0.787 * $s, 0.715 - 0.715 * $s, 0.072 - 0.072 * $s, 0.213 - 0.213 * $s, 0.715 + 0.285 * $s, 0.072 - 0.072 * $s, 0.213 - 0.213 * $s, 0.715 - 0.715 * $s, 0.072 + 0.928 * $s ) );
+		}
+		if ( ! empty( $filters['grayscale'] ) ) {
+			$g = 1 - min( 1.0, (float) $filters['grayscale'] / 100 );
+			$c = self::matrix( $c, array( 0.2126 + 0.7874 * $g, 0.7152 - 0.7152 * $g, 0.0722 - 0.0722 * $g, 0.2126 - 0.2126 * $g, 0.7152 + 0.2848 * $g, 0.0722 - 0.0722 * $g, 0.2126 - 0.2126 * $g, 0.7152 - 0.7152 * $g, 0.0722 + 0.9278 * $g ) );
+		}
+		if ( ! empty( $filters['sepia'] ) ) {
+			$s = 1 - min( 1.0, (float) $filters['sepia'] / 100 );
+			$c = self::matrix( $c, array( 0.393 + 0.607 * $s, 0.769 - 0.769 * $s, 0.189 - 0.189 * $s, 0.349 - 0.349 * $s, 0.686 + 0.314 * $s, 0.168 - 0.168 * $s, 0.272 - 0.272 * $s, 0.534 - 0.534 * $s, 0.131 + 0.869 * $s ) );
+		}
+		if ( ! empty( $filters['hue'] ) ) {
+			$a = deg2rad( (float) $filters['hue'] );
+			$k = cos( $a );
+			$n = sin( $a );
+			$c = self::matrix( $c, array( 0.213 + $k * 0.787 - $n * 0.213, 0.715 - $k * 0.715 - $n * 0.715, 0.072 - $k * 0.072 + $n * 0.928, 0.213 - $k * 0.213 + $n * 0.143, 0.715 + $k * 0.285 + $n * 0.140, 0.072 - $k * 0.072 - $n * 0.283, 0.213 - $k * 0.213 - $n * 0.787, 0.715 - $k * 0.715 + $n * 0.715, 0.072 + $k * 0.928 + $n * 0.072 ) );
+		}
+		if ( ! empty( $filters['invert'] ) ) {
+			$i = min( 1.0, (float) $filters['invert'] / 100 );
+			$c = array_map( static fn( float $v ): float => $v + ( 1 - 2 * $v ) * $i, $c );
+		}
+		return sprintf( '#%02x%02x%02x', (int) round( max( 0.0, min( 1.0, $c[0] ) ) * 255 ), (int) round( max( 0.0, min( 1.0, $c[1] ) ) * 255 ), (int) round( max( 0.0, min( 1.0, $c[2] ) ) * 255 ) );
+	}
+
+	/**
+	 * @param array{0: float, 1: float, 2: float} $c Colour 0..1.
+	 * @param list<float>                         $m Row major 3x3 matrix.
+	 * @return array{0: float, 1: float, 2: float}
+	 */
+	private static function matrix( array $c, array $m ): array {
+		return array(
+			max( 0.0, min( 1.0, $m[0] * $c[0] + $m[1] * $c[1] + $m[2] * $c[2] ) ),
+			max( 0.0, min( 1.0, $m[3] * $c[0] + $m[4] * $c[1] + $m[5] * $c[2] ) ),
+			max( 0.0, min( 1.0, $m[6] * $c[0] + $m[7] * $c[1] + $m[8] * $c[2] ) ),
+		);
 	}
 
 	private static function perPixel( $image, float $sat, float $gray, float $sepia, float $hue, float $invert ): void {

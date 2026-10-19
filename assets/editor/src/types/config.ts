@@ -13,10 +13,15 @@ export interface Bootstrap {
   primary: string;
   branding: boolean;
   cartUrl: string;
+  /** Store API add to cart endpoint and nonce, used when the product form adds to the cart without a page load (block themes). */
+  storeApiUrl?: string;
+  storeApiNonce?: string;
   i18n: Record<string, string>;
   renderer?: 'auto' | 'webgpu' | 'webgl2' | 'canvas2d';
   /** Plugin assets folder URL (ends with a slash), used for bundled sticker artwork. */
   assetsUrl?: string;
+  /** Store currency as an ISO 4217 code, for analytics events (added by Visuaro Pro). */
+  currency?: string;
 }
 
 export interface PrintAreaDto {
@@ -105,6 +110,11 @@ export interface AssetDto {
   preview: string | null;
   url: string;
   kind: string;
+  /** Clipart only: category slug and display name ('' when uncategorised). */
+  categoryId?: string;
+  category?: string;
+  /** Clipart only: the surcharge shown on the tile, already formatted (for example "+$1.00"). */
+  priceLabel?: string;
 }
 
 export interface ConfigResponse {
@@ -143,7 +153,8 @@ export interface PreflightFinding {
   message: string;
   viewId: string;
   layerIds: string[];
-  autoFix: { type: string | null; key?: string; value?: number; dpi?: number } | null;
+  /** Fix types: remove_layer, fit_to_area, fit_to_safe, set, scale_to_dpi, reset_aspect, clamp_ink and replace_colors (replace maps lowercase hex to the new colour). */
+  autoFix: { type: string | null; key?: string; value?: number | string; dpi?: number; colors?: string[]; replace?: Record<string, string> } | null;
 }
 
 export interface PreflightReportDto {

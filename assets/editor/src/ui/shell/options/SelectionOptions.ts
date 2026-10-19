@@ -8,6 +8,7 @@ import { scrubField, fontPicker, segmented } from '../../controls/Fields';
 import { colorChip } from '../../controls/ColorField';
 import { childrenBounds, frameOf, layerBounds, scaleChildren, translatePatch } from '../../../core/geometry/Matrix';
 import { BatchCommand, UpdateLayerCommand } from '../../../core/history/Command';
+import { isTransformFixed } from '../../../core/state/LayerConstraints';
 
 const TYPE_ICON: Record<string, string> = { text: 'text', image: 'image', placeholder: 'image', shape: 'shapes', path: 'pen', qrcode: 'qr', barcode: 'qr', group: 'group', field: 'text' };
 const WEIGHTS = [[100, 'Thin'], [300, 'Light'], [400, 'Regular'], [500, 'Medium'], [600, 'Semibold'], [700, 'Bold'], [800, 'Extra bold'], [900, 'Black']] as const;
@@ -27,7 +28,7 @@ export function selectionOptions(e: Editor, b: OptionsBuild): void {
   const moveTo = (axis: 'x' | 'y', mm: number, final: boolean): void => {
     const current = box();
     const delta = mm / PT_TO_MM - current[axis];
-    const commands = e.store.selectedLayers().filter((l) => !l.locked).map((l) => new UpdateLayerCommand(e.store.viewIdOf(l.id) ?? e.store.activeViewId, l.id, translatePatch(l, axis === 'x' ? delta : 0, axis === 'y' ? delta : 0), 'Move'));
+    const commands = e.store.selectedLayers().filter((l) => !isTransformFixed(l)).map((l) => new UpdateLayerCommand(e.store.viewIdOf(l.id) ?? e.store.activeViewId, l.id, translatePatch(l, axis === 'x' ? delta : 0, axis === 'y' ? delta : 0), 'Move'));
     if (commands.length) e.store.execute(new BatchCommand(commands, 'Move'), final ? null : 'opt-move');
     if (final) e.store.seal();
   };
@@ -39,7 +40,7 @@ export function selectionOptions(e: Editor, b: OptionsBuild): void {
     let linked = first.type === 'image' || first.type === 'text' || first.type === 'group' || first.type === 'qrcode';
     const resize = (dim: 'w' | 'h', mm: number, final: boolean): void => {
       const layer = live();
-      if (!layer || layer.locked) return;
+      if (!layer || isTransformFixed(layer)) return;
       const f = frameOf(layer);
       const ratio = f.width / Math.max(0.0001, f.height);
       const wPt = dim === 'w' ? mm / PT_TO_MM : linked ? (mm / PT_TO_MM) * ratio : f.width;

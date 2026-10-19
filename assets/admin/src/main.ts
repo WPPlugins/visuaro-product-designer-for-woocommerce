@@ -1,6 +1,7 @@
 import './admin.css';
 import { mountTemplateEditor } from './template/index';
 import { mountTemplateWizard } from './template/wizard';
+import { mountClipartUpload, initConfirmClicks } from './clipart';
 import { globals, post, str, generateRow, selectedRows, ready } from './api';
 
 function initTemplateCards(): void {
@@ -136,4 +137,7 @@ ready(() => {
   const wizard = document.querySelector<HTMLElement>('[data-dsgn-template-wizard]');
   if (wizard) mountTemplateWizard(wizard);
   initTemplateCards();
+  initConfirmClicks();
+  const clipart = document.querySelector<HTMLFormElement>('form[data-dsgn-clipart-upload]');
+  if (clipart) mountClipartUpload(clipart);
 });

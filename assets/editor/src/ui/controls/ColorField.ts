@@ -22,6 +22,14 @@ export function colorChip(e: Editor, value: string, onChange: (hex: string, fina
   };
   chip.addEventListener('click', () => {
     const ws = e.workspace;
+    // A product with a colour palette offers only its colours.
+    const palette = e.colorPalette();
+    if (palette) {
+      let close = (): void => undefined;
+      const grid = h('div', { class: 'dsgn-cp dsgn-cp--palette' }, h('div', { class: 'dsgn-cp__group' }, e.t('productPalette')), h('div', { class: 'dsgn-cp__swatches' }, ...palette.map((c) => h('button', { type: 'button', class: `dsgn-cp__swatch ${c === current.toLowerCase() ? 'is-active' : ''}`, style: { background: c }, title: c, 'aria-label': c, onClick: () => { chip.setValue(c); onChange(c, true); close(); } }))));
+      close = openPopover(chip, grid, { className: 'dsgn-popover--color', label: opts.label ?? e.t('color') });
+      return;
+    }
     const picker = colorPicker(current, (next, final) => {
       chip.setValue(next);
       onChange(next, final);

@@ -31,6 +31,14 @@ defined( 'ABSPATH' ) || exit;
 						<?php if ( $product ) : ?>
 							<a class="button" href="<?php echo esc_url( add_query_arg( 'visuaro_design', $design['id'], $product->get_permalink() ) ); ?>"><?php esc_html_e( 'Open', 'visuaro-product-designer-for-woocommerce' ); ?></a>
 						<?php endif; ?>
+						<form method="post" class="dsgn-saved-card__form">
+							<?php wp_nonce_field( \Visuaro\ProductDesigner\Integrations\WooCommerce\MyAccount\SavedDesignsEndpoint::NONCE ); ?>
+							<input type="hidden" name="visuaro_saved_uuid" value="<?php echo esc_attr( (string) $design['id'] ); ?>" />
+							<button type="submit" class="button" name="visuaro_saved_action" value="duplicate"><?php esc_html_e( 'Duplicate', 'visuaro-product-designer-for-woocommerce' ); ?></button>
+							<?php if ( 'ordered' !== $design['status'] ) : ?>
+								<button type="submit" class="button" name="visuaro_saved_action" value="delete"><?php esc_html_e( 'Delete', 'visuaro-product-designer-for-woocommerce' ); ?></button>
+							<?php endif; ?>
+						</form>
 					</div>
 				</div>
 			<?php endforeach; ?>

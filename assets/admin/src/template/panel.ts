@@ -1,4 +1,5 @@
 import { newArea, syncShape, type Area, type AreaKind, type TemplateData } from './model';
+import { str, fmt } from '../api';
 
 export interface PanelCallbacks {
   select(index: number): void;
@@ -30,14 +31,14 @@ function numberField(label: string, value: number, step: number, min: number, on
   return wrap;
 }
 
-const KINDS: { kind: AreaKind; label: string; hint: string }[] = [
-  { kind: 'rect', label: 'Rectangle', hint: 'Classic box' },
-  { kind: 'rounded', label: 'Rounded', hint: 'Rounded corners' },
-  { kind: 'ellipse', label: 'Ellipse', hint: 'Oval or circle' },
-  { kind: 'polygon', label: 'Polygon', hint: 'Hexagon, octagon...' },
-  { kind: 'arc', label: 'Curved band', hint: 'Arched chest or mug wrap' },
-  { kind: 'pen', label: 'Draw', hint: 'Click points on the photo' },
-  { kind: 'svg', label: 'SVG path', hint: 'Paste path data' },
+const kinds = (): { kind: AreaKind; label: string; hint: string }[] => [
+  { kind: 'rect', label: str('teKindRect', 'Rectangle'), hint: str('teKindRectHint', 'Classic box') },
+  { kind: 'rounded', label: str('teKindRounded', 'Rounded'), hint: str('teKindRoundedHint', 'Rounded corners') },
+  { kind: 'ellipse', label: str('teKindEllipse', 'Ellipse'), hint: str('teKindEllipseHint', 'Oval or circle') },
+  { kind: 'polygon', label: str('teKindPolygon', 'Polygon'), hint: str('teKindPolygonHint', 'Hexagon, octagon...') },
+  { kind: 'arc', label: str('teKindArc', 'Curved band'), hint: str('teKindArcHint', 'Arched chest or mug wrap') },
+  { kind: 'pen', label: str('teKindPen', 'Draw'), hint: str('teKindPenHint', 'Click points on the photo') },
+  { kind: 'svg', label: str('teKindSvg', 'SVG path'), hint: str('teKindSvgHint', 'Paste path data') },
 ];
 
 /** Side panel: area list, shape tools and physical settings. */
@@ -58,36 +59,36 @@ export class Panel {
       if (a.viewId !== viewId) return;
       const row = el('button', `dsgn-te-item ${i === active ? 'is-active' : ''}`);
       row.type = 'button';
-      row.append(el('span', 'dsgn-te-item__name', a.name), el('span', 'dsgn-te-item__meta', `${a.widthMm} x ${a.heightMm} mm, ${KINDS.find((k) => k.kind === a.params.kind)?.label ?? a.shape}`));
+      row.append(el('span', 'dsgn-te-item__name', a.name), el('span', 'dsgn-te-item__meta', `${a.widthMm} x ${a.heightMm} mm, ${kinds().find((k) => k.kind === a.params.kind)?.label ?? a.shape}`));
       row.addEventListener('click', () => this.cb.select(i));
       list.appendChild(row);
     });
-    const add = el('button', 'button', '+ Add print area');
+    const add = el('button', 'button', `+ ${str('addArea', 'Add print area')}`);
     add.type = 'button';
     add.addEventListener('click', () => {
       const count = areas.filter((a) => a.viewId === viewId).length;
-      areas.push(newArea(viewId, count ? `Print area ${count + 1}` : 'Print area'));
+      areas.push(newArea(viewId, count ? fmt('teAreaNumbered', 'Print area %d', count + 1) : str('teArea', 'Print area')));
       this.cb.select(areas.length - 1);
       this.cb.changed();
     });
     const head = el('div', 'dsgn-te-panel__head');
-    head.append(el('h3', '', 'Print areas'), add);
+    head.append(el('h3', '', str('tePrintAreas', 'Print areas')), add);
     this.el.append(head, list);
     const area = areas[active];
     if (area && area.viewId === viewId) this.areaForm(area, active, pen);
     const actions = el('div', 'dsgn-te-actions');
-    const save = el('button', 'button button-primary button-hero', 'Save print areas');
+    const save = el('button', 'button button-primary button-hero', str('teSaveAreas', 'Save print areas'));
     save.type = 'button';
     save.addEventListener('click', async () => {
       save.disabled = true;
-      this.status.textContent = 'Saving...';
+      this.status.textContent = str('teSaving', 'Saving...');
       this.status.className = 'dsgn-te-status';
       try {
         await this.cb.save();
-        this.status.textContent = 'Saved. Customers see the new areas immediately.';
+        this.status.textContent = str('teAreasSaved', 'Saved. Customers see the new areas immediately.');
         this.status.classList.add('is-ok');
       } catch (error) {
-        this.status.textContent = (error as Error).message || 'Could not save.';
+        this.status.textContent = (error as Error).message || str('teSaveFailed', 'Could not save.');
         this.status.classList.add('is-error');
       } finally {
         save.disabled = false;
@@ -100,20 +101,20 @@ export class Panel {
   private areaForm(area: Area, index: number, pen: boolean): void {
     const form = el('div', 'dsgn-te-form');
     const name = el('label', 'dsgn-te-field dsgn-te-field--full');
-    name.append(el('span', '', 'Name'));
+    name.append(el('span', '', str('teName', 'Name')));
     const nameInput = el('input');
     nameInput.type = 'text';
     nameInput.value = area.name;
-    nameInput.addEventListener('change', () => { area.name = nameInput.value.trim() || 'Print area'; this.cb.changed(); });
+    nameInput.addEventListener('change', () => { area.name = nameInput.value.trim() || str('teArea', 'Print area'); this.cb.changed(); });
     name.appendChild(nameInput);
     form.appendChild(name);
     form.append(
-      numberField('Width', area.widthMm, 0.5, 1, (v) => { const ratio = area.mockup.w / area.widthMm; area.widthMm = v; area.mockup.w = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, 'mm'),
-      numberField('Height', area.heightMm, 0.5, 1, (v) => { const ratio = area.mockup.h / area.heightMm; area.heightMm = v; area.mockup.h = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, 'mm'),
-      numberField('Bleed', area.bleedMm, 0.5, 0, (v) => { area.bleedMm = v; this.cb.changed(); }, 'mm'),
-      numberField('Safe zone', area.safeMm, 0.5, 0, (v) => { area.safeMm = v; this.cb.changed(); }, 'mm'),
-      numberField('Target DPI', area.targetDpi, 1, 36, (v) => { area.targetDpi = Math.round(v); this.cb.changed(); }),
-      numberField('Rotation', area.mockup.rotation ?? 0, 1, -180, (v) => { area.mockup.rotation = v; this.cb.changed(); }, 'deg'),
+      numberField(str('teWidth', 'Width'), area.widthMm, 0.5, 1, (v) => { const ratio = area.mockup.w / area.widthMm; area.widthMm = v; area.mockup.w = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, 'mm'),
+      numberField(str('teHeight', 'Height'), area.heightMm, 0.5, 1, (v) => { const ratio = area.mockup.h / area.heightMm; area.heightMm = v; area.mockup.h = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, 'mm'),
+      numberField(str('teBleed', 'Bleed'), area.bleedMm, 0.5, 0, (v) => { area.bleedMm = v; this.cb.changed(); }, 'mm'),
+      numberField(str('teSafe', 'Safe zone'), area.safeMm, 0.5, 0, (v) => { area.safeMm = v; this.cb.changed(); }, 'mm'),
+      numberField(str('teDpi', 'Target DPI'), area.targetDpi, 1, 36, (v) => { area.targetDpi = Math.round(v); this.cb.changed(); }),
+      numberField(str('teRotation', 'Rotation'), area.mockup.rotation ?? 0, 1, -180, (v) => { area.mockup.rotation = v; this.cb.changed(); }, str('teDeg', 'deg')),
     );
     const photo = this.cb.imageSize?.();
     if (photo && photo.width > 0 && photo.height > 0) {
@@ -121,8 +122,8 @@ export class Panel {
       const mmRatio = area.widthMm / area.heightMm;
       if (Math.abs(boxRatio / mmRatio - 1) > 0.03) {
         const note = el('div', 'dsgn-te-note dsgn-te-field--full');
-        note.append(el('span', '', `The box on the photo is not shaped like ${Math.round(area.widthMm)} x ${Math.round(area.heightMm)} mm, so the print area is shown centred inside it (as customers see it). `));
-        const fit = el('button', 'button button-small', 'Fit box to size');
+        note.append(el('span', '', `${fmt('teBoxMismatch', 'The box on the photo is not shaped like %1$s x %2$s mm, so the print area is shown centred inside it (as customers see it).', Math.round(area.widthMm), Math.round(area.heightMm))} `));
+        const fit = el('button', 'button button-small', str('teFitBox', 'Fit box to size'));
         fit.type = 'button';
         fit.addEventListener('click', () => {
           const cx = area.mockup.x + area.mockup.w / 2;
@@ -141,7 +142,7 @@ export class Panel {
       }
     }
     const shapes = el('div', 'dsgn-te-shapes');
-    for (const k of KINDS) {
+    for (const k of kinds()) {
       const b = el('button', `dsgn-te-shape ${area.params.kind === k.kind ? 'is-active' : ''}`);
       b.type = 'button';
       b.title = k.hint;
@@ -157,14 +158,14 @@ export class Panel {
       shapes.appendChild(b);
     }
     const shapeWrap = el('div', 'dsgn-te-field dsgn-te-field--full');
-    shapeWrap.append(el('span', '', 'Shape'), shapes);
+    shapeWrap.append(el('span', '', str('teShape', 'Shape')), shapes);
     form.appendChild(shapeWrap);
     const p = area.params;
-    if (p.kind === 'rounded') form.appendChild(numberField('Corner radius', p.radius ?? 10, 0.5, 0, (v) => { p.radius = v; syncShape(area); this.cb.changed(); }, 'mm'));
-    if (p.kind === 'polygon') form.appendChild(numberField('Sides', p.sides ?? 6, 1, 3, (v) => { p.sides = Math.round(v); syncShape(area); this.cb.changed(); }));
+    if (p.kind === 'rounded') form.appendChild(numberField(str('teCornerRadius', 'Corner radius'), p.radius ?? 10, 0.5, 0, (v) => { p.radius = v; syncShape(area); this.cb.changed(); }, 'mm'));
+    if (p.kind === 'polygon') form.appendChild(numberField(str('teSides', 'Sides'), p.sides ?? 6, 1, 3, (v) => { p.sides = Math.round(v); syncShape(area); this.cb.changed(); }));
     if (p.kind === 'arc') {
       const wrap = el('label', 'dsgn-te-field dsgn-te-field--full');
-      wrap.append(el('span', '', `Curve ${Math.round((p.bend ?? 0.4) * 100)}%`));
+      wrap.append(el('span', '', `${str('teCurve', 'Curve')} ${Math.round((p.bend ?? 0.4) * 100)}%`));
       const range = el('input');
       range.type = 'range'; range.min = '-100'; range.max = '100'; range.value = String(Math.round((p.bend ?? 0.4) * 100));
       range.addEventListener('input', () => { p.bend = parseInt(range.value, 10) / 100; syncShape(area); this.cb.changed(); });
@@ -173,22 +174,22 @@ export class Panel {
     }
     if (p.kind === 'pen') {
       const tools = el('div', 'dsgn-te-field dsgn-te-field--full');
-      const toggle = el('button', `button ${pen ? 'button-primary' : ''}`, pen ? 'Finish drawing' : 'Add points');
+      const toggle = el('button', `button ${pen ? 'button-primary' : ''}`, pen ? str('teFinishDrawing', 'Finish drawing') : str('teAddPoints', 'Add points'));
       toggle.type = 'button';
       toggle.addEventListener('click', () => this.cb.togglePen(!pen));
       const smooth = el('label', 'dsgn-te-check');
       const cb = el('input'); cb.type = 'checkbox'; cb.checked = p.smooth !== false;
       cb.addEventListener('change', () => { p.smooth = cb.checked; syncShape(area); this.cb.changed(); });
-      smooth.append(cb, document.createTextNode(' Smooth curve'));
-      const clearBtn = el('button', 'button-link', 'Clear points');
+      smooth.append(cb, document.createTextNode(` ${str('teSmooth', 'Smooth curve')}`));
+      const clearBtn = el('button', 'button-link', str('teClearPoints', 'Clear points'));
       clearBtn.type = 'button';
       clearBtn.addEventListener('click', () => { p.points = []; syncShape(area); this.cb.changed(); });
-      tools.append(el('span', '', `${p.points?.length ?? 0} points. Click the photo to add, drag to move, double click to finish.`), toggle, smooth, clearBtn);
+      tools.append(el('span', '', fmt('tePointsHint', '%d points. Click the photo to add, drag to move, double click to finish.', p.points?.length ?? 0)), toggle, smooth, clearBtn);
       form.appendChild(tools);
     }
     if (p.kind === 'svg') {
       const wrap = el('label', 'dsgn-te-field dsgn-te-field--full');
-      wrap.append(el('span', '', 'SVG path data (M, L, C, Q, Z)'));
+      wrap.append(el('span', '', str('teSvgPath', 'SVG path data (M, L, C, Q, Z)')));
       const ta = el('textarea');
       ta.rows = 3;
       ta.value = p.d ?? '';
@@ -197,7 +198,7 @@ export class Panel {
       form.appendChild(wrap);
     }
     const methods = el('div', 'dsgn-te-field dsgn-te-field--full');
-    methods.append(el('span', '', 'Allowed print methods (none selected = all)'));
+    methods.append(el('span', '', str('teMethods', 'Allowed print methods (none selected = all)')));
     const box = el('div', 'dsgn-te-methods');
     for (const m of this.data.methods) {
       const l = el('label', 'dsgn-te-check');
@@ -209,14 +210,14 @@ export class Panel {
     methods.appendChild(box);
     form.appendChild(methods);
     const row = el('div', 'dsgn-te-row');
-    const dup = el('button', 'button', 'Duplicate');
+    const dup = el('button', 'button', str('teDuplicate', 'Duplicate'));
     dup.type = 'button';
-    dup.addEventListener('click', () => { this.data.areas.push({ ...structuredClone(area), key: `area-${Date.now().toString(36)}`, name: `${area.name} copy` }); this.cb.select(this.data.areas.length - 1); this.cb.changed(); });
+    dup.addEventListener('click', () => { this.data.areas.push({ ...structuredClone(area), key: `area-${Date.now().toString(36)}`, name: fmt('teCopyOf', '%s copy', area.name) }); this.cb.select(this.data.areas.length - 1); this.cb.changed(); });
     const copyTo = el('select');
-    copyTo.append(new Option('Copy to view...', ''));
+    copyTo.append(new Option(str('teCopyTo', 'Copy to view...'), ''));
     for (const v of this.data.views) if (v.id !== area.viewId) copyTo.append(new Option(v.name, v.id));
     copyTo.addEventListener('change', () => { if (!copyTo.value) return; this.data.areas.push({ ...structuredClone(area), key: `area-${Date.now().toString(36)}`, viewId: copyTo.value }); copyTo.value = ''; this.cb.changed(); });
-    const remove = el('button', 'button-link-delete', 'Remove');
+    const remove = el('button', 'button-link-delete', str('remove', 'Remove'));
     remove.type = 'button';
     remove.addEventListener('click', () => { this.data.areas.splice(index, 1); this.cb.select(-1); this.cb.changed(); });
     row.append(dup, copyTo, remove);

@@ -18,6 +18,7 @@ use Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager;
 use Visuaro\ProductDesigner\Security\Audit\AuditLogger;
 use Visuaro\ProductDesigner\Security\Policy\DesignPolicy;
 use Visuaro\ProductDesigner\Security\Validator\DesignDocumentValidator;
+use Visuaro\ProductDesigner\Security\Validator\PixelGuard;
 use Visuaro\ProductDesigner\Support\Json;
 use Visuaro\ProductDesigner\Support\Result;
 use Visuaro\ProductDesigner\Support\Str;
@@ -76,10 +77,11 @@ final class DesignService {
 				$uuid     = null;
 			}
 		}
-		$actor = $this->policy->actor( true );
-		if ( 0 === $actor['user_id'] && ! $this->settings->bool( 'allow_guest_designs' ) ) {
+		// Check the guest setting before a guest cookie is issued.
+		if ( ! is_user_logged_in() && ! $this->settings->bool( 'allow_guest_designs' ) ) {
 			return Result::fail( 'login_required', __( 'Please log in to save your design.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 401 ) );
 		}
+		$actor = $this->policy->actor( true );
 		$now = $this->designs->now();
 		if ( null === $existing ) {
 			$uuid = Uuid::v4();
@@ -102,8 +104,20 @@ final class DesignService {
 				return Result::fail( 'save_failed', __( 'The design could not be saved.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 500 ) );
 			}
 		} else {
-			$id = (int) $existing['id'];
+			$id     = (int) $existing['id'];
+			$status = self::nextStatus( (string) $existing['status'], $status );
 			if ( $existing['content_hash'] === $hash && null === $thumbnail && '' === $name ) {
+				// Nothing new to store, but an explicit save still keeps the design out of the abandoned draft purge.
+				if ( $status !== $existing['status'] ) {
+					$this->designs->update(
+						$id,
+						array(
+							'status'     => $status,
+							'updated_at' => $now,
+						)
+					);
+					$existing = $this->designs->find( $id ) ?? $existing;
+				}
 				return Result::ok( $this->present( $existing, $clean ) );
 			}
 		}
@@ -150,6 +164,21 @@ final class DesignService {
 	}
 
 	/**
+	 * The status after a save. An autosave (draft) never turns a saved or
+	 * in-cart design back into a draft, so the abandoned draft purge cannot
+	 * remove it, and a design in the cart stays in the cart.
+	 */
+	public static function nextStatus( string $current, string $requested ): string {
+		if ( 'in_cart' === $current ) {
+			return 'in_cart';
+		}
+		if ( 'draft' === $requested && in_array( $current, array( 'saved', 'approved', 'changes_requested' ), true ) ) {
+			return $current;
+		}
+		return $requested;
+	}
+
+	/**
 	 * @param array<string, mixed> $document Raw document.
 	 * @return Result<array<string, mixed>> The cleaned document.
 	 */
@@ -185,6 +214,33 @@ final class DesignService {
 	}
 
 	/**
+	 * The document a cart item was added with. The version is pinned so the
+	 * pruning keeps it while the cart is in use. When the version is gone (a
+	 * cart older than the pin), the current version is used only if its
+	 * content is the same; otherwise null, and the cart drops the item.
+	 */
+	public function cartDocument( int $design_id, int $version_id, string $hash ): ?DesignDocument {
+		$version = $this->versions->find( $version_id );
+		if ( null !== $version && (int) $version['design_id'] === $design_id ) {
+			$this->versions->renewPin( $version );
+			$data = Json::decode( Json::unpack( (string) $version['document'] ) );
+			return null === $data ? null : new DesignDocument( $data );
+		}
+		$row = $this->designs->find( $design_id );
+		if ( null === $row || '' === $hash || ! hash_equals( (string) $row['content_hash'], $hash ) ) {
+			return null;
+		}
+		return $this->document( $design_id );
+	}
+
+	/**
+	 * Keep a version safe from pruning while a cart uses it.
+	 */
+	public function pinVersion( int $version_id ): void {
+		$this->versions->pin( $version_id );
+	}
+
+	/**
 	 * @return Result<array<string, mixed>>
 	 */
 	public function duplicate( string $uuid ): Result {
@@ -193,7 +249,7 @@ final class DesignService {
 			return $loaded;
 		}
 		$data = (array) $loaded->value();
-		return $this->save( (array) $data['document'], (int) $data['product_id'], (int) $data['variation_id'], null, null, (string) $data['name'] . ' (copy)', 'saved' );
+		return $this->save( (array) $data['document'], (int) $data['product_id'], (int) $data['variation_id'], null, null, sprintf( /* translators: %s: design name */ __( '%s (copy)', 'visuaro-product-designer-for-woocommerce' ), (string) $data['name'] ), 'saved' );
 	}
 
 	/**
@@ -255,7 +311,8 @@ final class DesignService {
 			return null;
 		}
 		$bytes = base64_decode( $m[2], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Decodes the PNG thumbnail data URL sent by the designer.
-		if ( false === $bytes ) {
+		// The editor sends at most 480 px thumbnails: refuse anything big before decoding it (decompression bombs).
+		if ( false === $bytes || PixelGuard::checkBytes( $bytes, 4000000 )->isFail() ) {
 			return null;
 		}
 		$image = @imagecreatefromstring( $bytes );

@@ -17,6 +17,7 @@ $field = static function ( string $key, $default = '' ) use ( $settings ): strin
 };
 ?>
 <div id="visuaro_product_data" class="panel woocommerce_options_panel hidden">
+	<p class="description" style="padding:0 12px"><a href="<?php echo esc_url( admin_url( 'admin.php?page=visuaro-docs#product' ) ); ?>"><?php esc_html_e( 'Learn more about the Designer tab', 'visuaro-product-designer-for-woocommerce' ); ?></a></p>
 	<div class="options_group">
 		<p class="form-field">
 			<label for="visuaro_enabled"><?php esc_html_e( 'Enable designer', 'visuaro-product-designer-for-woocommerce' ); ?></label>
@@ -36,8 +37,15 @@ $field = static function ( string $key, $default = '' ) use ( $settings ): strin
 		<p class="form-field">
 			<label for="visuaro_print_method"><?php esc_html_e( 'Print method', 'visuaro-product-designer-for-woocommerce' ); ?></label>
 			<select id="visuaro_print_method" name="visuaro[print_method]">
+				<?php $visuaro_default_method = \Visuaro\ProductDesigner\Domain\PrintMethod\PrintMethod::tryFrom( (string) ( get_option( 'visuaro_settings', array() )['default_print_method'] ?? 'dtg' ) ); ?>
+				<option value="" <?php selected( $field( 'print_method', '' ), '' ); ?>>
+					<?php
+					/* translators: %s: print method name */
+					echo esc_html( sprintf( __( 'Store default (%s)', 'visuaro-product-designer-for-woocommerce' ), null !== $visuaro_default_method ? $visuaro_default_method->label() : 'DTG' ) );
+					?>
+				</option>
 				<?php foreach ( $methods as $method ) : ?>
-					<option value="<?php echo esc_attr( $method->value ); ?>" <?php selected( $field( 'print_method', 'dtg' ), $method->value ); ?>><?php echo esc_html( $method->label() ); ?></option>
+					<option value="<?php echo esc_attr( $method->value ); ?>" <?php selected( $field( 'print_method', '' ), $method->value ); ?>><?php echo esc_html( $method->label() ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</p>
@@ -64,7 +72,8 @@ $field = static function ( string $key, $default = '' ) use ( $settings ): strin
 		</p>
 		<p class="form-field">
 			<label for="visuaro_target_dpi"><?php esc_html_e( 'Target DPI', 'visuaro-product-designer-for-woocommerce' ); ?></label>
-			<input type="number" id="visuaro_target_dpi" min="36" max="2400" name="visuaro[target_dpi]" value="<?php echo esc_attr( $field( 'target_dpi', '300' ) ); ?>" style="width:90px" />
+			<input type="number" id="visuaro_target_dpi" min="36" max="2400" name="visuaro[target_dpi]" value="<?php echo esc_attr( $field( 'target_dpi', '' ) ); ?>" placeholder="<?php echo esc_attr( (string) \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi() ); ?>" style="width:90px" />
+			<span class="description"><?php esc_html_e( 'Leave empty to use the store default (Settings, Print output).', 'visuaro-product-designer-for-woocommerce' ); ?></span>
 		</p>
 	</div>
 	<div class="options_group">

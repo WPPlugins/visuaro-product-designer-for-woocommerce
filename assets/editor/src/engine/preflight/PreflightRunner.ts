@@ -68,9 +68,18 @@ export function runPreflight(doc: DesignDocument, areas: Record<string, PrintAre
   return { passed: blockers === 0, blockers, warnings: findings.filter((f) => f.severity === 'warning').length, infos: findings.filter((f) => f.severity === 'info').length, findings };
 }
 
+/** Fraction of the source image visible after the crop, per axis (mirrors PreflightEngine::cropFraction). */
+export function cropFraction(layer: Layer): { w: number; h: number } {
+  const crop = layer.type === 'image' || layer.type === 'placeholder' ? layer.crop : undefined;
+  const clamp = (v: number | undefined): number => Math.min(1, Math.max(0.01, typeof v === 'number' && Number.isFinite(v) ? v : 1));
+  return { w: clamp(crop?.w), h: clamp(crop?.h) };
+}
+
+/** Print resolution of an image layer: only the cropped part of the source fills the placed box. */
 export function effectiveDpi(layer: Layer, asset: AssetSize): number {
   const w = layer.width * Math.abs(layer.scaleX);
   const h = layer.height * Math.abs(layer.scaleY);
   if (w <= 0 || h <= 0) return 0;
-  return Math.min(asset.width / (w / 72), asset.height / (h / 72));
+  const crop = cropFraction(layer);
+  return Math.min((asset.width * crop.w) / (w / 72), (asset.height * crop.h) / (h / 72));
 }

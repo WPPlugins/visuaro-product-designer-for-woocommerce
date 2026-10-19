@@ -70,13 +70,17 @@ final class DesignController extends AbstractController {
 			 * through a share link). Return the presented design array to allow it.
 			 *
 			 * @since 1.0.0
-			 * @param array<string, mixed>|null $shared  Presented design or null.
-			 * @param string                    $uuid    Design uuid.
-			 * @param WP_REST_Request           $request Request.
+			 * @since 1.2.0 May return a WP_REST_Response (for example "a password is needed"), which is sent as is.
+			 * @param array<string, mixed>|WP_REST_Response|null $shared  Presented design or null.
+			 * @param string                                     $uuid    Design uuid.
+			 * @param WP_REST_Request                            $request Request.
 			 */
 			$shared = apply_filters( 'visuaro/design/shared_view', null, (string) $request['uuid'], $request );
 			if ( is_array( $shared ) ) {
 				return new WP_REST_Response( $this->withAssets( $shared ) );
+			}
+			if ( $shared instanceof WP_REST_Response ) {
+				return $shared;
 			}
 		}
 		return $result->isOk() ? new WP_REST_Response( $this->withAssets( (array) $result->value() ) ) : $this->fromResult( $result );
@@ -113,8 +117,37 @@ final class DesignController extends AbstractController {
 		/** @var AssetRepository $assets */
 		$assets = $this->container->get( AssetRepository::class );
 		/** @var AssetService $service */
-		$service           = $this->container->get( AssetService::class );
-		$payload['assets'] = array_values( array_map( array( $service, 'present' ), $assets->findManyByUuid( array_slice( array_values( array_unique( $ids ) ), 0, 200 ) ) ) );
+		$service = $this->container->get( AssetService::class );
+		/** @var \Visuaro\ProductDesigner\Security\Policy\DesignPolicy $policy */
+		$policy = $this->container->get( \Visuaro\ProductDesigner\Security\Policy\DesignPolicy::class );
+		$design = isset( $payload['id'] ) && is_string( $payload['id'] ) ? $this->container->get( \Visuaro\ProductDesigner\Database\Repositories\DesignRepository::class )->findByUuid( $payload['id'] ) : null;
+		// Sign only images the design may use: shared library files, images of the
+		// design owner or of the caller, and images uploaded by store staff (templates).
+		// A design that names someone else's image UUID gets no link for it.
+		$allowed = static function ( array $row ) use ( $policy, $design ): bool {
+			$owner = (int) ( $row['owner_id'] ?? 0 );
+			$guest = (string) ( $row['guest_token'] ?? '' );
+			if ( 'clipart' === ( $row['kind'] ?? '' ) || ( 0 === $owner && '' === $guest ) || $policy->owns( $row ) ) {
+				$ok = true;
+			} elseif ( null !== $design && $owner > 0 ) {
+				$ok = (int) $design['user_id'] === $owner || user_can( $owner, \Visuaro\ProductDesigner\Security\Policy\CapabilityMap::MANAGE_TEMPLATES ) || user_can( $owner, \Visuaro\ProductDesigner\Security\Policy\CapabilityMap::MANAGE_ASSETS );
+			} elseif ( null !== $design ) {
+				$ok = '' !== (string) ( $design['guest_token'] ?? '' ) && hash_equals( (string) $design['guest_token'], $guest );
+			} else {
+				$ok = $owner > 0 && ( user_can( $owner, \Visuaro\ProductDesigner\Security\Policy\CapabilityMap::MANAGE_TEMPLATES ) || user_can( $owner, \Visuaro\ProductDesigner\Security\Policy\CapabilityMap::MANAGE_ASSETS ) );
+			}
+			/**
+			 * Filter whether a design may show (and get a signed link for) an image.
+			 *
+			 * @since 1.2.0
+			 * @param bool                      $ok     Allowed.
+			 * @param array<string, mixed>      $row    Asset row.
+			 * @param array<string, mixed>|null $design Design row, null when unknown.
+			 */
+			return (bool) apply_filters( 'visuaro/design/asset_allowed', $ok, $row, $design );
+		};
+		$rows              = array_filter( $assets->findManyByUuid( array_slice( array_values( array_unique( $ids ) ), 0, 200 ) ), $allowed );
+		$payload['assets'] = array_values( array_map( array( $service, 'present' ), $rows ) );
 		return $payload;
 	}
 

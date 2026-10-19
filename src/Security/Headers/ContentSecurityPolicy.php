@@ -13,6 +13,15 @@ defined( 'ABSPATH' ) || exit;
 
 final class ContentSecurityPolicy {
 
+	/**
+	 * A fresh nonce for one response: 128 random bits, hex encoded (valid in a
+	 * CSP nonce source). Never reused, so a nonce seen on one page cannot be
+	 * replayed to run an injected script on another.
+	 */
+	public static function newNonce(): string {
+		return bin2hex( random_bytes( 16 ) );
+	}
+
 	public function forEditor( string $nonce ): string {
 		$site      = wp_parse_url( home_url(), PHP_URL_HOST ) ?: '';
 		$connect   = array( "'self'" );

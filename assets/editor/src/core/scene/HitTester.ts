@@ -1,5 +1,6 @@
 import type { Layer, View } from '../../types/document';
 import { layerMatrix, layerBounds, boundsIntersect, type Bounds } from '../geometry/Matrix';
+import { isFrozen } from '../state/LayerConstraints';
 
 /**
  * Finds the topmost layer under a document point by inverse transforming
@@ -13,7 +14,7 @@ export function hitTest(view: View, x: number, y: number, ignoreLocked = true): 
 export function hitList(list: Layer[], x: number, y: number, ignoreLocked = true): Layer | null {
   for (let i = list.length - 1; i >= 0; i--) {
     const layer = list[i]!;
-    if (!layer.visible || (ignoreLocked && layer.locked) || !layer.editable) continue;
+    if (!layer.visible || (ignoreLocked && layer.locked) || isFrozen(layer)) continue;
     if (hits(layer, x, y)) return layer;
   }
   return null;
@@ -29,5 +30,5 @@ export function hits(layer: Layer, x: number, y: number): boolean {
 
 /** Top level layers whose bounds intersect a document rectangle (marquee selection). */
 export function layersInRect(view: View, rect: Bounds): Layer[] {
-  return view.layers.filter((l) => l.visible && !l.locked && l.editable && boundsIntersect(layerBounds(l), rect));
+  return view.layers.filter((l) => l.visible && !l.locked && !isFrozen(l) && boundsIntersect(layerBounds(l), rect));
 }

@@ -117,7 +117,7 @@ final class TemplateMediaService {
 					),
 					'bleed_mm'      => 0,
 					'safe_mm'       => 3,
-					'target_dpi'    => 300,
+					'target_dpi'    => \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi(),
 					'mockup'        => array(
 						'x' => 0.3,
 						'y' => 0.3,

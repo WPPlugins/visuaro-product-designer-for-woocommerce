@@ -101,6 +101,12 @@ final class ProductionQueueScreen extends AbstractScreen {
 		);
 
 		$batch = 200;
+		/**
+		 * Filter the maximum number of production queue rows in one CSV export.
+		 *
+		 * @since 1.0.0
+		 * @param int $limit Rows (read in batches of 200). Default 5000.
+		 */
 		$limit = (int) apply_filters( 'visuaro/production/export_limit', 5000 );
 		for ( $offset = 0; $offset < $limit; $offset += $batch ) {
 			$rows = $repo->listQueue( $status, $batch, $offset );

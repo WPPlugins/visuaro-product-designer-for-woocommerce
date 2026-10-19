@@ -14,6 +14,12 @@ export function str(key: string, fallback: string): string {
   return globals()?.i18n[key] ?? fallback;
 }
 
+/** Translated string with %s, %d or numbered %1$s placeholders filled in order. */
+export function fmt(key: string, fallback: string, ...args: (string | number)[]): string {
+  let next = 0;
+  return str(key, fallback).replace(/%(\d+)\$[sd]|%[sd]/g, (_m, n?: string) => String(args[n ? Number(n) - 1 : next++] ?? ''));
+}
+
 export async function post(path: string, body: unknown): Promise<Response> {
   const g = globals();
   if (!g) throw new Error('missing globals');

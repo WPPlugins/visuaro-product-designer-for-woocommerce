@@ -74,7 +74,7 @@ export class EditorPersistence {
       this.designHash = saved.hash;
       this.e.store.dirty = false;
       this.e.saveState = 'saved';
-      this.e.bus.emit('design:saved', { id: saved.id, hash: saved.hash });
+      this.e.bus.emit('design:saved', { id: saved.id, hash: saved.hash, ...this.value() });
       this.e.announce(this.e.t('saved'));
       this.e.refreshTop();
       return true;
@@ -106,9 +106,14 @@ export class EditorPersistence {
     } catch {
       /* server unreachable: rely on the cart validation */
     }
-    this.e.bus.emit('cart:add', { designId: this.designUuid, hash: this.designHash });
+    this.e.bus.emit('cart:add', { designId: this.designUuid, hash: this.designHash, ...this.value() });
     this.e.api.event('add_to_cart', this.e.bootstrap.productId);
     this.onAddToCart?.({ id: this.designUuid, hash: this.designHash, name: '', status: 'saved', product_id: this.e.bootstrap.productId, variation_id: this.e.variationId, version_id: 0, thumbnail: null, updated_at: '', document: null });
+  }
+
+  /** Price of the design for analytics: the latest quote, else the product price, with the store currency code. */
+  private value(): { total: number; currency: string } {
+    return { total: this.e.price?.total ?? this.e.config.product.price, currency: this.e.bootstrap.currency ?? '' };
   }
 
   currentDesign(): { id: string; hash: string } {

@@ -79,12 +79,13 @@ final class ProductTab {
 		$enabled  = ! empty( $raw['enabled'] );
 		$template = absint( $raw['template_id'] ?? 0 );
 		$settings = array(
-			'print_method'    => sanitize_key( (string) ( $raw['print_method'] ?? 'dtg' ) ),
+			// Empty means "use the store default" (Settings, Print output).
+			'print_method'    => sanitize_key( (string) ( $raw['print_method'] ?? '' ) ),
 			'width_mm'        => max( 1, (float) ( $raw['width_mm'] ?? 200 ) ),
 			'height_mm'       => max( 1, (float) ( $raw['height_mm'] ?? 250 ) ),
 			'bleed_mm'        => max( 0, (float) ( $raw['bleed_mm'] ?? 0 ) ),
 			'safe_mm'         => max( 0, (float) ( $raw['safe_mm'] ?? 3 ) ),
-			'target_dpi'      => max( 36, absint( $raw['target_dpi'] ?? 300 ) ),
+			'target_dpi'      => isset( $raw['target_dpi'] ) && '' !== $raw['target_dpi'] ? min( 2400, max( 36, absint( $raw['target_dpi'] ) ) ) : '',
 			'allow_uploads'   => ! empty( $raw['allow_uploads'] ),
 			'allow_text'      => ! empty( $raw['allow_text'] ),
 			'allow_shapes'    => ! empty( $raw['allow_shapes'] ),

@@ -70,6 +70,8 @@
         "locked": { "type": "boolean" },
         "editable": { "type": "boolean", "description": "Template authors set false to freeze a layer for customers." },
         "removable": { "type": "boolean" },
+        "lockTransform": { "type": "boolean", "description": "Set by the store: position, size and rotation are fixed for customers." },
+        "styleLocked": { "type": "boolean", "description": "Set by the store: the text can change but not its style." },
         "fill": { "$ref": "#/$defs/color" },
         "gradient": { "$ref": "#/$defs/gradient" },
         "stroke": { "$ref": "#/$defs/color" },
@@ -82,7 +84,7 @@
       "allOf": [
         { "$ref": "#/$defs/layerBase" },
         { "oneOf": [
-          { "properties": { "type": { "const": "text" }, "text": { "type": "string", "maxLength": 5000 }, "fontFamily": { "type": "string", "maxLength": 100 }, "fontSize": { "type": "number", "minimum": 1, "maximum": 2000 }, "fontWeight": { "type": "integer", "minimum": 100, "maximum": 900 }, "fontStyle": { "enum": ["normal", "italic"] }, "align": { "enum": ["left", "center", "right", "justify"] }, "lineHeight": { "type": "number", "minimum": 0.5, "maximum": 5 }, "letterSpacing": { "type": "number", "minimum": -50, "maximum": 200 }, "underline": { "type": "boolean" }, "uppercase": { "type": "boolean" }, "curve": { "type": "number", "minimum": -360, "maximum": 360 }, "autoFit": { "type": "boolean" }, "maxChars": { "type": "integer", "minimum": 0 } } },
+          { "properties": { "type": { "const": "text" }, "text": { "type": "string", "maxLength": 5000 }, "fontFamily": { "type": "string", "maxLength": 100 }, "fontSize": { "type": "number", "minimum": 1, "maximum": 2000 }, "fontWeight": { "type": "integer", "minimum": 100, "maximum": 900 }, "fontStyle": { "enum": ["normal", "italic"] }, "align": { "enum": ["left", "center", "right", "justify"] }, "lineHeight": { "type": "number", "minimum": 0.5, "maximum": 5 }, "letterSpacing": { "type": "number", "minimum": -50, "maximum": 200 }, "underline": { "type": "boolean" }, "uppercase": { "type": "boolean" }, "curve": { "type": "number", "minimum": -360, "maximum": 360 }, "autoFit": { "type": "boolean" }, "maxChars": { "type": "integer", "minimum": 0 }, "label": { "type": "string", "maxLength": 60 } } },
           { "properties": { "type": { "const": "image" }, "assetId": { "type": "string", "maxLength": 64 }, "source": { "enum": ["upload", "clipart", "template", "ai"] }, "format": { "enum": ["raster", "svg"] }, "crop": { "type": "object", "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } } }, "filters": { "type": "object", "maxProperties": 16 }, "tint": { "$ref": "#/$defs/color" }, "allowDistortion": { "type": "boolean" } } },
           { "properties": { "type": { "const": "shape" }, "shape": { "enum": ["rect", "ellipse", "triangle", "polygon", "star", "line", "arrow", "heart"] }, "cornerRadius": { "type": "number", "minimum": 0 }, "sides": { "type": "integer", "minimum": 3, "maximum": 64 }, "innerRadius": { "type": "number", "minimum": 0, "maximum": 1 } } },
           { "properties": { "type": { "const": "path" }, "d": { "type": "string", "maxLength": 200000 }, "viewBox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, "fillRule": { "enum": ["nonzero", "evenodd"] } } },

@@ -209,7 +209,7 @@ final class TemplatePresets {
 			),
 			'bleed_mm'      => 0,
 			'safe_mm'       => 3,
-			'target_dpi'    => 300,
+			'target_dpi'    => \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi(),
 			'mockup'        => array(
 				'x' => $mx,
 				'y' => $my,

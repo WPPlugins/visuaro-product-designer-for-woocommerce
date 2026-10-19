@@ -108,6 +108,14 @@ final class SvgEffects {
 		return ' filter="url(#' . $id . ')"';
 	}
 
+	/** filter attribute that paints everything the element draws in one colour, keeping its alpha. */
+	public function tint( string $color ): string {
+		$id          = 't' . ( ++$this->counter );
+		$alpha       = 8 === strlen( ltrim( $color, '#' ) ) ? hexdec( (string) substr( ltrim( $color, '#' ), 6, 2 ) ) / 255 : 1;
+		$this->defs .= sprintf( '<filter id="%s" color-interpolation-filters="sRGB"><feFlood flood-color="%s" flood-opacity="%s"/><feComposite in2="SourceGraphic" operator="in"/></filter>', $id, esc_attr( substr( $color, 0, 7 ) ), $this->n( $alpha ) );
+		return ' filter="url(#' . $id . ')"';
+	}
+
 	/** clip-path attribute for image masks and rounded corners, or ''. */
 	public function imageClip( array $layer, float $w, float $h ): string {
 		$mask   = (string) ( $layer['mask'] ?? 'none' );

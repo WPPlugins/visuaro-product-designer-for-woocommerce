@@ -33,9 +33,58 @@ function bootstrapData(): Bootstrap | null {
   return window.VisuaroBootstrap ?? null;
 }
 
+/** The product form that belongs to a designer mount: around it (product page) or inside it (full page designer). */
+function productForm(mount: HTMLElement | null): HTMLFormElement | null {
+  return mount?.closest<HTMLFormElement>('form.cart') ?? mount?.closest<HTMLFormElement>('form') ?? mount?.querySelector<HTMLFormElement>('form') ?? null;
+}
+
+/** Variation and attributes the product form currently has selected. */
+function selectedVariation(form: HTMLFormElement | null): { id: number; attributes: Record<string, string> } {
+  const attributes: Record<string, string> = {};
+  form?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name^="attribute_"]').forEach((el) => { if (el.value) attributes[el.name] = el.value; });
+  return { id: Number(form?.querySelector<HTMLInputElement>('input[name="variation_id"]')?.value ?? 0), attributes };
+}
+
+/**
+ * Block themes: the product form adds to the cart with the Store API, which
+ * never sees the design fields. Add the item through the Store API with the
+ * design attached, then show the cart.
+ */
+async function storeApiAdd(boot: Bootstrap, design: SavedDesign, form: HTMLFormElement | null): Promise<boolean> {
+  if (!boot.storeApiUrl || !boot.storeApiNonce) return false;
+  const v = selectedVariation(form);
+  const quantity = Math.max(1, Number(form?.querySelector<HTMLInputElement>('input[name="quantity"]')?.value ?? 1) || 1);
+  const replace = form?.querySelector<HTMLInputElement>('.dsgn-field-replace')?.value ?? boot.cartKey ?? '';
+  const body = {
+    id: v.id || boot.productId,
+    quantity,
+    variation: Object.entries(v.attributes).map(([attribute, value]) => ({ attribute, value })),
+    visuaro_design: design.id,
+    visuaro_hash: design.hash,
+    visuaro_replace: replace,
+  };
+  try {
+    const response = await fetch(boot.storeApiUrl, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Nonce: boot.storeApiNonce }, body: JSON.stringify(body) });
+    if (!response.ok) {
+      const err = (await response.json().catch(() => ({}))) as { message?: string };
+      window.alert(err.message ? err.message.replace(/<[^>]*>/g, '') : boot.i18n.error ?? '');
+      return true;
+    }
+    window.location.href = boot.cartUrl;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Forms driven by the WooCommerce Interactivity API submit through the Store API, not with a page load. */
+function isBlockForm(form: HTMLFormElement): boolean {
+  return Boolean(form.closest('[data-wp-interactive*="woocommerce"]') || form.hasAttribute('data-wp-on--submit') || form.querySelector('[data-wp-on--click]'));
+}
+
 /** Applies the saved design to the product form and submits it, so WooCommerce handles variations and quantity. */
 function submitToCart(mount: HTMLElement, design: SavedDesign, boot: Bootstrap): void {
-  const form = mount.closest('form.cart') ?? mount.closest('form') ?? mount.querySelector('form');
+  const form = productForm(mount);
   const uuid = mount.querySelector<HTMLInputElement>('.dsgn-field-design') ?? form?.querySelector<HTMLInputElement>('.dsgn-field-design');
   const hash = mount.querySelector<HTMLInputElement>('.dsgn-field-hash') ?? form?.querySelector<HTMLInputElement>('.dsgn-field-hash');
   if (uuid) uuid.value = design.id;
@@ -45,6 +94,11 @@ function submitToCart(mount: HTMLElement, design: SavedDesign, boot: Bootstrap):
   if (preview && img && current) {
     void current.renderer.snapshot(current.store.activeViewId, 400, true).then((url) => { if (url) { img.src = url; preview.hidden = false; } });
   }
+  if (form instanceof HTMLFormElement && isBlockForm(form)) {
+    close();
+    void storeApiAdd(boot, design, form).then((done) => { if (!done) form.requestSubmit ? form.requestSubmit() : form.submit(); });
+    return;
+  }
   if (form instanceof HTMLFormElement) {
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"], .single_add_to_cart_button:not(.dsgn-open-button)');
     const productId = boot.productId;
@@ -53,7 +107,9 @@ function submitToCart(mount: HTMLElement, design: SavedDesign, boot: Bootstrap):
     if (button && button.name === 'add-to-cart') button.click();
     else form.requestSubmit ? form.requestSubmit() : form.submit();
   } else {
-    window.location.href = `${boot.cartUrl}${boot.cartUrl.includes('?') ? '&' : '?'}add-to-cart=${boot.productId}&visuaro_design=${encodeURIComponent(design.id)}&visuaro_hash=${encodeURIComponent(design.hash)}`;
+    void storeApiAdd(boot, design, null).then((done) => {
+      if (!done) window.location.href = `${boot.cartUrl}${boot.cartUrl.includes('?') ? '&' : '?'}add-to-cart=${boot.productId}&visuaro_design=${encodeURIComponent(design.id)}&visuaro_hash=${encodeURIComponent(design.hash)}`;
+    });
   }
 }
 
@@ -83,7 +139,7 @@ async function open(options: OpenOptions = {}): Promise<Editor> {
   const mode = mount?.dataset.dsgnMode ?? boot.mode;
   const inlineRoot = mount?.querySelector<HTMLElement>('[data-dsgn-inline-root]');
   const container = options.container ?? (mode === 'inline' || mode === 'fullpage' ? inlineRoot : null) ?? modalRoot();
-  const variationId = options.variationId ?? Number((mount?.closest('form')?.querySelector<HTMLInputElement>('input[name="variation_id"]')?.value) ?? 0);
+  const variationId = options.variationId ?? selectedVariation(productForm(mount)).id;
   if (current) current.destroy();
   const editor = new Editor({
     root: container,
@@ -106,7 +162,14 @@ function init(): void {
     mount.querySelectorAll<HTMLButtonElement>('[data-dsgn-open]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (page) window.location.href = page;
+        if (page) {
+          // Carry the chosen variation to the full page designer.
+          const v = selectedVariation(productForm(mount));
+          const url = new URL(page, window.location.href);
+          if (v.id) url.searchParams.set('variation_id', String(v.id));
+          for (const [k, val] of Object.entries(v.attributes)) url.searchParams.set(k, val);
+          window.location.href = url.toString();
+        }
         else void open({ productId: Number(mount.dataset.dsgnProduct) });
       });
     });

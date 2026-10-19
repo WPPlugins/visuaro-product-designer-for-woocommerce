@@ -18,6 +18,7 @@ use Visuaro\ProductDesigner\Application\Service\ProductConfigService;
 use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Database\Repositories\DesignRepository;
 use Visuaro\ProductDesigner\Domain\Design\DesignDocument;
+use Visuaro\ProductDesigner\Domain\Pricing\PriceBreakdown;
 use Visuaro\ProductDesigner\Security\Policy\DesignPolicy;
 
 defined( 'ABSPATH' ) || exit;
@@ -36,6 +37,10 @@ final class CartIntegration {
 	private ProductConfigService $configs;
 	private AnalyticsService $analytics;
 	private Settings $settings;
+	/** @var array<string, string> Design fields of the current Store API add to cart request. */
+	private array $store_api = array();
+	/** @var array<int, array{base: float, set: float}> Prices set in this request, by product object. */
+	private array $priced = array();
 	public const FIELD_UUID     = 'visuaro_design';
 	public const FIELD_HASH     = 'visuaro_hash';
 	public const FIELD_CART_KEY = 'visuaro_replace';
@@ -52,8 +57,10 @@ final class CartIntegration {
 	}
 
 	public function register(): void {
-		add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'validate' ), 10, 4 );
+		add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'validate' ), 10, 6 );
 		add_filter( 'woocommerce_add_cart_item_data', array( $this, 'addItemData' ), 10, 3 );
+		add_filter( 'woocommerce_store_api_add_to_cart_data', array( $this, 'storeApiData' ), 10, 2 );
+		add_filter( 'woocommerce_order_again_cart_item_data', array( $this, 'orderAgainData' ), 10, 3 );
 		add_action( 'woocommerce_add_to_cart', array( $this, 'afterAdd' ), 10, 6 );
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'adjustPrices' ), 20 );
 		add_filter( 'woocommerce_get_item_data', array( $this, 'itemData' ), 10, 2 );
@@ -89,14 +96,103 @@ final class CartIntegration {
 		);
 	}
 
-	public function validate( bool $passed, int $product_id, int $quantity, int $variation_id = 0 ): bool {
+	/**
+	 * Design fields of the add to cart request being handled. The Store API
+	 * (Cart and product blocks) passes them as request parameters, classic
+	 * forms post them, and the "add to cart" link the designer falls back to
+	 * carries them in the query string.
+	 */
+	private function requestField( string $name ): string {
+		if ( isset( $this->store_api[ $name ] ) ) {
+			return $this->store_api[ $name ];
+		}
+		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- Add to cart requests carry no nonce in WooCommerce; the design is checked against its owner below.
+		if ( isset( $_POST[ $name ] ) ) {
+			return sanitize_text_field( wp_unslash( (string) $_POST[ $name ] ) );
+		}
+		if ( isset( $_GET[ $name ], $_GET['add-to-cart'] ) ) {
+			return sanitize_text_field( wp_unslash( (string) $_GET[ $name ] ) );
+		}
+		// phpcs:enable
+		return '';
+	}
+
+	/**
+	 * Store API add to cart (blocks): keep the request's design fields for the
+	 * validation and cart item data filters that run next.
+	 *
+	 * @param array<string, mixed> $data    Add to cart data.
+	 * @param \WP_REST_Request     $request Store API request.
+	 * @return array<string, mixed>
+	 */
+	public function storeApiData( array $data, $request ): array {
+		$this->store_api = array();
+		if ( $request instanceof \WP_REST_Request ) {
+			$extension = $request->get_param( 'extensions' );
+			$extension = is_array( $extension ) && is_array( $extension['visuaro'] ?? null ) ? $extension['visuaro'] : array();
+			foreach (
+				array(
+					self::FIELD_UUID     => 'design',
+					self::FIELD_HASH     => 'hash',
+					self::FIELD_CART_KEY => 'replace',
+				) as $field => $short
+			) {
+				$value = $request->get_param( $field ) ?? ( $extension[ $short ] ?? null );
+				if ( is_scalar( $value ) && '' !== (string) $value ) {
+					$this->store_api[ $field ] = sanitize_text_field( (string) $value );
+				}
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * Order again: the new cart item reuses the ordered design version, so the
+	 * reorder prints the same artwork at the designed price.
+	 *
+	 * @param array<string, mixed>   $data  Cart item data.
+	 * @param \WC_Order_Item_Product $item  Ordered item.
+	 * @param \WC_Order              $order Order.
+	 * @return array<string, mixed>
+	 */
+	public function orderAgainData( array $data, $item, $order ): array {
+		if ( ! $item instanceof \WC_Order_Item_Product ) {
+			return $data;
+		}
+		$uuid    = (string) $item->get_meta( '_visuaro_design', true );
+		$version = (int) $item->get_meta( '_visuaro_version', true );
+		$design  = '' !== $uuid ? $this->designs->findByUuid( $uuid ) : null;
+		if ( null === $design || ! $this->policy->canView( $design ) ) {
+			return $data;
+		}
+		$version = $version > 0 ? $version : (int) $design['current_version_id'];
+		$this->design_service->pinVersion( $version );
+		$data['visuaro'] = array(
+			'uuid'       => (string) $design['uuid'],
+			'design_id'  => (int) $design['id'],
+			'version_id' => $version,
+			'hash'       => (string) $design['content_hash'],
+			'thumbnail'  => $this->design_service->thumbnailUrl( $design ),
+			'views'      => array(),
+			'replace'    => '',
+		);
+		return $data;
+	}
+
+	/**
+	 * @param array<string, mixed> $variations     Variation attributes (unused).
+	 * @param array<string, mixed> $cart_item_data Cart item data (set by Order again).
+	 */
+	public function validate( bool $passed, int $product_id, int $quantity, int $variation_id = 0, $variations = array(), $cart_item_data = array() ): bool {
 		if ( ! $this->configs->isEnabled( $product_id, $variation_id ) ) {
 			return $passed;
 		}
-		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$uuid = isset( $_POST[ self::FIELD_UUID ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ self::FIELD_UUID ] ) ) : '';
-		$hash = isset( $_POST[ self::FIELD_HASH ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ self::FIELD_HASH ] ) ) : '';
-		// phpcs:enable
+		// Order again brings its design along: it was checked when it was first ordered.
+		if ( is_array( $cart_item_data ) && ! empty( $cart_item_data['visuaro']['design_id'] ) ) {
+			return $passed;
+		}
+		$uuid   = $this->requestField( self::FIELD_UUID );
+		$hash   = $this->requestField( self::FIELD_HASH );
 		$config = $this->configs->resolve( $product_id, $variation_id );
 		if ( '' === $uuid ) {
 			if ( ! empty( $config['settings']['require_design'] ) ) {
@@ -145,10 +241,11 @@ final class CartIntegration {
 	 * @return array<string, mixed>
 	 */
 	public function addItemData( array $cart_item_data, int $product_id, int $variation_id ): array {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$uuid    = isset( $_POST[ self::FIELD_UUID ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ self::FIELD_UUID ] ) ) : '';
-		$replace = isset( $_POST[ self::FIELD_CART_KEY ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ self::FIELD_CART_KEY ] ) ) : '';
-		// phpcs:enable
+		if ( ! empty( $cart_item_data['visuaro']['design_id'] ) ) {
+			return $cart_item_data;
+		}
+		$uuid    = $this->requestField( self::FIELD_UUID );
+		$replace = $this->requestField( self::FIELD_CART_KEY );
 		if ( '' === $uuid ) {
 			return $cart_item_data;
 		}
@@ -165,6 +262,7 @@ final class CartIntegration {
 			'views'      => array(),
 			'replace'    => $replace,
 		);
+		$this->design_service->pinVersion( (int) $design['current_version_id'] );
 		if ( WC()->cart ) {
 			foreach ( WC()->cart->get_cart() as $key => $item ) {
 				// Reopened designs replace their own line instead of adding a duplicate.
@@ -193,6 +291,23 @@ final class CartIntegration {
 		$this->analytics->record( 'add_to_cart', $product_id, (int) $cart_item_data['visuaro']['design_id'] );
 	}
 
+	/**
+	 * The cart item's price before Visuaro adds its charges. Totals are
+	 * calculated several times per request on the same product objects, so the
+	 * price Visuaro set last time is never taken as the new base; a price set
+	 * by a sale or another pricing plugin in between is.
+	 *
+	 * @param \WC_Product $product Cart item product.
+	 */
+	private function basePrice( $product ): float {
+		$current = (float) $product->get_price( 'edit' );
+		$last    = $this->priced[ spl_object_id( $product ) ] ?? null;
+		if ( null !== $last && abs( $current - $last['set'] ) < 0.00001 ) {
+			return $last['base'];
+		}
+		return $current;
+	}
+
 	public function adjustPrices( \WC_Cart $cart ): void {
 		if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
 			return;
@@ -201,17 +316,43 @@ final class CartIntegration {
 			if ( empty( $item['visuaro']['design_id'] ) || ! isset( $item['data'] ) ) {
 				continue;
 			}
-			$document = $this->design_service->document( (int) $item['visuaro']['design_id'], (int) $item['visuaro']['version_id'] );
+			$document = $this->design_service->cartDocument( (int) $item['visuaro']['design_id'], (int) $item['visuaro']['version_id'], (string) ( $item['visuaro']['hash'] ?? '' ) );
 			if ( null === $document ) {
+				// Never sell a designed item at the plain product price: the design it was added with is gone.
+				$cart->remove_cart_item( $key );
+				if ( function_exists( 'wc_add_notice' ) && ! wc_has_notice( $this->missingNotice(), 'notice' ) ) {
+					wc_add_notice( $this->missingNotice(), 'notice' );
+				}
 				continue;
 			}
 			$product_id   = (int) $item['product_id'];
 			$variation_id = (int) ( $item['variation_id'] ?? 0 );
-			$breakdown    = $this->pricing->quote( $document, $product_id, $variation_id, (int) $item['quantity'] );
+			$base         = $this->basePrice( $item['data'] );
+			$breakdown    = $this->pricing->quote( $document, $product_id, $variation_id, (int) $item['quantity'], $base );
+			/**
+			 * Filter the price breakdown of one designed cart line, for example
+			 * to charge one time fees once across several lines of one order.
+			 *
+			 * @since 1.2.0
+			 * @param PriceBreakdown       $breakdown Breakdown of the line.
+			 * @param array<string, mixed> $item      Cart item.
+			 * @param string               $key       Cart item key.
+			 * @param DesignDocument       $document  Design the line was added with.
+			 */
+			$filtered  = apply_filters( 'visuaro/cart/item_breakdown', $breakdown, $item, (string) $key, $document );
+			$breakdown = $filtered instanceof PriceBreakdown ? $filtered : $breakdown;
 			$item['data']->set_price( $breakdown->unitPrice() );
+			$this->priced[ spl_object_id( $item['data'] ) ] = array(
+				'base' => $base,
+				'set'  => $breakdown->unitPrice(),
+			);
 			$cart->cart_contents[ $key ]['visuaro']['breakdown'] = $breakdown->toArray();
 			$cart->cart_contents[ $key ]['visuaro']['views']     = $document->usedViewIds();
 		}
+	}
+
+	private function missingNotice(): string {
+		return __( 'A designed item was removed from your cart because its design is no longer available. Please open the designer and add it again.', 'visuaro-product-designer-for-woocommerce' );
 	}
 
 	/**

@@ -66,8 +66,31 @@ final class SignedUrlGenerator {
 			exit( 'Insufficient permissions.' );
 		}
 		$key    = (string) ( $claims['k'] ?? '' );
-		$driver = $this->storage->driver();
-		$path   = $driver->localPath( $key );
+		$driver = $this->storage->locate( $key );
+		$path   = null;
+		if ( null !== $driver ) {
+			$name = (string) ( $claims['n'] ?? basename( $key ) );
+			/**
+			 * Filter whether downloads from cloud storage redirect to a short
+			 * lived presigned bucket link instead of streaming through PHP.
+			 *
+			 * @since 1.2.0
+			 * @param bool          $redirect Redirect.
+			 * @param string        $key      Storage key.
+			 * @param StorageDriver $driver   Driver holding the file.
+			 */
+			if ( $driver instanceof PresignedUrlDriver && apply_filters( 'visuaro/storage/redirect_downloads', true, $key, $driver ) ) {
+				$direct = $driver->presignedUrl( $key, 5 * MINUTE_IN_SECONDS, $name, self::mimeFromExtension( pathinfo( $key, PATHINFO_EXTENSION ) ), (bool) ( $claims['i'] ?? false ) );
+				if ( null !== $direct ) {
+					nocache_headers();
+					header( 'Referrer-Policy: no-referrer' );
+					// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- The store's own bucket, chosen in Settings, Cloud storage.
+					wp_redirect( $direct, 302, 'Visuaro' );
+					exit;
+				}
+			}
+			$path = $driver->localPath( $key );
+		}
 		if ( null === $path ) {
 			status_header( 404 );
 			nocache_headers();

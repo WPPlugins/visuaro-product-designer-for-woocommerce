@@ -3,8 +3,9 @@ import type { EditorContext } from '../../EditorContext';
 import type { ImageLayer, Layer, ShapeKind } from '../../../types/document';
 import { effectiveDpi } from '../../../engine/preflight/PreflightRunner';
 
+/** Mask shapes with the string key of their label. */
 const MASKS: { kind: ShapeKind | 'none'; label: string }[] = [
-  { kind: 'none', label: 'None' }, { kind: 'ellipse', label: 'Circle' }, { kind: 'heart', label: 'Heart' }, { kind: 'star', label: 'Star' }, { kind: 'polygon', label: 'Hexagon' }, { kind: 'triangle', label: 'Triangle' },
+  { kind: 'none', label: 'none' }, { kind: 'ellipse', label: 'circle' }, { kind: 'heart', label: 'shape_heart' }, { kind: 'star', label: 'shape_star' }, { kind: 'polygon', label: 'shape_hexagon' }, { kind: 'triangle', label: 'shape_triangle' },
 ];
 
 /** Image only controls: print quality, crop, mask, corners, border, adjustments. */
@@ -53,7 +54,7 @@ export function imageSection(ctx: EditorContext, layer: ImageLayer, body: HTMLEl
   body.appendChild(cropWrap);
   // Mask and corners
   const masks = h('div', { class: 'dsgn-actions' });
-  for (const m of MASKS) masks.appendChild(button(m.label, { class: 'dsgn-btn--xs', pressed: (layer.mask ?? 'none') === m.kind, onClick: () => ctx.updateSelected({ mask: m.kind } as Partial<Layer>, null, 'Mask') }));
+  for (const m of MASKS) masks.appendChild(button(t(m.label), { class: 'dsgn-btn--xs', pressed: (layer.mask ?? 'none') === m.kind, onClick: () => ctx.updateSelected({ mask: m.kind } as Partial<Layer>, null, 'Mask') }));
   body.appendChild(field(t('mask'), masks));
   if (!layer.mask || layer.mask === 'none') body.appendChild(field(t('corners'), slider(layer.cornerRadius ?? 0, 0, Math.min(layer.width, layer.height) / 2, 1, (v, final) => ctx.updateSelected({ cornerRadius: v } as Partial<Layer>, final ? null : `cr:${layer.id}`, 'Corners'))));
   body.appendChild(field(t('border'), h('div', { class: 'dsgn-inline' }, colorInput(layer.stroke ?? '#ffffff', (hex, final) => ctx.updateSelected({ stroke: hex, strokeWidth: layer.strokeWidth || 4 }, final ? null : `stroke:${layer.id}`, 'Border'), SWATCHES), slider(layer.strokeWidth, 0, 40, 0.5, (v, final) => ctx.updateSelected({ strokeWidth: v }, final ? null : `sw:${layer.id}`, 'Border')))));
@@ -64,7 +65,7 @@ export function imageSection(ctx: EditorContext, layer: ImageLayer, body: HTMLEl
     adj.appendChild(field(label, slider(filters[key] ?? 0, min, max, 1, (v, final) => ctx.updateSelected({ filters: { ...(current().filters ?? {}), [key]: v } } as Partial<Layer>, final ? null : `f:${key}:${layer.id}`, label))));
   }
   const looks = h('div', { class: 'dsgn-actions' });
-  for (const [label, f] of [['B&W', { grayscale: 100, contrast: 15 }], ['Vintage', { sepia: 45, contrast: -10, brightness: 5 }], ['Pop', { saturation: 40, contrast: 20 }], ['Soft', { brightness: 10, contrast: -15 }]] as [string, Record<string, number>][]) {
+  for (const [label, f] of [[t('lookBw'), { grayscale: 100, contrast: 15 }], [t('lookVintage'), { sepia: 45, contrast: -10, brightness: 5 }], [t('lookPop'), { saturation: 40, contrast: 20 }], [t('lookSoft'), { brightness: 10, contrast: -15 }]] as [string, Record<string, number>][]) {
     looks.appendChild(button(label, { class: 'dsgn-btn--xs', onClick: () => ctx.updateSelected({ filters: f } as Partial<Layer>, null, label) }));
   }
   adj.appendChild(looks);

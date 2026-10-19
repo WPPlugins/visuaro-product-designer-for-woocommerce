@@ -23,7 +23,11 @@ use Visuaro\ProductDesigner\Domain\PrintArea\PrintArea;
 use Visuaro\ProductDesigner\Domain\Transform\PathData;
 use Visuaro\ProductDesigner\Domain\Transform\ShapeFactory;
 use Visuaro\ProductDesigner\Infrastructure\Render\AssetResolver;
+use Visuaro\ProductDesigner\Infrastructure\Render\CurvedText;
+use Visuaro\ProductDesigner\Infrastructure\Render\FontMetrics;
+use Visuaro\ProductDesigner\Infrastructure\Render\LayerTree;
 use Visuaro\ProductDesigner\Infrastructure\Render\TextLayout;
+use Visuaro\ProductDesigner\Infrastructure\Font\TtfParser;
 use Visuaro\ProductDesigner\Support\Units;
 
 defined( 'ABSPATH' ) || exit;
@@ -36,11 +40,17 @@ defined( 'ABSPATH' ) || exit;
  * Extensions can adjust the output through $hooks:
  *  - color:   callable( string $hex, bool $stroke ): ?string, a complete PDF
  *             color operator (for example "0 0.5 1 0 k") or null for RGB;
- *  - overlay: callable( float $width, float $height, float $bleed ): string,
- *             page content drawn above the artwork;
+ *  - overlay: callable( float $width, float $height, float $bleed, float $slug ): string,
+ *             page content drawn above the artwork, with the origin at the
+ *             bleed box corner (PDF y up);
+ *  - slug:    callable(): float, extra page margin outside the bleed box for
+ *             marks and labels (MediaBox grows, BleedBox and TrimBox stay);
  *  - finish:  callable( PdfObjectWriter $pdf, array $catalog, array $info ): array,
  *             returns the catalog and info dictionaries (for example to add an
- *             output intent).
+ *             output intent);
+ *  - halftone: callable(): ?array{frequency: float, angle: float, spot?: string},
+ *             a type 1 halftone screen set for the whole page through the
+ *             graphics state (screen print film positives).
  */
 final class PdfWriter {
 
@@ -86,11 +96,17 @@ final class PdfWriter {
 		$bleed  = $area->bleedPt();
 		$width  = $area->widthPt() + 2 * $bleed;
 		$height = $area->heightPt() + 2 * $bleed;
+		$slug   = isset( $this->hooks['slug'] ) ? max( 0.0, (float) ( $this->hooks['slug'] )() ) : 0.0;
 
-		$this->content = sprintf( "q\n1 0 0 -1 0 %s cm\n", PdfObjectWriter::number( $height ) );
+		$this->content = sprintf( "q\n1 0 0 -1 %s %s cm\n", PdfObjectWriter::number( $slug ), PdfObjectWriter::number( $height + $slug ) );
+		if ( $slug > 0 ) {
+			// Artwork stays inside the bleed box; the slug only carries marks.
+			$this->content .= sprintf( "0 0 %s %s re W n\n", PdfObjectWriter::number( $width ), PdfObjectWriter::number( $height ) );
+		}
 		if ( $this->mirror ) {
 			$this->content .= sprintf( "-1 0 0 1 %s 0 cm\n", PdfObjectWriter::number( $width ) );
 		}
+		$this->content .= $this->halftone();
 		$this->content .= sprintf( "1 0 0 1 %s %s cm\n", PdfObjectWriter::number( $bleed ), PdfObjectWriter::number( $bleed ) );
 		$outline        = AreaShape::pathPt( $area, $bleed );
 		if ( null !== $outline ) {
@@ -104,7 +120,8 @@ final class PdfWriter {
 		}
 		$this->content .= "Q\n";
 		if ( isset( $this->hooks['overlay'] ) ) {
-			$this->content .= (string) ( $this->hooks['overlay'] )( $width, $height, $bleed );
+			$overlay        = (string) ( $this->hooks['overlay'] )( $width, $height, $bleed, $slug );
+			$this->content .= $slug > 0 && '' !== $overlay ? sprintf( "q\n1 0 0 1 %s %s cm\n%sQ\n", PdfObjectWriter::number( $slug ), PdfObjectWriter::number( $slug ), $overlay ) : $overlay;
 		}
 
 		$content_id = $this->pdf->addStream( $this->content );
@@ -124,14 +141,15 @@ final class PdfWriter {
 			)
 		);
 		$pages_id  = $this->pdf->reserve();
-		$box       = sprintf( '[0 0 %s %s]', PdfObjectWriter::number( $width ), PdfObjectWriter::number( $height ) );
-		$trim      = sprintf( '[%s %s %s %s]', PdfObjectWriter::number( $bleed ), PdfObjectWriter::number( $bleed ), PdfObjectWriter::number( $width - $bleed ), PdfObjectWriter::number( $height - $bleed ) );
+		$media     = sprintf( '[0 0 %s %s]', PdfObjectWriter::number( $width + 2 * $slug ), PdfObjectWriter::number( $height + 2 * $slug ) );
+		$box       = sprintf( '[%s %s %s %s]', PdfObjectWriter::number( $slug ), PdfObjectWriter::number( $slug ), PdfObjectWriter::number( $width + $slug ), PdfObjectWriter::number( $height + $slug ) );
+		$trim      = sprintf( '[%s %s %s %s]', PdfObjectWriter::number( $bleed + $slug ), PdfObjectWriter::number( $bleed + $slug ), PdfObjectWriter::number( $width - $bleed + $slug ), PdfObjectWriter::number( $height - $bleed + $slug ) );
 		$page_id   = $this->pdf->add(
 			$this->pdf->dict(
 				array(
 					'Type'      => '/Page',
 					'Parent'    => $pages_id . ' 0 R',
-					'MediaBox'  => $box,
+					'MediaBox'  => $media,
 					'BleedBox'  => $box,
 					'TrimBox'   => $trim,
 					'Resources' => $resources,
@@ -173,17 +191,19 @@ final class PdfWriter {
 		if ( false === ( $layer['visible'] ?? true ) ) {
 			return;
 		}
-		$type           = (string) ( $layer['type'] ?? '' );
+		$type = (string) ( $layer['type'] ?? '' );
+		if ( 'group' === $type ) {
+			// Like the editor: a group only passes its opacity and blend mode on to its children.
+			foreach ( LayerTree::children( $layer ) as $child ) {
+				$this->layer( $child );
+			}
+			return;
+		}
 		$this->content .= "q\n" . $this->transform( $layer ) . $this->graphicsState( $layer );
 		if ( is_array( $layer['shadow'] ?? null ) && null !== $this->rasterizer && 'group' !== $type ) {
 			$this->shadow( $layer );
 		}
 		switch ( (string) $type ) {
-			case 'group':
-				foreach ( $layer['children'] ?? array() as $child ) {
-					$this->layer( $child );
-				}
-				break;
 			case 'shape':
 				$this->path( PathData::parse( ShapeFactory::pathFor( $layer ) ), $layer, 'nonzero' );
 				break;
@@ -196,7 +216,7 @@ final class PdfWriter {
 				$this->text( $layer );
 				break;
 			case 'field':
-				$this->text( array_merge( $layer, array( 'text' => (string) ( $layer['value'] ?? '' ) ) ) );
+				$this->text( TextLayout::fieldAsText( $layer ) );
 				break;
 			case 'image':
 			case 'placeholder':
@@ -208,19 +228,7 @@ final class PdfWriter {
 			case 'barcode':
 				$this->content .= PdfCodes::barcode( $layer, fn( string $hex ): string => $this->fillColor( $hex ) );
 				if ( ! empty( $layer['showText'] ) ) {
-					$this->text(
-						array(
-							'text'       => (string) $layer['data'],
-							'fontFamily' => 'monospace',
-							'fontSize'   => (float) $layer['height'] * 0.15,
-							'width'      => (float) $layer['width'],
-							'height'     => (float) $layer['height'] * 0.2,
-							'align'      => 'center',
-							'fill'       => (string) ( $layer['color'] ?? '#000000' ),
-							'y'          => (float) $layer['height'] * 0.8,
-							'lineHeight' => 1.0,
-						)
-					);
+					$this->barcodeText( $layer );
 				}
 				break;
 		}
@@ -361,33 +369,153 @@ final class PdfWriter {
 	}
 
 	/**
+	 * Live text painted the way the canvas does it: the stroke first, centred on
+	 * the glyph outline with round joins, then the fill (solid or gradient) on
+	 * top, then the underline in the fill paint. Nothing is painted for a
+	 * transparent fill, so "outline only" text never falls back to black.
+	 *
 	 * @param array<string, mixed> $layer Layer.
 	 */
 	private function text( array $layer ): void {
-		$family         = (string) ( $layer['fontFamily'] ?? 'sans-serif' );
-		$path           = ( $this->font_resolver )( $family, (int) ( $layer['fontWeight'] ?? 400 ), (string) ( $layer['fontStyle'] ?? 'normal' ) );
-		$key            = $this->fonts->register( $family, $path );
-		$size           = (float) ( $layer['fontSize'] ?? 24 );
-		$layout         = TextLayout::layout( $layer, fn( string $s ): float => $this->fonts->encode( $key, $s )['width'] / 1000 * $size + max( 0, mb_strlen( $s ) - 1 ) * (float) ( $layer['letterSpacing'] ?? 0 ) );
-		$size           = $layout['fontSize'];
-		$lh             = $layout['lineHeight'];
-		$spacing        = (float) ( $layer['letterSpacing'] ?? 0 );
-		$gradient       = is_array( $layer['gradient'] ?? null ) ? $layer['gradient'] : null;
-		$this->content .= null === $gradient ? $this->fillColor( (string) ( $layer['fill'] ?? '#000000' ) ) : "q\n";
-		$baseline       = $size * 0.8 + ( $lh - $size ) / 2;
+		$family = (string) ( $layer['fontFamily'] ?? 'sans-serif' );
+		$weight = (int) ( $layer['fontWeight'] ?? 400 );
+		$style  = (string) ( $layer['fontStyle'] ?? 'normal' );
+		$path   = ( $this->font_resolver )( $family, $weight, $style );
+		$key    = $this->fonts->register( $family, $path );
+		$parser = $this->fonts->parser( $key );
+		$synth  = FontMetrics::synthesis( $parser, $weight, $style );
+		if ( CurvedText::applies( $layer ) ) {
+			$this->curvedText( $layer, $key, $parser, $synth );
+			return;
+		}
+		$size     = (float) ( $layer['fontSize'] ?? 24 );
+		$spacing  = (float) ( $layer['letterSpacing'] ?? 0 );
+		$layout   = TextLayout::layout( $layer, fn( string $s ): float => $this->fonts->encode( $key, $s )['width'] / 1000 * $size + max( 0, mb_strlen( $s ) - 1 ) * $spacing );
+		$size     = $layout['fontSize'];
+		$lh       = $layout['lineHeight'];
+		$skew     = $synth['italic'] ? FontMetrics::OBLIQUE_SKEW : 0.0;
+		$bold     = $synth['bold'] ? FontMetrics::boldStroke( $size ) : 0.0;
+		$gradient = is_array( $layer['gradient'] ?? null ) ? $layer['gradient'] : null;
+		$fill     = (string) ( $layer['fill'] ?? '#000000' );
+		$fill_op  = null === $gradient && self::paints( $fill ) ? $this->fillColor( $fill ) : '';
+		$stroke   = (string) ( $layer['stroke'] ?? '' );
+		$sw       = (float) ( $layer['strokeWidth'] ?? 0 );
+		$runs     = '';
+		$rules    = '';
+		$baseline = $size * FontMetrics::ASCENT + ( $lh - $size ) / 2;
+		$n        = array( PdfObjectWriter::class, 'number' );
 		foreach ( $layout['lines'] as $line ) {
-			$encoded        = $this->fonts->encode( $key, $line );
-			$width          = $encoded['width'] / 1000 * $size + max( 0, mb_strlen( $line ) - 1 ) * $spacing;
-			$x              = TextLayout::alignOffset( (string) ( $layer['align'] ?? 'left' ), $width, (float) ( $layer['width'] ?? 0 ) );
-			$this->content .= sprintf( "BT\n" . ( null !== $gradient ? "7 Tr\n" : '' ) . "/%s %s Tf\n%s Tc\n1 0 0 -1 %s %s Tm\n%s Tj\nET\n", $key, PdfObjectWriter::number( $size ), PdfObjectWriter::number( $spacing ), PdfObjectWriter::number( $x ), PdfObjectWriter::number( $baseline ), $encoded['text'] );
+			$encoded = $this->fonts->encode( $key, $line );
+			$width   = $encoded['width'] / 1000 * $size + max( 0, mb_strlen( $line ) - 1 ) * $spacing;
+			$x       = TextLayout::alignOffset( (string) ( $layer['align'] ?? 'left' ), $width, (float) ( $layer['width'] ?? 0 ) );
+			$runs   .= sprintf( "1 0 %s -1 %s %s Tm\n%s Tj\n", $n( $skew ), $n( $x ), $n( $baseline ), $encoded['text'] );
 			if ( ! empty( $layer['underline'] ) ) {
-				$this->content .= sprintf( "%s w %s %s m %s %s l S\n", PdfObjectWriter::number( max( 0.5, $size / 14 ) ), PdfObjectWriter::number( $x ), PdfObjectWriter::number( $baseline + $size * 0.12 ), PdfObjectWriter::number( $x + $width ), PdfObjectWriter::number( $baseline + $size * 0.12 ) );
+				$rules .= sprintf( "%s %s %s %s re\n", $n( $x ), $n( $baseline + $size * 0.08 ), $n( $width ), $n( max( 1.0, $size / 14 ) ) );
 			}
 			$baseline += $lh;
 		}
-		if ( null !== $gradient ) {
-			$this->content .= '/' . $this->effects->shading( $gradient, (float) ( $layer['width'] ?? 0 ), (float) ( $layer['height'] ?? 0 ) ) . " sh\nQ\n";
+		if ( '' === $runs ) {
+			return;
 		}
+		$font = sprintf( "/%s %s Tf\n%s Tc\n", $key, $n( $size ), $n( $spacing ) );
+		if ( self::paints( $stroke ) && $sw > 0 ) {
+			$stroke_op = $this->strokeColor( $stroke );
+			if ( '' !== $stroke_op ) {
+				$this->content .= "q\n" . $stroke_op . $n( $sw + $bold ) . " w 1 j 0 J\nBT\n1 Tr\n" . $font . $runs . "ET\nQ\n";
+			}
+		}
+		if ( null !== $gradient ) {
+			// All lines go into one clip (each BT/ET would intersect the clip with the previous line).
+			$shading        = $this->effects->shading( $gradient, (float) ( $layer['width'] ?? 0 ), (float) ( $layer['height'] ?? 0 ) );
+			$this->content .= "q\nBT\n7 Tr\n" . $font . $runs . "ET\n/" . $shading . " sh\nQ\n";
+			if ( '' !== $rules ) {
+				$this->content .= "q\n" . $rules . "W n\n/" . $shading . " sh\nQ\n";
+			}
+			return;
+		}
+		if ( '' === $fill_op ) {
+			return;
+		}
+		$emboldened     = $bold > 0 ? $this->strokeColor( $fill ) . $n( $bold ) . " w 1 j 0 J\n" : '';
+		$this->content .= "q\n" . $fill_op . $emboldened . "BT\n" . ( $bold > 0 ? '2' : '0' ) . " Tr\n" . $font . $runs . "ET\n" . ( '' !== $rules ? $rules . "f\n" : '' ) . "Q\n";
+	}
+
+	/**
+	 * Curved text, one glyph at a time along the arc. Like the editor this uses
+	 * the solid fill only (no stroke, gradient or underline on an arc).
+	 *
+	 * @param array<string, mixed>              $layer Layer.
+	 * @param array{bold: bool, italic: bool} $synth Synthetic styling.
+	 */
+	private function curvedText( array $layer, string $key, ?TtfParser $parser, array $synth ): void {
+		$fill = (string) ( $layer['fill'] ?? '#000000' );
+		$op   = self::paints( $fill ) ? $this->fillColor( $fill ) : '';
+		if ( '' === $op ) {
+			return;
+		}
+		$size   = (float) ( $layer['fontSize'] ?? 24 );
+		$skew   = $synth['italic'] ? FontMetrics::OBLIQUE_SKEW : 0.0;
+		$bold   = $synth['bold'] ? FontMetrics::boldStroke( $size ) : 0.0;
+		$glyphs = CurvedText::glyphs( $layer, fn( string $ch ): float => $this->fonts->encode( $key, $ch )['width'] / 1000 * $size, FontMetrics::middle( $parser ) );
+		if ( array() === $glyphs ) {
+			return;
+		}
+		$n   = array( PdfObjectWriter::class, 'number' );
+		$out = "q\n" . $op . ( $bold > 0 ? $this->strokeColor( $fill ) . $n( $bold ) . " w 1 j 0 J\n" : '' ) . "BT\n" . ( $bold > 0 ? '2' : '0' ) . " Tr\n" . sprintf( "/%s %s Tf\n0 Tc\n", $key, $n( $size ) );
+		foreach ( $glyphs as $glyph ) {
+			list( $a, $b, $c, $d, $e, $f ) = $glyph['matrix'];
+			// Glyph space is y up: flip it, then slant it for a synthetic oblique.
+			$out .= sprintf( "%s %s %s %s %s %s Tm\n%s Tj\n", $n( $a ), $n( $b ), $n( $skew * $a - $c ), $n( $skew * $b - $d ), $n( $e ), $n( $f ), $this->fonts->encode( $key, $glyph['char'] )['text'] );
+		}
+		$this->content .= $out . "ET\nQ\n";
+	}
+
+	/** Human readable line under a barcode, where the editor puts it (centred, baseline at 97% of the height). */
+	private function barcodeText( array $layer ): void {
+		$fill = (string) ( $layer['color'] ?? '#000000' );
+		$op   = $this->fillColor( $fill );
+		if ( '' === $op ) {
+			return;
+		}
+		$size           = (float) ( $layer['height'] ?? 0 ) * 0.15;
+		$key            = $this->fonts->register( 'monospace', ( $this->font_resolver )( 'monospace', 400, 'normal' ) );
+		$encoded        = $this->fonts->encode( $key, (string) ( $layer['data'] ?? '' ) );
+		$x              = ( (float) ( $layer['width'] ?? 0 ) - $encoded['width'] / 1000 * $size ) / 2;
+		$n              = array( PdfObjectWriter::class, 'number' );
+		$this->content .= sprintf( "q\n%sBT\n/%s %s Tf\n1 0 0 -1 %s %s Tm\n%s Tj\nET\nQ\n", $op, $key, $n( $size ), $n( $x ), $n( (float) ( $layer['height'] ?? 0 ) * 0.97 ), $encoded['text'] );
+	}
+
+	/** True when a colour value paints something (not empty, none or transparent). */
+	private static function paints( string $color ): bool {
+		return '' !== $color && 'transparent' !== $color && 'none' !== $color;
+	}
+
+	/** Graphics state with the halftone screen from the halftone hook, or ''. */
+	private function halftone(): string {
+		$screen = isset( $this->hooks['halftone'] ) ? ( $this->hooks['halftone'] )() : null;
+		if ( ! is_array( $screen ) || (float) ( $screen['frequency'] ?? 0 ) <= 0 ) {
+			return '';
+		}
+		$spot = preg_replace( '/[^A-Za-z]/', '', (string) ( $screen['spot'] ?? 'Round' ) );
+		$id   = $this->pdf->add(
+			$this->pdf->dict(
+				array(
+					'Type' => '/ExtGState',
+					'HT'   => $this->pdf->dict(
+						array(
+							'Type'            => '/Halftone',
+							'HalftoneType'    => '1',
+							'Frequency'       => PdfObjectWriter::number( (float) $screen['frequency'] ),
+							'Angle'           => PdfObjectWriter::number( (float) ( $screen['angle'] ?? 45 ) ),
+							'SpotFunction'    => '/' . ( '' !== $spot ? $spot : 'Round' ),
+							'AccurateScreens' => 'true',
+						)
+					),
+				)
+			)
+		);
+		$this->gstates['GSHT'] = $id;
+		return "/GSHT gs\n";
 	}
 
 	/**
@@ -401,7 +529,7 @@ final class PdfWriter {
 		$w = (float) ( $layer['width'] ?? 0 );
 		$h = (float) ( $layer['height'] ?? 0 );
 		if ( 'image/svg+xml' === $asset['mime'] ) {
-			$this->content .= ( new SvgToPdfPaths( fn( string $hex ): string => $this->fillColor( $hex ), fn( string $hex ): string => $this->strokeColor( $hex ) ) )->convert( $asset['path'], $w, $h, $asset['width'], $asset['height'] );
+			$this->svgImage( $layer, $asset, $w, $h );
 			return;
 		}
 		$path = $asset['path'];
@@ -442,6 +570,52 @@ final class PdfWriter {
 		}
 	}
 
+	/**
+	 * Vector clipart and stickers with the same crop, mask, tint and colour
+	 * adjustments the editor applies (blur has no vector form and is skipped).
+	 *
+	 * @param array<string, mixed>                                   $layer Layer.
+	 * @param array{path: string, mime: string, width: int, height: int} $asset Asset.
+	 */
+	private function svgImage( array $layer, array $asset, float $w, float $h ): void {
+		$tint    = (string) ( $layer['tint'] ?? '' );
+		$filters = is_array( $layer['filters'] ?? null ) ? $layer['filters'] : array();
+		$map     = static function ( string $hex ) use ( $tint, $filters ): string {
+			if ( '' !== $tint && 'transparent' !== $tint ) {
+				return $tint;
+			}
+			return array() !== $filters ? GdEffects::filterHex( $filters, $hex ) : $hex;
+		};
+		$paths = ( new SvgToPdfPaths( fn( string $hex ): string => $this->fillColor( $map( $hex ) ), fn( string $hex ): string => $this->strokeColor( $map( $hex ) ) ) )->convert( $asset['path'], $w, $h, $asset['width'], $asset['height'] );
+		if ( '' === $paths ) {
+			return;
+		}
+		$crop           = is_array( $layer['crop'] ?? null ) ? $layer['crop'] : array(
+			'x' => 0,
+			'y' => 0,
+			'w' => 1,
+			'h' => 1,
+		);
+		$cw             = max( 0.001, (float) ( $crop['w'] ?? 1 ) );
+		$ch             = max( 0.001, (float) ( $crop['h'] ?? 1 ) );
+		$n              = array( PdfObjectWriter::class, 'number' );
+		$this->content .= "q\n" . PdfEffects::imageClip( $layer, $w, $h ) . sprintf( "0 0 %s %s re W n\n", $n( $w ), $n( $h ) );
+		$this->content .= sprintf( "%s 0 0 %s %s %s cm\n", $n( 1 / $cw ), $n( 1 / $ch ), $n( - (float) ( $crop['x'] ?? 0 ) * $w / $cw ), $n( - (float) ( $crop['y'] ?? 0 ) * $h / $ch ) ) . $paths . "Q\n";
+		$stroke = (string) ( $layer['stroke'] ?? '' );
+		$sw     = (float) ( $layer['strokeWidth'] ?? 0 );
+		if ( self::paints( $stroke ) && $sw > 0 ) {
+			$this->path(
+				PathData::parse( SvgEffects::imageOutline( $layer, $w, $h ) ),
+				array(
+					'fill'        => 'transparent',
+					'stroke'      => $stroke,
+					'strokeWidth' => $sw,
+				),
+				'nonzero'
+			);
+		}
+	}
+
 	/** Applies the layer's colour adjustments with GD and returns a temp PNG path. */
 	private function filteredCopy( string $path, array $filters ): ?string {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -465,6 +639,9 @@ final class PdfWriter {
 		if ( ! Gd::isImage( $image ) ) {
 			return;
 		}
+		// The rasteriser pads text that overflows its box evenly on each side.
+		$inset_x              = max( 0.0, ( imagesx( $image ) - ceil( (float) ( $layer['width'] ?? 0 ) * $dpi / 72 ) ) / 2 );
+		$inset_y              = max( 0.0, ( imagesy( $image ) - ceil( (float) ( $layer['height'] ?? 0 ) * $dpi / 72 ) ) / 2 );
 		list( $padded, $pad ) = GdEffects::withShadow( $image, (array) $layer['shadow'], $dpi / 72 );
 		imagedestroy( $image );
 		$pw   = imagesx( $padded );
@@ -478,7 +655,7 @@ final class PdfWriter {
 			return;
 		}
 		$scale          = 72 / $dpi;
-		$this->content .= sprintf( "q %s 0 0 %s %s %s cm /%s Do Q\n", PdfObjectWriter::number( $pw * $scale ), PdfObjectWriter::number( -$ph * $scale ), PdfObjectWriter::number( -$pad * $scale ), PdfObjectWriter::number( ( $ph - $pad ) * $scale ), $key );
+		$this->content .= sprintf( "q %s 0 0 %s %s %s cm /%s Do Q\n", PdfObjectWriter::number( $pw * $scale ), PdfObjectWriter::number( -$ph * $scale ), PdfObjectWriter::number( ( -$pad - $inset_x ) * $scale ), PdfObjectWriter::number( ( $ph - $pad - $inset_y ) * $scale ), $key );
 	}
 
 	private function rgbComponents( string $hex ): string {

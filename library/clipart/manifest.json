@@ -1,0 +1,212 @@
+{
+ "version": "1.0.0",
+ "license": "Original artwork made for Visuaro, GPLv2 or later, free to print on products you sell.",
+ "categories": [
+  {
+   "id": "shapes",
+   "name": "Shapes"
+  },
+  {
+   "id": "badges",
+   "name": "Badges and banners"
+  },
+  {
+   "id": "arrows",
+   "name": "Arrows"
+  },
+  {
+   "id": "celebration",
+   "name": "Celebration"
+  },
+  {
+   "id": "sports",
+   "name": "Sports"
+  },
+  {
+   "id": "nature",
+   "name": "Nature"
+  }
+ ],
+ "items": [
+  {
+   "id": "star",
+   "name": "Star",
+   "category": "shapes",
+   "file": "star.svg"
+  },
+  {
+   "id": "heart",
+   "name": "Heart",
+   "category": "shapes",
+   "file": "heart.svg"
+  },
+  {
+   "id": "sparkle",
+   "name": "Sparkle",
+   "category": "shapes",
+   "file": "sparkle.svg"
+  },
+  {
+   "id": "starburst",
+   "name": "Starburst",
+   "category": "shapes",
+   "file": "starburst.svg"
+  },
+  {
+   "id": "lightning-bolt",
+   "name": "Lightning bolt",
+   "category": "shapes",
+   "file": "lightning-bolt.svg"
+  },
+  {
+   "id": "speech-bubble",
+   "name": "Speech bubble",
+   "category": "shapes",
+   "file": "speech-bubble.svg"
+  },
+  {
+   "id": "ribbon-banner",
+   "name": "Ribbon banner",
+   "category": "badges",
+   "file": "ribbon-banner.svg"
+  },
+  {
+   "id": "seal-badge",
+   "name": "Seal badge",
+   "category": "badges",
+   "file": "seal-badge.svg"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "category": "badges",
+   "file": "shield.svg"
+  },
+  {
+   "id": "laurel-wreath",
+   "name": "Laurel wreath",
+   "category": "badges",
+   "file": "laurel-wreath.svg"
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "category": "badges",
+   "file": "crown.svg"
+  },
+  {
+   "id": "medal",
+   "name": "Medal",
+   "category": "badges",
+   "file": "medal.svg"
+  },
+  {
+   "id": "arrow-right",
+   "name": "Arrow",
+   "category": "arrows",
+   "file": "arrow-right.svg"
+  },
+  {
+   "id": "arrow-curved",
+   "name": "Curved arrow",
+   "category": "arrows",
+   "file": "arrow-curved.svg"
+  },
+  {
+   "id": "chevrons",
+   "name": "Chevrons",
+   "category": "arrows",
+   "file": "chevrons.svg"
+  },
+  {
+   "id": "gift-box",
+   "name": "Gift box",
+   "category": "celebration",
+   "file": "gift-box.svg"
+  },
+  {
+   "id": "confetti",
+   "name": "Confetti",
+   "category": "celebration",
+   "file": "confetti.svg"
+  },
+  {
+   "id": "music-notes",
+   "name": "Music notes",
+   "category": "celebration",
+   "file": "music-notes.svg"
+  },
+  {
+   "id": "soccer-ball",
+   "name": "Soccer ball",
+   "category": "sports",
+   "file": "soccer-ball.svg"
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball",
+   "category": "sports",
+   "file": "basketball.svg"
+  },
+  {
+   "id": "baseball",
+   "name": "Baseball",
+   "category": "sports",
+   "file": "baseball.svg"
+  },
+  {
+   "id": "tennis-ball",
+   "name": "Tennis ball",
+   "category": "sports",
+   "file": "tennis-ball.svg"
+  },
+  {
+   "id": "trophy",
+   "name": "Trophy",
+   "category": "sports",
+   "file": "trophy.svg"
+  },
+  {
+   "id": "leaf",
+   "name": "Leaf",
+   "category": "nature",
+   "file": "leaf.svg"
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "category": "nature",
+   "file": "sun.svg"
+  },
+  {
+   "id": "crescent-moon",
+   "name": "Moon and stars",
+   "category": "nature",
+   "file": "crescent-moon.svg"
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "category": "nature",
+   "file": "snowflake.svg"
+  },
+  {
+   "id": "paw-print",
+   "name": "Paw print",
+   "category": "nature",
+   "file": "paw-print.svg"
+  },
+  {
+   "id": "flower",
+   "name": "Flower",
+   "category": "nature",
+   "file": "flower.svg"
+  },
+  {
+   "id": "mountain",
+   "name": "Mountain",
+   "category": "nature",
+   "file": "mountain.svg"
+  }
+ ]
+}

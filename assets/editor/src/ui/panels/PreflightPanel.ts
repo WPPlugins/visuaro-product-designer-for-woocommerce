@@ -28,7 +28,7 @@ export class PreflightPanel {
         h('span', { class: 'dsgn-pf-item__dot', 'aria-label': finding.severity }),
         h('div', { class: 'dsgn-pf-item__text' }, finding.message),
         h('div', { class: 'dsgn-pf-item__actions' },
-          finding.layerIds.length ? button('Show', { class: 'dsgn-btn--xs', onClick: () => { if (finding.viewId) this.ctx.store.setActiveView(finding.viewId); this.ctx.store.select(finding.layerIds); } }) : null,
+          finding.layerIds.length ? button(this.ctx.t('show'), { class: 'dsgn-btn--xs', onClick: () => { if (finding.viewId) this.ctx.store.setActiveView(finding.viewId); this.ctx.store.select(finding.layerIds); } }) : null,
           finding.autoFix ? button(this.ctx.t('fix'), { class: 'dsgn-btn--xs dsgn-btn--primary', onClick: () => this.ctx.applyAutoFix(finding) }) : null,
         ),
       );

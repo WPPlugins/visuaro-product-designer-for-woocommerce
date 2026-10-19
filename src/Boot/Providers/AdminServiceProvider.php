@@ -11,6 +11,7 @@ namespace Visuaro\ProductDesigner\Boot\Providers;
 
 use Visuaro\ProductDesigner\Admin\AdminMenu;
 use Visuaro\ProductDesigner\Admin\UpgradeBanner;
+use Visuaro\ProductDesigner\Admin\Screens\ClipartScreen;
 use Visuaro\ProductDesigner\Admin\Screens\DashboardScreen;
 use Visuaro\ProductDesigner\Admin\Screens\DocsScreen;
 use Visuaro\ProductDesigner\Admin\Screens\FontManagerScreen;
@@ -42,7 +43,7 @@ final class AdminServiceProvider extends ServiceProvider {
 
 	public function boot(): void {
 		$c = $this->container;
-		$screens = array( DashboardScreen::class, TemplateLibraryScreen::class, FontManagerScreen::class, ProductionQueueScreen::class, SettingsScreen::class, SystemStatusScreen::class, DocsScreen::class );
+		$screens = array( DashboardScreen::class, TemplateLibraryScreen::class, ClipartScreen::class, FontManagerScreen::class, ProductionQueueScreen::class, SettingsScreen::class, SystemStatusScreen::class, DocsScreen::class );
 		/**
 		 * Filter the Visuaro admin screens, in menu order. The first entry is
 		 * the top level page.
@@ -62,6 +63,17 @@ final class AdminServiceProvider extends ServiceProvider {
 			}
 		);
 		add_action( 'admin_notices', array( $this, 'welcomeNotice' ) );
+		// The starter clipart pack installs once, on the first admin page load by someone who manages clipart.
+		add_action(
+			'admin_init',
+			static function () use ( $c ): void {
+				if ( wp_doing_ajax() || ! current_user_can( \Visuaro\ProductDesigner\Security\Policy\CapabilityMap::MANAGE_ASSETS ) ) {
+					return;
+				}
+				$c->get( \Visuaro\ProductDesigner\Application\Service\ClipartLibrary::class )->maybeInstallStarter();
+			},
+			20
+		);
 	}
 
 	/**

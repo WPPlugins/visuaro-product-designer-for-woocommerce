@@ -60,6 +60,7 @@ final class Documentation {
 							__( 'Bleed', 'visuaro-product-designer-for-woocommerce' )          => __( 'Extra artwork beyond the edge that is trimmed away, so cuts never show a white line. 2 to 3 mm is typical for printed paper; 0 for garments.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Safe zone', 'visuaro-product-designer-for-woocommerce' )      => __( 'Distance from the edge that important text should keep. Shown as a dashed line and checked by the print check.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Target DPI', 'visuaro-product-designer-for-woocommerce' )     => __( 'Resolution of raster print files for this area and the minimum the print check expects from images.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Clipart', 'visuaro-product-designer-for-woocommerce' ) => __( 'Visuaro, Clipart holds the artwork shoppers add from the designer\'s Clipart panel. Upload many PNG, JPG, WebP or SVG files at once; every file is checked by its content, SVG files are cleaned of scripts and links, and metadata is removed. Give each item a name and a category, create, rename or delete categories, and move or remove items in bulk. Removing an item only takes it out of the library: designs and orders that already use it keep printing it. A starter pack of 30 original vector shapes and icons is installed once and can be removed item by item or brought back with Install starter clipart. In the designer, clipart is grouped by category with filters and a search box.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Allowed print methods', 'visuaro-product-designer-for-woocommerce' ) => __( 'Optional. Limits which print methods may use this area; leave all unticked to allow any.', 'visuaro-product-designer-for-woocommerce' ),
 						),
 					),
@@ -93,7 +94,7 @@ final class Documentation {
 						'list' => array(
 							__( 'Text with fonts, sizes, weights, colours, outlines, shadows, letter spacing, alignment and curved text.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Image uploads (any common type) with crop, filters, masks and borders, plus a resolution warning when an image is too small to print sharply.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'Shapes, a shape library, 66 vector stickers, your own clipart, QR codes and Code 128 barcodes.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Shapes, a shape library, 66 vector stickers, your own clipart, QR codes and Code 128, EAN-13, UPC-A and Code 39 barcodes (the same in the preview and in print files). Layers a template marks as locked, not removable or not editable cannot be changed by customers.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Layers with grouping, locking, hiding and reordering; undo and redo with full history; smart guides, rulers in millimetres and snapping.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Product colour picker, live price with the customisation charges, the print check panel and autosave.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Saved designs under My account, editing from the cart, and templates (starter designs) shoppers can adapt.', 'visuaro-product-designer-for-woocommerce' ),
@@ -125,7 +126,7 @@ final class Documentation {
 					array(
 						'terms' => array(
 							__( 'Add Google Fonts', 'visuaro-product-designer-for-woocommerce' ) => __( 'Visuaro, Fonts: type family names (for example Montserrat, Pacifico), pick weights and click "Add fonts". The files are downloaded once and served from your site.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'Upload a font', 'visuaro-product-designer-for-woocommerce' )    => __( 'TTF and OTF files work in the designer and in print files; WOFF and WOFF2 work in the designer only. Check that the font licence allows embedding in print files.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Upload a font', 'visuaro-product-designer-for-woocommerce' )    => __( 'TTF, OTF and WOFF files work in the designer and in print files; WOFF2 works in the designer only (print files use the fallback font, so upload a TTF or OTF next to it). Bold text without an uploaded bold font prints in a bold fallback. Check that the font licence allows embedding in print files.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'System fonts', 'visuaro-product-designer-for-woocommerce' )     => __( 'Listed in Settings, Fonts. They use the shopper\'s own device fonts and print with a fallback unless you upload the same family.', 'visuaro-product-designer-for-woocommerce' ),
 						),
 					),
@@ -140,7 +141,9 @@ final class Documentation {
 							__( 'Designs, uploads and print files are stored in wp-content/uploads/visuaro-product-designer-for-woocommerce. Private files are never linked directly; they are served through signed, expiring links after a permission check.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Uploads are identified by their content, size limited, rate limited and stripped of location metadata; SVG files are rebuilt from a strict allow list.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Every admin action checks a nonce and a Visuaro capability; every database query uses prepared statements.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'Designs are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data).', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Designs (also deleted and abandoned ones), their versions, uploaded and AI images and the audit log entries are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data). Images used by ordered designs are kept.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'On nginx the .htaccess file of the private folder is not read. Add "location ~* ^/wp-content/uploads/visuaro-product-designer-for-woocommerce(-pro)?(/sites/[0-9]+)?/private/ { deny all; return 404; }" to the server block, reload nginx and check that a private file URL answers 403 or 404.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Behind a proxy or CDN, define VISUARO_TRUSTED_PROXIES (comma separated addresses or ranges) in wp-config.php so rate limits see the visitor\'s address. If you ever change the WordPress salts, define VISUARO_ENCRYPTION_KEY first so saved API keys stay readable; Status and tools tells you when they are not.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Designer statistics are anonymous and stay in your database.', 'visuaro-product-designer-for-woocommerce' ),
 						),
 					),

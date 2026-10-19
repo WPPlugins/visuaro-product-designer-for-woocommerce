@@ -67,6 +67,34 @@ final class TextLayout {
 	}
 
 	/**
+	 * A field layer as the text layer the editor paints for it (drawField in
+	 * TextEngine.ts): the value or, when empty, the label, centred, regular,
+	 * shrunk to fit, without curve, spacing or underline.
+	 *
+	 * @param array<string, mixed> $layer Field layer.
+	 * @return array<string, mixed>
+	 */
+	public static function fieldAsText( array $layer ): array {
+		$value = (string) ( $layer['value'] ?? '' );
+		return array_merge(
+			$layer,
+			array(
+				'type'          => 'text',
+				'text'          => '' !== $value ? $value : (string) ( $layer['label'] ?? '' ),
+				'fontWeight'    => 400,
+				'fontStyle'     => 'normal',
+				'align'         => 'center',
+				'lineHeight'    => 1.2,
+				'letterSpacing' => 0,
+				'underline'     => false,
+				'uppercase'     => false,
+				'curve'         => 0,
+				'autoFit'       => true,
+			)
+		);
+	}
+
+	/**
 	 * Horizontal offset of a line inside the layer box for its alignment.
 	 */
 	public static function alignOffset( string $align, float $line_width, float $box_width ): float {

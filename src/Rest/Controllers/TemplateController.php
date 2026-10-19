@@ -230,6 +230,8 @@ final class TemplateController extends AbstractController {
 		/** @var AuditLogger $audit */
 		$audit = $this->container->get( AuditLogger::class );
 		$audit->record( 'template.deleted', 'template', (int) $row['id'] );
+		wp_cache_flush_group( 'visuaro' );
+		TemplateService::saved( (int) $row['id'] );
 		return new WP_REST_Response( array( 'deleted' => true ) );
 	}
 

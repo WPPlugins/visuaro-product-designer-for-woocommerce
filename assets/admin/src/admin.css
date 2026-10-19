@@ -177,3 +177,16 @@
 	color: #50575e;
 	text-decoration: underline;
 }
+/* Clipart library */
+.dsgn-admin .dsgn-cards--clipart{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.dsgn-admin .dsgn-ccard__thumb{position:relative;cursor:pointer;padding:12px}
+.dsgn-admin .dsgn-ccard__select{position:absolute;top:8px;left:8px;margin:0}
+.dsgn-admin .dsgn-ccard .dsgn-tcard__body{gap:6px}
+.dsgn-admin .dsgn-ccard .dsgn-tcard__body input[type=text],.dsgn-admin .dsgn-ccard .dsgn-tcard__body select{width:100%;max-width:none}
+.dsgn-admin .dsgn-clipart__filter,.dsgn-admin .dsgn-clipart__bulk{margin:8px 0}
+.dsgn-admin .dsgn-clipart__categories>summary{cursor:pointer;list-style:none}
+.dsgn-admin .dsgn-clipart__categories>summary h2{display:inline;margin:0}
+.dsgn-admin .dsgn-clipart__categories[open]>summary{margin-bottom:8px}
+.dsgn-admin .dsgn-clipart__errors{flex-basis:100%;margin:0;color:#b91c1c}
+.dsgn-admin .dsgn-clipart__errors:empty{display:none}
+.dsgn-admin .dsgn-ccard__price{display:flex;gap:6px;align-items:center;font-size:12px;color:#475569}

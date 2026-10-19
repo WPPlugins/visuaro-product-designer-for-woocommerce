@@ -53,6 +53,7 @@ final class OrderIntegration {
 		add_action( 'woocommerce_order_status_changed', array( $this, 'statusChanged' ), 10, 3 );
 		add_filter( 'woocommerce_order_item_display_meta_key', array( $this, 'metaLabel' ), 10, 2 );
 		add_filter( 'woocommerce_hidden_order_itemmeta', array( $this, 'hideMeta' ) );
+		add_filter( 'woocommerce_order_item_get_formatted_meta_data', array( $this, 'breakdownMeta' ), 10, 2 );
 		add_action( 'woocommerce_after_order_itemmeta', array( $this, 'adminItemPanel' ), 10, 2 );
 		add_action( 'woocommerce_order_item_meta_end', array( $this, 'customerItemPreview' ), 10, 3 );
 		add_filter( 'woocommerce_email_classes', array( $this, 'emailClasses' ) );
@@ -90,7 +91,7 @@ final class OrderIntegration {
 			if ( '' === $uuid || null !== $this->order_designs->findByOrderItem( (int) $item_id ) ) {
 				continue;
 			}
-			$design = $this->designs->findByUuid( $uuid );
+			$design = $this->designs->findByUuidIncludingDeleted( $uuid );
 			if ( null === $design ) {
 				continue;
 			}
@@ -111,6 +112,8 @@ final class OrderIntegration {
 				array(
 					'status'     => 'ordered',
 					'updated_at' => $now,
+					// An ordered design is kept, even if it was deleted while in the cart.
+					'deleted_at' => null,
 				)
 			);
 			$this->analytics->record( 'ordered', (int) $design['product_id'], (int) $design['id'] );
@@ -144,9 +147,24 @@ final class OrderIntegration {
 		}
 		$this->orderProcessed( $order_id );
 		foreach ( $this->order_designs->listForOrder( $order_id ) as $row ) {
-			if ( in_array( $row['production_status'], array( 'pending', 'failed' ), true ) ) {
-				$this->queue->push( GeneratePrintFilesJob::TYPE, array( 'order_design_id' => (int) $row['id'] ) );
+			if ( ! in_array( $row['production_status'], array( 'pending', 'failed' ), true ) ) {
+				continue;
 			}
+			/**
+			 * Filter whether print files are made now for an ordered design when
+			 * the order reaches a "Generate print files" status. Return false to
+			 * hold them (for example until the customer approves a proof) and
+			 * queue the job yourself later.
+			 *
+			 * @since 1.2.0
+			 * @param bool                 $allowed  Whether to generate now.
+			 * @param array<string, mixed> $row      Order design row.
+			 * @param int                  $order_id Order id.
+			 */
+			if ( ! apply_filters( 'visuaro/order/generate_allowed', true, $row, $order_id ) ) {
+				continue;
+			}
+			$this->queue->push( GeneratePrintFilesJob::TYPE, array( 'order_design_id' => (int) $row['id'] ) );
 		}
 	}
 
@@ -162,6 +180,41 @@ final class OrderIntegration {
 		$hidden[] = self::META_VERSION;
 		$hidden[] = '_visuaro_breakdown';
 		return $hidden;
+	}
+
+	/**
+	 * Show each design charge (print areas, text, images, rules) as its own
+	 * line under the item: on the order screen, the customer's order pages and
+	 * in order emails. The stored breakdown is in the store's tax basis, as
+	 * the cart showed it.
+	 *
+	 * @param array<int|string, object> $formatted Formatted meta.
+	 * @param mixed                     $item      Order item.
+	 * @return array<int|string, object>
+	 */
+	public function breakdownMeta( $formatted, $item ) {
+		if ( ! is_array( $formatted ) || ! $item instanceof WC_Order_Item_Product ) {
+			return $formatted;
+		}
+		$stored = json_decode( (string) $item->get_meta( '_visuaro_breakdown', true ), true );
+		if ( ! is_array( $stored ) || empty( $stored['lines'] ) || ! is_array( $stored['lines'] ) ) {
+			return $formatted;
+		}
+		$order    = $item->get_order();
+		$currency = $order instanceof WC_Order ? $order->get_currency() : '';
+		foreach ( $stored['lines'] as $index => $line ) {
+			if ( ! is_array( $line ) || ! isset( $line['label'], $line['amount'] ) ) {
+				continue;
+			}
+			$value = wp_strip_all_tags( wc_price( (float) $line['amount'], array( 'currency' => $currency ) ) ) . ( empty( $line['per_unit'] ) ? ' ' . __( '(one time)', 'visuaro-product-designer-for-woocommerce' ) : '' );
+			$formatted[ 'visuaro_charge_' . $index ] = (object) array(
+				'key'           => 'visuaro_charge_' . $index,
+				'value'         => $value,
+				'display_key'   => esc_html( (string) $line['label'] ),
+				'display_value' => wpautop( esc_html( $value ) ),
+			);
+		}
+		return $formatted;
 	}
 
 	/**
@@ -183,7 +236,7 @@ final class OrderIntegration {
 		}
 		$design = $this->designs->find( (int) $row['design_id'] );
 		$files  = $this->print_files->files( $row );
-		$thumb  = null !== $design && ! empty( $design['thumbnail_path'] ) ? \Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::baseUrl() . '/' . $design['thumbnail_path'] : null;
+		$thumb  = null !== $design && ! empty( $design['thumbnail_path'] ) ? \Visuaro\ProductDesigner\visuaro()->container()->get( \Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager::class )->driver()->publicUrl( (string) $design['thumbnail_path'] ) : null;
 		$links  = array();
 		foreach ( $files as $file ) {
 			$links[] = array(
@@ -216,8 +269,8 @@ final class OrderIntegration {
 			return;
 		}
 		$design = $this->designs->find( (int) $row['design_id'] );
-		if ( null !== $design && ! empty( $design['thumbnail_path'] ) ) {
-			$url = \Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::baseUrl() . '/' . $design['thumbnail_path'];
+		$url    = null !== $design && ! empty( $design['thumbnail_path'] ) ? (string) \Visuaro\ProductDesigner\visuaro()->container()->get( \Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager::class )->driver()->publicUrl( (string) $design['thumbnail_path'] ) : '';
+		if ( '' !== $url ) {
 			printf( '<p class="dsgn-order-preview"><img src="%s" alt="%s" width="120" height="120" style="object-fit:contain;background:#fff;border:1px solid #eee"/></p>', esc_url( $url ), esc_attr__( 'Your design', 'visuaro-product-designer-for-woocommerce' ) );
 		}
 		// Customer order pages only, never emails.
@@ -278,6 +331,19 @@ final class OrderIntegration {
 		$order = wc_get_order( $order_id );
 		if ( ! $order instanceof WC_Order ) {
 			return;
+		}
+		// One email per order: wait until every design of the order has its files, then list them all.
+		foreach ( $this->order_designs->listForOrder( $order_id ) as $row ) {
+			if ( (int) $row['id'] === $order_design_id ) {
+				continue;
+			}
+			$row_status = (string) $row['production_status'];
+			if ( in_array( $row_status, array( 'pending', 'processing' ), true ) ) {
+				return;
+			}
+			if ( in_array( $row_status, array( 'ready', 'partial' ), true ) ) {
+				$files = array_merge( $files, $this->print_files->files( $row ) );
+			}
 		}
 		$emails = WC()->mailer()->get_emails();
 		$email  = $emails['visuaro_print_files_ready'] ?? null;

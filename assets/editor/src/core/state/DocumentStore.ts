@@ -40,6 +40,12 @@ export class DocumentStore {
 
   private commandListeners = new Set<CommandListener>();
 
+  /** Checked before a local edit is applied; returns why it is refused, or null. Undo, redo, remote and trusted commands skip it. */
+  guard: ((before: DesignDocument, after: DesignDocument) => string | null) | null = null;
+
+  /** Told when the guard refuses an edit. */
+  onRefused: ((reason: string) => void) | null = null;
+
   /** Observe applied commands (local edits, undo, redo and remote ops) for collaboration or analytics. */
   onCommand(listener: CommandListener): () => void {
     this.commandListeners.add(listener);
@@ -77,6 +83,13 @@ export class DocumentStore {
     const before = this.document;
     const after = command.apply(before);
     if (after === before) return;
+    if (this.guard && !command.trusted) {
+      const reason = this.guard(before, after);
+      if (reason) {
+        this.onRefused?.(reason);
+        return;
+      }
+    }
     this.history.push(command.invert(before), command, command.label, mergeKey);
     this.document = after;
     this.dirty = true;

@@ -22,6 +22,7 @@ final class MigrationRunner {
 	/** @var list<class-string<AbstractMigration>> */
 	private const MIGRATIONS = array(
 		Version_001_InitialSchema::class,
+		Version_002_VersionPins::class,
 	);
 
 	public function currentVersion(): int {

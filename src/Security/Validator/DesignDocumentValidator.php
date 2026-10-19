@@ -90,6 +90,20 @@ final class DesignDocumentValidator {
 	}
 
 	/**
+	 * Clean a single layer with the same rules as a full document (used for
+	 * layers that arrive outside a document, such as co-editing operations).
+	 *
+	 * @param array<string, mixed> $layer Raw layer.
+	 * @return array<string, mixed>|null Clean layer, null when it is invalid.
+	 */
+	public function cleanLayer( array $layer ): ?array {
+		$this->errors   = array();
+		$this->seen_ids = array();
+		$clean          = $this->layer( $layer, 0 );
+		return array() === $this->errors ? $clean : null;
+	}
+
+	/**
 	 * @param array<string, mixed> $view View.
 	 * @return array<string, mixed>
 	 */
@@ -175,6 +189,13 @@ final class DesignDocumentValidator {
 			'flipY'       => (bool) ( $layer['flipY'] ?? false ),
 			'strokeWidth' => $this->number( $layer['strokeWidth'] ?? 0, 0, 500, 0 ),
 		);
+		// Store set constraints (position and size fixed, style fixed), kept only when switched on.
+		if ( ! empty( $layer['lockTransform'] ) ) {
+			$clean['lockTransform'] = true;
+		}
+		if ( ! empty( $layer['styleLocked'] ) ) {
+			$clean['styleLocked'] = true;
+		}
 		foreach ( array( 'fill', 'stroke' ) as $key ) {
 			$color = isset( $layer[ $key ] ) ? $this->color( $layer[ $key ] ) : null;
 			if ( null !== $color ) {
@@ -220,6 +241,11 @@ final class DesignDocumentValidator {
 				$clean['autoFit']       = (bool) ( $layer['autoFit'] ?? false );
 				$clean['maxChars']      = (int) $this->number( $layer['maxChars'] ?? 0, 0, 5000, 0 );
 				$clean['fill']          = $clean['fill'] ?? '#000000';
+				// Field label shown to the customer above the text box (for example "Name").
+				$label = $this->string( $layer['label'] ?? '', 60 );
+				if ( '' !== $label ) {
+					$clean['label'] = $label;
+				}
 				break;
 			case 'image':
 			case 'placeholder':

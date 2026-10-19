@@ -48,6 +48,7 @@ final class DesignMetrics {
 			'field'       => 0,
 		);
 		$uploads = 0;
+		$images  = array();
 		foreach ( $layers as $layer ) {
 			$type = (string) ( $layer['type'] ?? '' );
 			if ( isset( $counts[ $type ] ) ) {
@@ -55,6 +56,9 @@ final class DesignMetrics {
 			}
 			if ( 'image' === $type && 'upload' === ( $layer['source'] ?? 'upload' ) ) {
 				++$uploads;
+			}
+			if ( 'image' === $type && is_string( $layer['assetId'] ?? null ) && '' !== $layer['assetId'] ) {
+				$images[] = $layer['assetId'];
 			}
 			if ( 'text' === $type ) {
 				$chars += mb_strlen( (string) ( $layer['text'] ?? '' ) );
@@ -85,6 +89,8 @@ final class DesignMetrics {
 				'quantity'         => max( 1, $quantity ),
 				'views'            => $document->usedViewIds(),
 				'colors'           => array_keys( $colors ),
+				// One asset UUID per image layer, whatever the layer claims as its source (an asset placed twice is listed twice).
+				'image_asset_ids'  => $images,
 			)
 		);
 	}

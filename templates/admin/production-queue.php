@@ -89,7 +89,7 @@ else :
 					?>
 					<span class="description"><?php esc_html_e( 'Not generated yet.', 'visuaro-product-designer-for-woocommerce' ); ?></span><?php endif; ?>
 				<?php foreach ( $entry['files'] as $file ) : ?>
-					<a class="button button-small" href="<?php echo esc_url( (string) $file['url'] ); ?>" style="margin:0 4px 4px 0" title="<?php echo esc_attr( ! empty( $file['meta']['stitches'] ) ? sprintf( '%d stitches', (int) $file['meta']['stitches'] ) : '' ); ?>"><?php echo esc_html( $file['area'] . ' ' . strtoupper( (string) $file['format'] ) . ( 'artwork' === ( $file['role'] ?? 'artwork' ) ? '' : ' (' . $file['role'] . ')' ) . ( ! empty( $file['variant'] ) ? ' v' . (int) $file['variant'] : '' ) ); ?></a>
+					<a class="button button-small" href="<?php echo esc_url( (string) $file['url'] ); ?>" style="margin:0 4px 4px 0" title="<?php echo esc_attr( trim( ( ! empty( $file['meta']['stitches'] ) ? sprintf( /* translators: %d: stitch count */ __( '%d stitches', 'visuaro-product-designer-for-woocommerce' ), (int) $file['meta']['stitches'] ) . ' ' : '' ) . implode( ' ', array_map( 'strval', (array) ( $file['meta']['warnings'] ?? array() ) ) ) ) ); ?>"><?php echo esc_html( $file['area'] . ' ' . strtoupper( (string) $file['format'] ) . ( 'artwork' === ( $file['role'] ?? 'artwork' ) ? '' : ' (' . $file['role'] . ')' ) . ( ! empty( $file['variant'] ) ? ' v' . (int) $file['variant'] : '' ) . ( ! empty( $file['meta']['warnings'] ) ? ' (!)' : '' ) ); ?></a>
 				<?php endforeach; ?>
 				<?php
 				if ( ! empty( $row['notes'] ) ) :

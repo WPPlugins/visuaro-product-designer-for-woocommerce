@@ -2,11 +2,15 @@ import { h } from '../dom';
 import type { EditorContext } from '../EditorContext';
 import { STARTERS, starterGroup } from './Starters';
 import { paintLayer } from '../../core/render/LayerPainter';
+import { extensions } from '../extensions';
+import type { Editor } from '../Editor';
 
 /** Grid of design starters with live previews rendered from their layers. */
 export function startersPanel(ctx: EditorContext, body: HTMLElement): void {
   const t = ctx.t;
   const font = ctx.config.fonts[0]?.family ?? 'Arial';
+  // Store authored designs (Visuaro Pro) come before the built-in layouts.
+  for (const x of extensions()) x.starters?.(ctx as unknown as Editor, body);
   body.appendChild(h('p', { class: 'dsgn-hint dsgn-hint--small' }, t('startersHint')));
   const grid = h('div', { class: 'dsgn-grid dsgn-grid--starters' });
   for (const starter of STARTERS) {

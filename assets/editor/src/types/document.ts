@@ -39,6 +39,10 @@ export interface BaseLayer {
   locked: boolean;
   editable: boolean;
   removable: boolean;
+  /** Set by the store: position, size, rotation and flips are fixed for customers. */
+  lockTransform?: boolean;
+  /** Set by the store: a text's wording may change but not its style. */
+  styleLocked?: boolean;
   flipX: boolean;
   flipY: boolean;
   fill?: string;
@@ -63,6 +67,8 @@ export interface TextLayer extends BaseLayer {
   curve: number;
   autoFit: boolean;
   maxChars: number;
+  /** Field label shown to the customer above the text box (for example "Name"). */
+  label?: string;
 }
 
 export interface ImageLayer extends BaseLayer {

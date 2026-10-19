@@ -5,6 +5,7 @@ import type { Layer } from '../../types/document';
 import { SetViewLayersCommand } from '../../core/history/Command';
 import { layerThumb } from './layers/LayerThumb';
 import { scrubField } from '../controls/Fields';
+import { isFrozen } from '../../core/state/LayerConstraints';
 
 const BLENDS = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity'];
 
@@ -77,6 +78,8 @@ export class LayersPanel {
       h('button', { type: 'button', class: `dsgn-layer__lock ${layer.locked ? 'is-on' : ''}`, 'aria-label': layer.locked ? t('unlock') : t('lock'), disabled: !layer.editable, onClick: (ev: Event) => { ev.stopPropagation(); this.ctx.updateLayer(layer.id, { locked: !layer.locked }, null, 'Lock'); } }, icon(layer.locked ? 'lock' : 'unlock', 14)),
     );
     row.addEventListener('click', (ev) => {
+      // Parts the store fixed completely cannot be selected by customers.
+      if (isFrozen(layer)) return;
       if (ev.shiftKey && store.selection.length) {
         const view = store.view();
         if (view && !parentId) {

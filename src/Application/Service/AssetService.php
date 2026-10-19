@@ -18,9 +18,11 @@ use Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager;
 use Visuaro\ProductDesigner\Security\Policy\DesignPolicy;
 use Visuaro\ProductDesigner\Security\Sanitizer\FilenameSanitizer;
 use Visuaro\ProductDesigner\Security\Sanitizer\SvgSanitizer;
+use Visuaro\ProductDesigner\Security\Validator\PixelGuard;
 use Visuaro\ProductDesigner\Security\Validator\UploadValidator;
 use Visuaro\ProductDesigner\Support\Json;
 use Visuaro\ProductDesigner\Support\Result;
+use Visuaro\ProductDesigner\Support\TempFile;
 use Visuaro\ProductDesigner\Support\Uuid;
 
 defined( 'ABSPATH' ) || exit;
@@ -58,6 +60,9 @@ final class AssetService {
 	 * @return Result<array<string, mixed>>
 	 */
 	public function uploadFromPath( string $path, string $mime, string $name, string $kind = 'upload', bool $system = false ): Result {
+		if ( ! $system && ! $this->guestsMayUpload() ) {
+			return $this->loginRequired();
+		}
 		$checked = $this->validator->validateLocal( $path, $name );
 		if ( $checked->isFail() ) {
 			return $checked;
@@ -70,11 +75,31 @@ final class AssetService {
 	 * @return Result<array<string, mixed>> Asset payload for the editor.
 	 */
 	public function upload( array $file, string $kind = 'upload' ): Result {
+		// Refuse before anything is stored or a guest cookie is issued.
+		if ( ! $this->guestsMayUpload() ) {
+			return $this->loginRequired();
+		}
 		$checked = $this->validator->validate( $file, 'image' );
 		if ( $checked->isFail() ) {
 			return $checked;
 		}
 		return $this->store( (array) $checked->value(), $kind );
+	}
+
+	/**
+	 * A merchant clipart file (PNG, JPEG, WebP or SVG) through the same validation,
+	 * sanitizing and storage. It becomes a shared library file: no owner, and the
+	 * shopper upload type list does not apply. The caller checks the capability.
+	 *
+	 * @param array<string, mixed> $file One $_FILES entry.
+	 * @return Result<array<string, mixed>> Asset payload.
+	 */
+	public function uploadClipart( array $file ): Result {
+		$checked = $this->validator->validate( $file, 'clipart' );
+		if ( $checked->isFail() ) {
+			return $checked;
+		}
+		return $this->store( (array) $checked->value(), 'clipart', true );
 	}
 
 	/**
@@ -123,16 +148,26 @@ final class AssetService {
 			}
 			$bytes = $stripped;
 		}
+		// The preview and the DPI are read from a temporary copy before anything is
+		// stored, so a decoder failure (or a fatal error) cannot leave an orphan file.
+		$temp = TempFile::create( 'visuaro-asset' );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( $temp, $bytes );
+		$preview = $this->safeThumbnail( $temp, $mime, $width, $height );
+		$dpi     = 'image/svg+xml' === $mime ? 0 : $this->images->readDpi( $temp, $mime );
+		wp_delete_file( $temp );
+
 		$driver = $this->storage->driver();
 		$key    = $this->storage->newKey( 'private', $extension, 'uploads' );
 		if ( ! $driver->put( $key, $bytes ) ) {
 			return Result::fail( 'storage_failed', __( 'The file could not be stored.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 500 ) );
 		}
 		$preview_key = null;
-		$preview     = $this->images->thumbnail( (string) $driver->localPath( $key ), 512, $mime );
 		if ( null !== $preview ) {
 			$preview_key = $this->storage->newKey( 'public', 'image/svg+xml' === $mime || 'image/png' === $mime || 'image/webp' === $mime || 'image/gif' === $mime ? 'png' : 'jpg', 'previews' );
-			$driver->put( $preview_key, $preview );
+			if ( ! $driver->put( $preview_key, $preview ) ) {
+				$preview_key = null;
+			}
 		}
 		// Shared library files (bundled stickers) belong to no customer.
 		$actor = $system ? array(
@@ -153,7 +188,7 @@ final class AssetService {
 				'bytes'          => strlen( $bytes ),
 				'width'          => $width,
 				'height'         => $height,
-				'dpi'            => 'image/svg+xml' === $mime ? 0 : $this->images->readDpi( (string) $driver->localPath( $key ), $mime ),
+				'dpi'            => $dpi,
 				'color_space'    => 'srgb',
 				'checksum'       => hash( 'sha256', $bytes ),
 				'sanitized'      => 1,
@@ -164,6 +199,9 @@ final class AssetService {
 		);
 		if ( $id <= 0 ) {
 			$driver->delete( $key );
+			if ( null !== $preview_key ) {
+				$driver->delete( $preview_key );
+			}
 			return Result::fail( 'storage_failed', __( 'The asset record could not be created.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 500 ) );
 		}
 		$row = $this->assets->find( $id ) ?? array();
@@ -199,6 +237,37 @@ final class AssetService {
 			'url'     => $this->urls->url( (string) $row['path'], (string) ( $meta['name'] ?? 'image' ), 12 * HOUR_IN_SECONDS, '', true ),
 			'kind'    => (string) $row['kind'],
 		);
+	}
+
+	/**
+	 * Builds the preview only when decoding fits the pixel and memory limits.
+	 * Imagick rasterises SVG at 144 DPI (twice the nominal size).
+	 */
+	private function safeThumbnail( string $path, string $mime, int $width, int $height ): ?string {
+		if ( 'image/svg+xml' === $mime ) {
+			$pixels = ( 2 * max( 1, $width ) ) * ( 2 * max( 1, $height ) );
+			if ( $pixels > PixelGuard::MAX_PIXELS || ! PixelGuard::fitsInMemory( 2 * max( 1, $width ), 2 * max( 1, $height ), 8 ) ) {
+				return null;
+			}
+		} else {
+			// GD keeps the full image plus the copy in memory; Imagick works in its own resource limits.
+			$check = PixelGuard::checkFile( $path, PixelGuard::MAX_PIXELS, $this->images->hasImagick() ? 0 : PixelGuard::GD_BYTES_PER_PIXEL );
+			if ( $check->isFail() ) {
+				return null;
+			}
+		}
+		return $this->images->thumbnail( $path, 512, $mime );
+	}
+
+	private function guestsMayUpload(): bool {
+		return get_current_user_id() > 0 || $this->settings->bool( 'allow_guest_designs' );
+	}
+
+	/**
+	 * @return Result<mixed>
+	 */
+	private function loginRequired(): Result {
+		return Result::fail( 'login_required', __( 'Please log in to upload images.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 401 ) );
 	}
 
 	/**

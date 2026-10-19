@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Visuaro\ProductDesigner\Infrastructure\Render\Raster;
 
 use Visuaro\ProductDesigner\Domain\Generator\QrCodeEncoder;
-use Visuaro\ProductDesigner\Domain\Generator\Code128Encoder;
+use Visuaro\ProductDesigner\Infrastructure\Render\BarcodeBars;
 use Visuaro\ProductDesigner\Domain\Color\Rgb;
 
 defined( 'ABSPATH' ) || exit;
@@ -49,7 +49,7 @@ final class GdCodes {
 	 * @param array<string, mixed> $layer Layer.
 	 */
 	public static function barcode( $local, array $layer, int $pw, int $ph ): void {
-		$bars = Code128Encoder::encode( (string) ( $layer['data'] ?? '' ) );
+		$bars = BarcodeBars::forLayer( $layer );
 		if ( null === $bars ) {
 			return;
 		}

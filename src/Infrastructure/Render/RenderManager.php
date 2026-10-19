@@ -105,7 +105,7 @@ final class RenderManager {
 	public static function writers(): array {
 		$writers = array(
 			'pdf' => static fn( RenderContext $c ): ?string => ( new PdfWriter( $c->assets, $c->fontResolver, $c->mirror(), static fn( array $layer, float $dpi ) => ( new GdRenderer( $c->assets, $c->images, $c->fontResolver ) )->rasterizeLayer( $layer, $dpi ), (array) ( $c->options['pdf'] ?? array() ) ) )->write( $c->document, $c->viewId, $c->area, $c->title() ),
-			'svg' => static fn( RenderContext $c ): ?string => ( new SvgWriter( $c->assets, $c->mirror() ) )->write( $c->document, $c->viewId, $c->area ),
+			'svg' => static fn( RenderContext $c ): ?string => ( new SvgWriter( $c->assets, $c->mirror(), $c->fontResolver ) )->write( $c->document, $c->viewId, $c->area ),
 			'png' => static fn( RenderContext $c ): ?string => ( new GdRenderer( $c->assets, $c->images, $c->fontResolver ) )->render( $c->document, $c->viewId, $c->area, $c->dpi(), $c->mirror() ),
 		);
 		/**

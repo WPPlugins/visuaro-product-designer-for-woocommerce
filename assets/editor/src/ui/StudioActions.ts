@@ -6,6 +6,7 @@ import { cloneLayer, createImage, newId } from '../core/state/LayerFactory';
 import { childrenBounds, layerBounds } from '../core/geometry/Matrix';
 import { paintLayer } from '../core/render/LayerPainter';
 import { areaPath2D } from '../core/geometry/AreaShape';
+import { isFrozen, isStyleFixed, isTransformFixed, withoutConstraints } from '../core/state/LayerConstraints';
 
 const CLIP_KEY = 'dsgn-clipboard-v1';
 
@@ -80,7 +81,7 @@ export class StudioActions {
     const layers = this.readClip();
     if (!layers.length) return;
     this.pasteCount = inPlace ? 0 : this.pasteCount + 1;
-    const copies = this.e.actions.permitted(layers.map((l) => cloneLayer(l, inPlace ? 0 : 12 * this.pasteCount)));
+    const copies = this.e.actions.permitted(layers.map((l) => withoutConstraints(cloneLayer(l, inPlace ? 0 : 12 * this.pasteCount))));
     if (!copies.length) return;
     this.e.store.execute(new BatchCommand(copies.map((c) => new AddLayerCommand(this.viewId(), c)), 'Paste'));
     this.e.store.select(copies.map((c) => c.id));
@@ -142,7 +143,7 @@ export class StudioActions {
   flip(axis: 'x' | 'y'): void {
     const commands: Command[] = [];
     for (const layer of this.e.store.selectedLayers()) {
-      if (layer.locked) continue;
+      if (isTransformFixed(layer)) continue;
       const viewId = this.e.store.viewIdOf(layer.id) ?? this.viewId();
       if (layer.type === 'group') {
         const b = layerBounds(layer);
@@ -160,7 +161,7 @@ export class StudioActions {
 
   rotateBy(deg: number): void {
     for (const layer of this.e.store.selectedLayers()) {
-      if (layer.type === 'group' || layer.locked) continue;
+      if (layer.type === 'group' || isTransformFixed(layer)) continue;
       const next = ((((layer.rotation + deg + 180) % 360) + 360) % 360) - 180;
       this.e.updateLayer(layer.id, { rotation: deg === 0 ? 0 : next }, null, 'Rotate');
     }
@@ -179,11 +180,11 @@ export class StudioActions {
   }
 
   selectAll(): void {
-    this.e.store.select((this.e.store.view()?.layers ?? []).filter((l) => !l.locked && l.visible).map((l) => l.id));
+    this.e.store.select((this.e.store.view()?.layers ?? []).filter((l) => !l.locked && l.visible && !isFrozen(l)).map((l) => l.id));
   }
 
   selectSibling(direction: 1 | -1): void {
-    const layers = (this.e.store.view()?.layers ?? []).filter((l) => l.visible && !l.locked);
+    const layers = (this.e.store.view()?.layers ?? []).filter((l) => l.visible && !l.locked && !isFrozen(l));
     if (!layers.length) return;
     const current = layers.findIndex((l) => l.id === this.e.store.selection[0]);
     const next = layers[(current + direction + layers.length) % layers.length]!;
@@ -269,7 +270,7 @@ export class StudioActions {
     ws.pushRecentColor(hex);
     const commands: Command[] = [];
     const paint = (layer: Layer): Partial<Layer> | null => {
-      if (layer.locked) return null;
+      if (layer.locked || isStyleFixed(layer)) return null;
       if (layer.type === 'qrcode' || layer.type === 'barcode') return { color: hex } as Partial<Layer>;
       if (layer.type === 'image' || layer.type === 'placeholder') return target === 'stroke' ? { stroke: hex, strokeWidth: layer.strokeWidth || 4 } : layer.format === 'svg' ? ({ tint: hex } as Partial<Layer>) : null;
       if (layer.type === 'group') return { children: layer.children.map((c) => ({ ...c, ...(paint(c) ?? {}) }) as Layer) } as Partial<Layer>;

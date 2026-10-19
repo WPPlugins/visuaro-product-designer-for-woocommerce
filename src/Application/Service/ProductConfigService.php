@@ -58,7 +58,8 @@ final class ProductConfigService {
 		$template = ! empty( $config['template_id'] ) ? $this->templates->find( (int) $config['template_id'] ) : null;
 		$manifest = null !== $template ? $this->templates->manifest( $template ) : array();
 		$areas    = $this->printAreas( $template, $manifest, $settings );
-		$method   = PrintMethod::tryFrom( (string) ( $settings['print_method'] ?? $this->settings->string( 'default_print_method' ) ) ) ?? PrintMethod::Dtg();
+		$chosen   = (string) ( $settings['print_method'] ?? '' );
+		$method   = PrintMethod::tryFrom( '' !== $chosen ? $chosen : $this->settings->string( 'default_print_method' ) ) ?? PrintMethod::Dtg();
 
 		$resolved = array(
 			'product_id'   => $product_id,
@@ -166,7 +167,7 @@ final class ProductConfigService {
 					'name'       => __( 'Print area', 'visuaro-product-designer-for-woocommerce' ),
 					'bleed_mm'   => (float) ( $settings['bleed_mm'] ?? 0 ),
 					'safe_mm'    => (float) ( $settings['safe_mm'] ?? 3 ),
-					'target_dpi' => (int) ( $settings['target_dpi'] ?? $this->settings->int( 'default_dpi' ) ),
+					'target_dpi' => ! empty( $settings['target_dpi'] ) ? (int) $settings['target_dpi'] : $this->settings->int( 'default_dpi' ),
 					'geometry'   => array(
 						'shape'     => 'rect',
 						'bounds_mm' => array(
@@ -177,6 +178,9 @@ final class ProductConfigService {
 				)
 			);
 		}
+		// Developer only option with no admin field: a list of view ids stored in the
+		// product's designer settings (for example written with ProductConfigRepository)
+		// limits the template's views on that product. Empty or missing means all views.
 		$allowed = $settings['allowed_views'] ?? array();
 		if ( is_array( $allowed ) && array() !== $allowed ) {
 			$areas = array_values( array_filter( $areas, static fn( PrintArea $a ): bool => in_array( $a->viewId, $allowed, true ) ) );

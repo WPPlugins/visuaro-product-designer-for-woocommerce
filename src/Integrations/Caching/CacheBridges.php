@@ -94,6 +94,12 @@ final class CacheBridges {
 	 * Purge caches that expose a purge API. Runs when templates or the plugin cache change.
 	 */
 	public function purge(): void {
+		// Several templates can change in one request (bundled install, ZIP import): purge once.
+		static $done = false;
+		if ( $done ) {
+			return;
+		}
+		$done = true;
 		if ( function_exists( 'rocket_clean_domain' ) ) {
 			rocket_clean_domain();
 		}

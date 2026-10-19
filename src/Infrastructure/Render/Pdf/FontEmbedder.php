@@ -15,9 +15,12 @@ use Visuaro\ProductDesigner\Infrastructure\Font\TtfSubsetter;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Embeds fonts as CIDFontType2 with Identity-H encoding, so any Unicode
- * text (Latin, Cyrillic, CJK, emoji outlines) stays live and searchable.
- * Falls back to the standard Helvetica when a family has no TTF on the server.
+ * Embeds fonts with Identity-H encoding, so any Unicode text (Latin,
+ * Cyrillic, CJK, emoji outlines) stays live and searchable: TrueType fonts as
+ * a subset CIDFontType2, CFF based OpenType fonts whole as CIDFontType0 with
+ * an OpenType FontFile3. A CID keyed CFF font (some CJK OTFs) is replaced by
+ * the bundled DejaVu Sans; the standard Helvetica is the last resort when no
+ * font file exists at all.
  */
 final class FontEmbedder {
 
@@ -39,14 +42,10 @@ final class FontEmbedder {
 		if ( isset( $this->fonts[ $cache ] ) ) {
 			return $this->fonts[ $cache ]['key'];
 		}
-		$parser = null;
-		if ( null !== $ttf_path && is_readable( $ttf_path ) ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			$data   = (string) file_get_contents( $ttf_path );
-			$parser = TtfParser::parse( $data );
-			if ( null !== $parser && ( $parser->isCff || array() === $parser->cmap ) ) {
-				$parser = null;
-			}
+		$parser = self::load( $ttf_path );
+		if ( null === $parser && null !== $ttf_path ) {
+			$fallback = defined( 'VISUARO_PATH' ) ? VISUARO_PATH . 'assets/fonts/DejaVuSans.ttf' : '';
+			$parser   = '' !== $fallback && $fallback !== $ttf_path ? self::load( $fallback ) : null;
 		}
 		$key                   = 'F' . ( ++$this->counter );
 		$this->fonts[ $cache ] = array(
@@ -99,6 +98,25 @@ final class FontEmbedder {
 		);
 	}
 
+	/** Parsed font that can be embedded, or null. */
+	private static function load( ?string $path ): ?TtfParser {
+		if ( null === $path || ! is_readable( $path ) ) {
+			return null;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$parser = TtfParser::parse( (string) file_get_contents( $path ) );
+		if ( null === $parser || array() === $parser->cmap || $parser->isCidKeyedCff() ) {
+			return null;
+		}
+		return $parser;
+	}
+
+	/** Parsed font behind a resource name, or null for the standard Helvetica fallback. */
+	public function parser( string $key ): ?TtfParser {
+		$entry = $this->findByKey( $key );
+		return null !== $entry ? $entry['parser'] : null;
+	}
+
 	/**
 	 * Write all font objects. Returns the /Font resource dictionary body.
 	 */
@@ -133,9 +151,10 @@ final class FontEmbedder {
 		if ( null === $parser ) {
 			return;
 		}
-		$subset  = ( new TtfSubsetter() )->subset( $parser, $entry['used'] );
+		$cff     = $parser->isCff;
+		$subset  = $cff ? null : ( new TtfSubsetter() )->subset( $parser, $entry['used'] );
 		$data    = $subset ?? $parser->raw();
-		$file_id = $this->writer->addStream( $data, array( 'Length1' => (string) strlen( $data ) ) );
+		$file_id = $this->writer->addStream( $data, $cff ? array( 'Subtype' => '/OpenType' ) : array( 'Length1' => (string) strlen( $data ) ) );
 		$tag     = strtoupper( substr( preg_replace( '/[^A-Z]/', 'A', strtoupper( md5( $parser->postscriptName ) ) ) ?? 'AAAAAA', 0, 6 ) );
 		$name    = '/' . ( null !== $subset ? $tag . '+' : '' ) . $parser->postscriptName;
 		$widths  = array();
@@ -144,42 +163,39 @@ final class FontEmbedder {
 		foreach ( $glyphs as $glyph ) {
 			$widths[] = $glyph . ' [' . $parser->width( $glyph ) . ']';
 		}
-		$descriptor = $this->writer->add(
-			$this->writer->dict(
-				array(
-					'Type'        => '/FontDescriptor',
-					'FontName'    => $name,
-					'Flags'       => '32',
-					'FontBBox'    => '[' . implode( ' ', array_map( fn( int $v ) => $parser->scaled( $v ), $parser->bbox ) ) . ']',
-					'ItalicAngle' => PdfObjectWriter::number( $parser->italicAngle ),
-					'Ascent'      => (string) $parser->scaled( $parser->ascent ),
-					'Descent'     => (string) $parser->scaled( $parser->descent ),
-					'CapHeight'   => (string) $parser->scaled( $parser->capHeight ),
-					'StemV'       => '80',
-					'FontFile2'   => $file_id . ' 0 R',
-				)
-			)
+		$descriptor = array(
+			'Type'        => '/FontDescriptor',
+			'FontName'    => $name,
+			'Flags'       => '32',
+			'FontBBox'    => '[' . implode( ' ', array_map( fn( int $v ) => $parser->scaled( $v ), $parser->bbox ) ) . ']',
+			'ItalicAngle' => PdfObjectWriter::number( $parser->italicAngle ),
+			'Ascent'      => (string) $parser->scaled( $parser->ascent ),
+			'Descent'     => (string) $parser->scaled( $parser->descent ),
+			'CapHeight'   => (string) $parser->scaled( $parser->capHeight ),
+			'StemV'       => '80',
 		);
-		$cid        = $this->writer->add(
-			$this->writer->dict(
+		$descriptor[ $cff ? 'FontFile3' : 'FontFile2' ] = $file_id . ' 0 R';
+		$descriptor_id = $this->writer->add( $this->writer->dict( $descriptor ) );
+		$cid_font      = array(
+			'Type'           => '/Font',
+			'Subtype'        => $cff ? '/CIDFontType0' : '/CIDFontType2',
+			'BaseFont'       => $name,
+			'CIDSystemInfo'  => $this->writer->dict(
 				array(
-					'Type'           => '/Font',
-					'Subtype'        => '/CIDFontType2',
-					'BaseFont'       => $name,
-					'CIDSystemInfo'  => $this->writer->dict(
-						array(
-							'Registry'   => '(Adobe)',
-							'Ordering'   => '(Identity)',
-							'Supplement' => '0',
-						)
-					),
-					'FontDescriptor' => $descriptor . ' 0 R',
-					'DW'             => '1000',
-					'W'              => '[' . implode( ' ', $widths ) . ']',
-					'CIDToGIDMap'    => '/Identity',
+					'Registry'   => '(Adobe)',
+					'Ordering'   => '(Identity)',
+					'Supplement' => '0',
 				)
-			)
+			),
+			'FontDescriptor' => $descriptor_id . ' 0 R',
+			'DW'             => '1000',
+			'W'              => '[' . implode( ' ', $widths ) . ']',
 		);
+		if ( ! $cff ) {
+			// Glyph ids are kept by the subsetter, so CIDs map straight to them.
+			$cid_font['CIDToGIDMap'] = '/Identity';
+		}
+		$cid = $this->writer->add( $this->writer->dict( $cid_font ) );
 		$to_unicode = $this->writer->addStream( $this->toUnicode( $parser, $glyphs ) );
 		$this->writer->set(
 			$entry['id'],

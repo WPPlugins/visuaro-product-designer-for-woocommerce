@@ -121,6 +121,6 @@ export function studioCommands(e: Editor): EditorCommand[] {
     { id: 'tool.cycleShape', group: 'window', label: t('toolShape'), keys: 'Shift+U', hidden: true, run: () => { const i = shapeKinds.indexOf(ws.s.shapeKind); ws.set({ shapeKind: shapeKinds[(i + 1) % shapeKinds.length]! }); e.setTool('shape'); } },
     { id: 'color.swap', group: 'window', label: t('swapColors'), keys: 'X', hidden: true, run: () => ws.swapColors() },
     { id: 'color.reset', group: 'window', label: t('defaultColors'), keys: 'D', hidden: true, run: () => ws.set({ foreground: '#111827', background: '#ffffff' }) },
-    { id: 'nudge.left', group: 'object', label: 'Nudge', keys: 'ArrowLeft|Shift+ArrowLeft', hidden: true, run: () => undefined },
+    { id: 'nudge.left', group: 'object', label: t('gestureNudge'), keys: 'ArrowLeft|Shift+ArrowLeft', hidden: true, run: () => undefined },
   ];
 }

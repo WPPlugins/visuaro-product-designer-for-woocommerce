@@ -27,6 +27,16 @@ final class DesignRepository extends AbstractRepository {
 	}
 
 	/**
+	 * Also finds a deleted design, for orders placed with a design that was
+	 * deleted while it sat in the cart.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	public function findByUuidIncludingDeleted( string $uuid ): ?array {
+		return $this->query()->where( 'uuid', '=', $uuid )->first();
+	}
+
+	/**
 	 * @return list<array<string, mixed>>
 	 */
 	public function listForUser( int $user_id, int $limit = 50, int $offset = 0 ): array {

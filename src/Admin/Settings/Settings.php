@@ -75,6 +75,16 @@ final class Settings {
 		return (array) apply_filters( 'visuaro/settings/defaults', $defaults );
 	}
 
+	/**
+	 * The store's default print resolution (Print output, Default DPI), for new
+	 * print areas and products that do not set their own.
+	 */
+	public static function defaultDpi(): int {
+		$stored = get_option( self::OPTION, array() );
+		$dpi    = is_array( $stored ) && isset( $stored['default_dpi'] ) ? (int) $stored['default_dpi'] : (int) self::defaults()['default_dpi'];
+		return max( 36, min( 2400, $dpi ) );
+	}
+
 	/** @return array<string, mixed> */
 	public function all(): array {
 		if ( null === $this->values ) {

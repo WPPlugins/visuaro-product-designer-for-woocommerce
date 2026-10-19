@@ -49,7 +49,7 @@ final class SystemStatusScreen extends AbstractScreen {
 				$this->redirect( __( 'Database is up to date.', 'visuaro-product-designer-for-woocommerce' ) );
 			case 'rotate_secret':
 				SecretStore::rotate();
-				$this->redirect( __( 'Signing secret rotated. Links issued before now stay valid for 48 hours.', 'visuaro-product-designer-for-woocommerce' ) );
+				$this->redirect( __( 'Signing secret rotated. Links issued before now stay valid for 48 hours. Saved API keys and credentials are not affected.', 'visuaro-product-designer-for-woocommerce' ) );
 			case 'install_library':
 				$count = $this->container->get( TemplateService::class )->installBundled();
 				/* translators: %d: count */

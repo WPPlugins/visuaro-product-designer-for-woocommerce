@@ -1,5 +1,6 @@
 import { el } from './panel';
 import { IMAGE_ACCEPT, WEB_DISPLAY, readableImage } from '../../../editor/src/engine/image/ServerFormat';
+import { str } from '../api';
 
 interface Preset { name: string; category: string; views: { id: string; name: string }[]; colorways: { name: string; hex: string }[] }
 interface Globals { restUrl: string; restNonce: string }
@@ -27,24 +28,24 @@ export function mountTemplateWizard(root: HTMLElement): void {
     for (const v of views) {
       const card = el('div', 'dsgn-wiz-view');
       const head = el('div', 'dsgn-wiz-view__head');
-      const label = el('input'); label.type = 'text'; label.value = v.name; label.setAttribute('aria-label', 'View name');
+      const label = el('input'); label.type = 'text'; label.value = v.name; label.setAttribute('aria-label', str('teViewName', 'View name'));
       label.addEventListener('change', () => { v.name = label.value; });
-      const remove = el('button', 'button-link-delete', 'Remove'); remove.type = 'button';
+      const remove = el('button', 'button-link-delete', str('remove', 'Remove')); remove.type = 'button';
       remove.addEventListener('click', () => { views = views.filter((x) => x !== v); renderViews(); });
       head.append(label, remove);
       const photo = el('label', 'dsgn-wiz-file');
       const input = el('input'); input.type = 'file'; input.name = `image_${v.id}`; input.accept = IMAGE_ACCEPT;
-      const preview = el('div', 'dsgn-wiz-file__preview', 'Product photo (any image: JPG, PNG, WebP, AVIF, GIF, SVG and more)');
+      const preview = el('div', 'dsgn-wiz-file__preview', str('teWizPhoto', 'Product photo (any image: JPG, PNG, WebP, AVIF, GIF, SVG and more)'));
       input.addEventListener('change', () => { const f = input.files?.[0]; if (!f) return; preview.replaceChildren(); const img = new Image(); img.src = URL.createObjectURL(f); img.alt = ''; preview.appendChild(img); });
       photo.append(preview, input);
       const mask = el('label', 'dsgn-wiz-mask');
       const maskInput = el('input'); maskInput.type = 'file'; maskInput.name = `mask_${v.id}`; maskInput.accept = IMAGE_ACCEPT;
-      mask.append(document.createTextNode('Optional colour mask (white silhouette image or SVG) '), maskInput);
+      mask.append(document.createTextNode(`${str('teWizMask', 'Optional colour mask (white silhouette image or SVG)')} `), maskInput);
       card.append(head, photo, mask);
       viewsWrap.appendChild(card);
     }
-    const add = el('button', 'button', '+ Add another view'); add.type = 'button';
-    add.addEventListener('click', () => { const name = window.prompt('View name (Back, Sleeve, Lid...)'); if (!name) return; const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (!id || views.some((x) => x.id === id)) return; views.push({ id, name }); renderViews(); });
+    const add = el('button', 'button', str('teWizAddView', '+ Add another view')); add.type = 'button';
+    add.addEventListener('click', () => { const name = window.prompt(str('teWizViewPrompt', 'View name (Back, Sleeve, Lid...)')); if (!name) return; const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (!id || views.some((x) => x.id === id)) return; views.push({ id, name }); renderViews(); });
     viewsWrap.appendChild(add);
   }
   function renderColors(): void {
@@ -57,8 +58,8 @@ export function mountTemplateWizard(root: HTMLElement): void {
       chip.append(sw, nm, x);
       colorsWrap.appendChild(chip);
     });
-    const add = el('button', 'button button-small', '+ Colour'); add.type = 'button';
-    add.addEventListener('click', () => { colors.push({ name: 'Colour', hex: '#2563eb' }); renderColors(); });
+    const add = el('button', 'button button-small', str('teAddColour', '+ Colour')); add.type = 'button';
+    add.addEventListener('click', () => { colors.push({ name: str('teColour', 'Colour'), hex: '#2563eb' }); renderColors(); });
     colorsWrap.appendChild(add);
   }
   function applyPreset(): void {
@@ -86,16 +87,16 @@ export function mountTemplateWizard(root: HTMLElement): void {
       const ready = await readableImage(value, WEB_DISPLAY);
       if (ready !== value) fd.set(key, ready, ready.name);
     }
-    if (!nameInput.value.trim()) nameInput.value = presets[presetSelect.value]?.name ?? 'Template';
+    if (!nameInput.value.trim()) nameInput.value = presets[presetSelect.value]?.name ?? str('teTemplate', 'Template');
     fd.set('name', nameInput.value.trim());
-    status.textContent = 'Creating template and uploading photos...';
+    status.textContent = str('teWizCreating', 'Creating template and uploading photos...');
     const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     submit.disabled = true;
     try {
       const res = await fetch(`${g.restUrl}templates`, { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': g.restNonce }, body: fd });
       const body = await res.json().catch(() => ({})) as { url?: string; message?: string };
       if (!res.ok || !body.url) throw new Error(body.message ?? `HTTP ${res.status}`);
-      status.textContent = 'Created. Opening the area editor...';
+      status.textContent = str('teWizCreated', 'Created. Opening the area editor...');
       window.location.href = body.url;
     } catch (error) {
       status.textContent = (error as Error).message;

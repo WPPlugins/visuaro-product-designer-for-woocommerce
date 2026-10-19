@@ -112,7 +112,7 @@ final class PrintArea {
 			max( 1.0, (float) ( $bounds['h'] ?? $geometry['height_mm'] ?? 100 ) ),
 			max( 0.0, (float) ( $data['bleed_mm'] ?? $geometry['bleed_mm'] ?? 0 ) ),
 			max( 0.0, (float) ( $data['safe_mm'] ?? $geometry['safe_mm'] ?? 3 ) ),
-			max( 36, (int) ( $data['target_dpi'] ?? $geometry['target_dpi'] ?? 300 ) ),
+			max( 36, (int) ( $data['target_dpi'] ?? $geometry['target_dpi'] ?? \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi() ) ),
 			(string) ( $geometry['shape'] ?? 'rect' ),
 			array_values( array_map( 'strval', is_array( $methods ) ? $methods : array() ) ),
 			is_array( $geometry['mockup'] ?? null ) ? $geometry['mockup'] : array(),

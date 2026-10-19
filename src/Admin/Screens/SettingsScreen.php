@@ -64,7 +64,9 @@ final class SettingsScreen extends AbstractScreen {
 		$clean  = (array) apply_filters( 'visuaro/settings/sanitize', $clean, $raw, $settings );
 		$before = $settings->all();
 		$settings->save( $clean );
-		$notes = '' !== (string) ( $clean['google_fonts'] ?? '' ) ? $this->importGoogleFonts( (string) $clean['google_fonts'] ) : '';
+		// Fonts are fetched over the network, so only when the list was changed.
+		$fonts = (string) ( $clean['google_fonts'] ?? '' );
+		$notes = '' !== $fonts && (string) ( $before['google_fonts'] ?? '' ) !== $fonts ? $this->importGoogleFonts( $fonts ) : '';
 		/** @var AuditLogger $audit */
 		$audit   = $this->container->get( AuditLogger::class );
 		$secrets = array_filter( SettingsSchema::fields(), static fn( array $f ): bool => in_array( $f['type'] ?? '', array( 'secret', 'custom' ), true ) );

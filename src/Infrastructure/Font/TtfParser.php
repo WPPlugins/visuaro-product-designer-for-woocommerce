@@ -44,6 +44,12 @@ final class TtfParser {
 
 	public bool $isCff = false;
 
+	/** OS/2 usWeightClass (400 regular, 700 bold). */
+	public int $weightClass = 400;
+
+	/** True for italic or oblique faces (OS/2, head macStyle or a slanted post table). */
+	public bool $italic = false;
+
 	public string $postscriptName = 'Font';
 
 	public static function parse( string $data ): ?self {
@@ -85,6 +91,7 @@ final class TtfParser {
 		$o                = $this->tables['head']['offset'];
 		$this->unitsPerEm = max( 16, $this->u16( $o + 18 ) );
 		$this->bbox       = array( $this->s16( $o + 36 ), $this->s16( $o + 38 ), $this->s16( $o + 40 ), $this->s16( $o + 42 ) );
+		$this->italic     = 0 !== ( $this->u16( $o + 44 ) & 0x2 );
 	}
 
 	private function readHmtx(): void {
@@ -171,6 +178,10 @@ final class TtfParser {
 			return;
 		}
 		$o = $this->tables['OS/2']['offset'];
+		if ( $this->tables['OS/2']['length'] >= 64 ) {
+			$this->weightClass = $this->u16( $o + 4 ) ?: 400;
+			$this->italic      = $this->italic || 0 !== ( $this->u16( $o + 62 ) & 0x201 );
+		}
 		if ( $this->tables['OS/2']['length'] >= 90 ) {
 			$this->capHeight = $this->s16( $o + 88 ) ?: $this->capHeight;
 		}
@@ -180,6 +191,7 @@ final class TtfParser {
 		if ( isset( $this->tables['post'] ) ) {
 			$o                 = $this->tables['post']['offset'];
 			$this->italicAngle = $this->s16( $o + 4 ) + $this->u16( $o + 6 ) / 65536;
+			$this->italic      = $this->italic || abs( $this->italicAngle ) > 0.5;
 		}
 	}
 
@@ -227,6 +239,87 @@ final class TtfParser {
 
 	public function readS16( int $offset ): int {
 		return $this->s16( $offset );
+	}
+
+	/**
+	 * True when the CFF table is CID keyed (its Top DICT starts with ROS).
+	 * PDF can address the glyphs of a name keyed CFF font by glyph id, but a
+	 * CID keyed one maps CIDs through its charset, so it is not embedded.
+	 */
+	public function isCidKeyedCff(): bool {
+		if ( ! $this->isCff || ! isset( $this->tables['CFF '] ) ) {
+			return false;
+		}
+		$base = $this->tables['CFF ']['offset'];
+		$end  = $base + $this->tables['CFF ']['length'];
+		$pos  = $base + ord( $this->data[ $base + 2 ] ?? "\4" );
+		$name = $this->cffIndex( $pos );
+		if ( null === $name ) {
+			return false;
+		}
+		$top = $this->cffIndex( $name[1] );
+		if ( null === $top || array() === $top[0] ) {
+			return false;
+		}
+		list( $p, $stop ) = $top[0][0];
+		$stop             = min( $stop, $end );
+		while ( $p < $stop ) {
+			$b = ord( $this->data[ $p ] );
+			if ( 12 === $b ) {
+				return 30 === ord( $this->data[ $p + 1 ] ?? "\0" );
+			}
+			if ( $b <= 21 ) {
+				return false;
+			}
+			if ( 28 === $b ) {
+				$p += 3;
+			} elseif ( 29 === $b ) {
+				$p += 5;
+			} elseif ( 30 === $b ) {
+				do {
+					$n = ord( $this->data[ ++$p ] ?? "\xff" );
+				} while ( $p < $stop && 0x0F !== ( $n & 0x0F ) && 0xF0 !== ( $n & 0xF0 ) );
+				++$p;
+			} elseif ( $b >= 247 && $b <= 254 ) {
+				$p += 2;
+			} else {
+				++$p;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Entries of a CFF INDEX at $pos.
+	 *
+	 * @return array{0: list<array{0: int, 1: int}>, 1: int}|null Entry ranges and the offset after the INDEX.
+	 */
+	private function cffIndex( int $pos ): ?array {
+		if ( $pos + 2 > strlen( $this->data ) ) {
+			return null;
+		}
+		$count = $this->u16( $pos );
+		if ( 0 === $count ) {
+			return array( array(), $pos + 2 );
+		}
+		$size = ord( $this->data[ $pos + 2 ] ?? "\0" );
+		if ( $size < 1 || $size > 4 ) {
+			return null;
+		}
+		$offsets = array();
+		for ( $i = 0; $i <= $count; $i++ ) {
+			$value = 0;
+			for ( $k = 0; $k < $size; $k++ ) {
+				$value = ( $value << 8 ) | ord( $this->data[ $pos + 3 + $i * $size + $k ] ?? "\0" );
+			}
+			$offsets[] = $value;
+		}
+		$data    = $pos + 3 + ( $count + 1 ) * $size - 1;
+		$entries = array();
+		for ( $i = 0; $i < $count; $i++ ) {
+			$entries[] = array( $data + $offsets[ $i ], $data + $offsets[ $i + 1 ] );
+		}
+		return array( $entries, $data + $offsets[ $count ] );
 	}
 
 	public function readU32( int $offset ): int {

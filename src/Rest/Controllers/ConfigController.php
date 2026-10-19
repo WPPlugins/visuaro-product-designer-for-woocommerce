@@ -11,8 +11,7 @@ namespace Visuaro\ProductDesigner\Rest\Controllers;
 
 use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Application\Service\ProductConfigService;
-use Visuaro\ProductDesigner\Database\Repositories\AssetRepository;
-use Visuaro\ProductDesigner\Application\Service\AssetService;
+use Visuaro\ProductDesigner\Application\Service\ClipartLibrary;
 use Visuaro\ProductDesigner\Infrastructure\Font\FontManager;
 use Visuaro\ProductDesigner\Rest\AbstractController;
 use WP_REST_Request;
@@ -52,11 +51,9 @@ final class ConfigController extends AbstractController {
 		$settings = $this->container->get( Settings::class );
 		/** @var FontManager $fonts */
 		$fonts = $this->container->get( FontManager::class );
-		/** @var AssetRepository $assets */
-		$assets = $this->container->get( AssetRepository::class );
-		/** @var AssetService $asset_service */
-		$asset_service = $this->container->get( AssetService::class );
-		$clipart       = array_map( array( $asset_service, 'present' ), $assets->listByKind( 'clipart', 200 ) );
+		/** @var ClipartLibrary $clipart_library */
+		$clipart_library = $this->container->get( ClipartLibrary::class );
+		$clipart         = $clipart_library->editorItems( $product_id );
 		$response      = new WP_REST_Response(
 			array(
 				'config'   => $config,

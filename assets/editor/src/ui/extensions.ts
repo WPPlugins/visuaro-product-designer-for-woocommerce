@@ -1,4 +1,5 @@
 import type { SavedDesign } from '../types/config';
+import type { Layer } from '../types/document';
 import type { Editor } from './Editor';
 import type { EditorCommand, MenuGroup } from './commands/CommandRegistry';
 import type { MenuItem } from './commands/menus';
@@ -71,6 +72,10 @@ export interface EditorExtension {
   colorDetails?(e: Editor, hex: string, apply: (hex: string) => void): HTMLElement | null;
   /** Extra controls in the Product section of the properties panel. */
   productControls?(e: Editor): HTMLElement[];
+  /** Extra sections at the end of the properties panel for one selected layer. */
+  layerSections?(e: Editor, layer: Layer): HTMLElement[];
+  /** Adds content at the top of the ready-made designs (starters) library panel. */
+  starters?(e: Editor, body: HTMLElement): void;
   statusToggles?(e: Editor): ExtensionToggle[];
   /** Command ids added to the shortcut sheet, by group label key. */
   shortcuts?: Record<string, string[]>;

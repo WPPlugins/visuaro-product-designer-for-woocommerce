@@ -1,3 +1,4 @@
+import { fmt } from '../api';
 import { areaPath, type Area } from './model';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -276,6 +277,6 @@ export class Stage {
     const a = this.areas[this.active];
     if (!a || a.viewId !== this.viewId) { this.ruler.textContent = ''; return; }
     const pxPerMm = (a.mockup.w * this.imgW * (600 * this.zoom / this.imgW)) / a.widthMm;
-    this.ruler.textContent = `1 cm = ${(pxPerMm * 10).toFixed(1)} px on screen. Area ${a.widthMm} x ${a.heightMm} mm at ${a.targetDpi} dpi = ${Math.round((a.widthMm / 25.4) * a.targetDpi)} x ${Math.round((a.heightMm / 25.4) * a.targetDpi)} px`;
+    this.ruler.textContent = fmt('teRuler', '1 cm = %1$s px on screen. Area %2$s x %3$s mm at %4$s dpi = %5$s x %6$s px', (pxPerMm * 10).toFixed(1), a.widthMm, a.heightMm, a.targetDpi, Math.round((a.widthMm / 25.4) * a.targetDpi), Math.round((a.heightMm / 25.4) * a.targetDpi));
   }
 }

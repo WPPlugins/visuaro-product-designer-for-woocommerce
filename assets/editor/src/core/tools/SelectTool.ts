@@ -6,6 +6,7 @@ import { hitTest, hitList, layersInRect } from '../scene/HitTester';
 import { layerMatrix, layerBounds, frameOf, translatePatch, scaleChildren, childrenBounds, type Bounds } from '../geometry/Matrix';
 import { UpdateLayerCommand } from '../history/Command';
 import { Snapper } from './Snapper';
+import { isTransformFixed } from '../state/LayerConstraints';
 
 type Drag =
   | { kind: 'move'; ids: string[]; start: { x: number; y: number }; origin: Map<string, Layer>; box: Bounds; moved: boolean; drill: string | null }
@@ -36,7 +37,7 @@ export class SelectTool implements Tool {
 
   private handleAt(sx: number, sy: number): HandleType | null {
     const layers = this.host.store.selectedLayers();
-    if (layers.length !== 1 || layers[0]!.locked) return null;
+    if (layers.length !== 1 || isTransformFixed(layers[0]!)) return null;
     for (const handle of selectionHandles(layers[0]!, this.host.viewport)) {
       if (Math.hypot(handle.x - sx, handle.y - sy) <= 10) return handle.type;
     }
@@ -97,7 +98,7 @@ export class SelectTool implements Tool {
     }
     const ids = p.shift ? (store.selection.includes(hit.id) ? store.selection.filter((id) => id !== hit.id) : [...store.selection, hit.id]) : store.selection.includes(hit.id) ? store.selection : [hit.id];
     store.select(ids);
-    if (hit.locked || !ids.includes(hit.id)) return;
+    if (hit.locked || !ids.includes(hit.id) || store.selectedLayers().some(isTransformFixed)) return;
     if (p.alt) this.host.duplicateSelected(0);
     const origin = new Map<string, Layer>();
     for (const l of store.selectedLayers()) origin.set(l.id, l);

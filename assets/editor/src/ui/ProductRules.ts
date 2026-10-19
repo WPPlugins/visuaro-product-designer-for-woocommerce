@@ -40,3 +40,20 @@ export function toolAllowed(tool: ToolId, s: ProductSettings): boolean {
 export function maxLayers(s: ProductSettings): number {
   return s.max_layers ?? 200;
 }
+
+function list(value: unknown): string[] {
+  const items = typeof value === 'string' ? value.split(/[\r\n,]+/) : Array.isArray(value) ? value : [];
+  return items.map((v) => (typeof v === 'string' ? v.trim() : '')).filter(Boolean);
+}
+
+/** The product's colour palette (lowercase #rrggbb), or null when every colour is allowed. */
+export function productPalette(s: ProductSettings): string[] | null {
+  const colors = list(s.palette).map((c) => c.toLowerCase()).filter((c) => /^#[0-9a-f]{6}$/.test(c));
+  return colors.length ? Array.from(new Set(colors)) : null;
+}
+
+/** The font families the product offers, or null when every font is allowed. */
+export function productFonts(s: ProductSettings): string[] | null {
+  const fonts = list(s.allowed_fonts);
+  return fonts.length ? fonts : null;
+}

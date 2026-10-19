@@ -24,6 +24,9 @@ final class GuestIdentity {
 	private HmacSigner $signer;
 	public const COOKIE = 'visuaro_guest';
 
+	/** Cookie lifetime; a signing secret rotation keeps verifying cookies issued before it for this long. */
+	public const LIFETIME = 90 * DAY_IN_SECONDS;
+
 	private ?string $token = null;
 
 	public function __construct( HmacSigner $signer ) {
@@ -41,7 +44,7 @@ final class GuestIdentity {
 		if ( ! preg_match( '/^([a-f0-9]{32})\.([a-f0-9]{64})$/', $raw, $m ) ) {
 			return null;
 		}
-		if ( ! $this->signer->verify( 'guest:' . $m[1], $m[2] ) ) {
+		if ( ! $this->signer->verify( 'guest:' . $m[1], $m[2], self::LIFETIME ) ) {
 			return null;
 		}
 		$this->token = hash( 'sha256', $m[1] );
@@ -63,7 +66,7 @@ final class GuestIdentity {
 				self::COOKIE,
 				$value,
 				array(
-					'expires'  => time() + 90 * DAY_IN_SECONDS,
+					'expires'  => time() + self::LIFETIME,
 					'path'     => COOKIEPATH ? COOKIEPATH : '/',
 					'domain'   => COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
 					'secure'   => is_ssl(),

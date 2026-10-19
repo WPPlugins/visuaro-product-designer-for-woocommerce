@@ -20,7 +20,10 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Bridges WooCommerce products and the pure pricing engine. The base price
- * always comes from the product, never from the request.
+ * always comes from the product, never from the request. Prices stay in the
+ * store's own tax basis (as entered, including or excluding tax), because
+ * WooCommerce expects set_price() in that basis and adds or removes the tax
+ * itself.
  */
 final class PricingService {
 
@@ -31,9 +34,12 @@ final class PricingService {
 		$this->configs  = $configs;
 	}
 
-	public function quote( DesignDocument $document, int $product_id, int $variation_id, int $quantity ): PriceBreakdown {
+	/**
+	 * @param float|null $base Base unit price in the store's tax basis. Null uses the product's active price (sale price included).
+	 */
+	public function quote( DesignDocument $document, int $product_id, int $variation_id, int $quantity, ?float $base = null ): PriceBreakdown {
 		$product          = wc_get_product( $variation_id > 0 ? $variation_id : $product_id );
-		$base             = $product ? (float) wc_get_price_excluding_tax( $product ) : 0.0;
+		$base             = null !== $base ? max( 0.0, $base ) : ( $product ? (float) $product->get_price() : 0.0 );
 		$config           = $this->configs->resolve( $product_id, $variation_id );
 		$product_settings = is_array( $config['settings'] ?? null ) ? $config['settings'] : array();
 		$categories       = array_map( 'intval', (array) wc_get_product_term_ids( $product_id, 'product_cat' ) );
@@ -56,5 +62,24 @@ final class PricingService {
 		 */
 		$filtered = apply_filters( 'visuaro/pricing/breakdown', $breakdown, $metrics, $context );
 		return $filtered instanceof PriceBreakdown ? $filtered : $breakdown;
+	}
+
+	/**
+	 * An amount in the store's tax basis as the shop displays it (including or
+	 * excluding tax, per the "Display prices in the shop" setting).
+	 */
+	public function display( float $amount, int $product_id, int $variation_id ): float {
+		$product = wc_get_product( $variation_id > 0 ? $variation_id : $product_id );
+		if ( ! $product || abs( $amount ) < 0.00001 ) {
+			return $amount;
+		}
+		$sign = $amount < 0 ? -1.0 : 1.0;
+		return $sign * (float) wc_get_price_to_display(
+			$product,
+			array(
+				'price' => abs( $amount ),
+				'qty'   => 1,
+			)
+		);
 	}
 }

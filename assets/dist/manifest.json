@@ -4,7 +4,7 @@
     "name": "ServerFormat"
   },
   "assets/admin/src/main.ts": {
-    "file": "js/admin-BZ5JNklI.js",
+    "file": "js/admin-CNCv3qp3.js",
     "name": "admin",
     "src": "assets/admin/src/main.ts",
     "isEntry": true,
@@ -12,11 +12,11 @@
       "_ServerFormat-yfrkq3xz.js"
     ],
     "css": [
-      "assets/admin-BawAUVt4.css"
+      "assets/admin-DI9kfl6f.css"
     ]
   },
   "assets/editor/src/main.ts": {
-    "file": "js/editor-o8fa6Yao.js",
+    "file": "js/editor-BBvYtR-d.js",
     "name": "editor",
     "src": "assets/editor/src/main.ts",
     "isEntry": true,
@@ -24,7 +24,7 @@
       "_ServerFormat-yfrkq3xz.js"
     ],
     "css": [
-      "assets/editor-ClhPJkbl.css"
+      "assets/editor-D3NnZZak.css"
     ]
   }
 }

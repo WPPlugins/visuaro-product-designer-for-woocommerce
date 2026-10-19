@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ Everything is explained inside the plugin: every setting has a short description
 * Live preview on product mockups, with product colour options.
 * Text with fonts, curves, outlines, shadows, glows, gradients and ready made styles.
 * Image uploads (JPEG, PNG, WebP, GIF, SVG and more) with a live print quality (DPI) indicator, crop, shape masks, borders and adjustments.
-* Shapes, clipart, vector stickers, QR codes and Code 128 barcodes.
+* Shapes, a clipart library (with a 30 item starter pack, categories and search), vector stickers, QR codes and barcodes.
 * Smart guides, grid snapping, align and distribute.
 * A print check that explains problems in plain language and fixes most of them in one click.
 * A live price that updates as the design changes.
@@ -40,6 +40,7 @@ Everything is explained inside the plugin: every setting has a short description
 * Vector PDF print files with live text and embedded TrueType fonts, plus SVG and transparent PNG at the target DPI.
 * Print method profiles (DTG, DTF, sublimation, screen print, vinyl, embroidery, UV, laser, CNC, offset, wide format, digital) that drive the print check.
 * Design surcharges: a customization fee, and charges per print area, text, image, upload or square centimetre, each with free allowances, set store wide or per product.
+* A clipart manager: bulk upload, categories and a starter pack.
 * A production queue with previews, downloads, status tracking, bulk generation, regeneration and CSV export.
 * A "Print files ready" WooCommerce email with signed download links, and optional attachments.
 * Print files are only served through signed, expiring links; no private file has a guessable URL.
@@ -157,24 +158,64 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Screenshots ==
 
-1. Settings, General: button text and position, editor mode, theme, accent colour, guest designs and autosave, with a description and help link for every option.
-2. Settings, Print output: file formats, default print method and DPI, and the order statuses that create print files.
-3. Settings, Pricing: a customization fee and charges per print area, text, image, upload or square centimetre, with free allowances.
-4. Settings, Uploads and privacy: upload size and rate limits, allowed image types checked by content, photo metadata removal and data retention.
-5. Settings, Fonts: the fonts customers can use, and Google Fonts served from your own site.
-6. Settings, Advanced: canvas renderer, page cache exclusions, admin IP allow list and data removal on uninstall.
-7. Built in Help and docs, with search, explaining every screen and setting.
-8. The Visuaro dashboard: designer opens, saved designs, add to cart rate and print file status for the last 30 days, a getting started list and background jobs.
-9. Templates: the bundled mockup library and your own product photos with views and print areas.
-10. Production queue with previews, print file downloads, status tracking and bulk generation.
-11. The Designer tab on a product: template, print method, print area, customer tools and pricing overrides.
-12. The Customize button on the product page.
-13. Visuaro Studio opening on a product, with a start card for text, uploads, ready made templates and shapes.
-14. Visuaro Studio with a design on the bundled t-shirt mockup, the product colours, the live price and the print ready check.
-15. Visuaro, Status and tools: environment checks and maintenance tools.
-16. The print check explaining problems in plain language, with one click fixes.
+1. The cards cover the last 30 days. Background jobs shows whether print files were generated.
+2. The Visuaro panel under the order item holds the print files and a Regenerate print files button.
+3. The Designer tab sits in the Product data box with the other product tabs.
+4. Leave pricing overrides blank to use the store wide charges.
+5. The top bar shows the live price, the print check issues, Save and Add to cart.
+6. The button text here comes from the product's own Button text in its Designer tab.
+7. Shoppers can reopen, duplicate or delete their saved designs.
+8. The side panel holds the size in millimetres, bleed, safe zone, target DPI, rotation, shape and allowed print methods.
+9. A product can override the button text in its own Designer tab.
+10. Each card shows the category, the number of views and Edit, Duplicate and Delete buttons.
 
 == Changelog ==
+
+= 1.2.0 - 2026-10-17 =
+* New: Clipart library screen (Visuaro, Clipart): bulk upload PNG, JPG, WebP and SVG files, name and categorise clipart, and move or remove it in bulk.
+* New: A starter pack of 30 original vector shapes and icons in 6 categories, installed once and removable.
+* New: The designer's Clipart panel groups clipart by category, with filters and a search box.
+* New: Each design charge is shown as its own line under the item on the order screen, the customer's order pages and order emails.
+* New: Customers can duplicate or delete saved designs from My Account, Saved designs.
+* New: "Store default" print method and an empty Target DPI on the Designer tab use Settings, Print output, Default print method and Default DPI; new print areas start at the Default DPI.
+* Fix: The designer did not fully enforce locked, non-removable, non-editable and maximum length layers (unlocking, inline editing, emptying text, grouping and alignment).
+* Fix: The barcode preview always drew Code 128; it now matches the print files for EAN-13, UPC-A and Code 39, and the barcode properties have a type choice.
+* Fix: Curved text now prints curved in PDF, PNG and SVG print files, along the same arc as the designer.
+* Fix: Outline text (a stroke with no fill) prints as an outline instead of solid black or nothing; text strokes appear in every format.
+* Fix: PNG text was about a third too large and lines overlapped; size, line spacing and letter spacing now match the designer, and so do PDF text shadows and glows.
+* Fix: Gradient text fills every line in PDF, and underlines use the text colour or gradient.
+* Fix: Layer opacity is applied in PNG print files, and group opacity and blend mode work the same in every format.
+* Fix: Large PNG print files that are scaled down to fit in memory keep their physical size.
+* Fix: Bold text without an uploaded bold font prints bold; WOFF fonts and CFF based OpenType fonts are used in print files.
+* Fix: EAN-13, UPC-A and Code 39 barcodes are encoded correctly in print files, and barcode text appears under the bars.
+* Fix: Empty personalisation fields print their label, like the designer shows them.
+* Fix: Prices entered including tax were undercharged by the tax amount on designed items. Sale prices and other pricing plugins are now respected too.
+* Fix: Saving a design no longer deletes the version a cart or an order uses, so the surcharge and the print files stay right. A cart item whose design is gone is removed instead of being sold at the plain price.
+* Fix: Block themes and the Cart and product blocks (Store API) add the item with its design, and "Require a design" products can be added there.
+* Fix: "Order again" keeps the design and its price.
+* Fix: Variable products can be added to the cart from the full page designer.
+* Fix: An order placed with a design that was deleted while it sat in the cart still gets its print files.
+* Fix: Autosave no longer turns a saved design back into a draft, so it is not removed as abandoned.
+* Fix: Page caches are purged when a template or its print areas change.
+* Fix: Print check one click fixes now work for stretched images and the ink limit, and the print resolution (DPI) check and its fix account for image crops.
+* Fix: WPML and Polylang translate the Customize button text, template names and print area names.
+* Fix: The "Print files ready" email is sent once per order with the files of every design, instead of once per design.
+* Fix: Removing clipart no longer breaks designs and orders that use it, and used stickers no longer appear twice in the Clipart panel.
+* Fix: Switching between the free and Pro editions no longer cancels pending print jobs or the daily housekeeping, and the last edition uninstalled (with data removal on) removes every Visuaro table.
+* Fix: Rotating the signing secret no longer makes saved credentials unreadable, and guest designs stay linked to their guest.
+* Fix: Images too large to decode safely are refused before decoding, and a failed preview no longer leaves an orphan upload.
+* Fix: Guest uploads respect "Allow guest designs".
+* Fix: Rate limits identify visitors correctly behind a declared proxy (VISUARO_TRUSTED_PROXIES) and count atomically.
+* Fix: The full page designer's Content Security Policy nonce is random per page view.
+* Fix: The admin IP allow list also protects the Visuaro admin REST endpoints, and an invalid range no longer causes an error.
+* Fix: Visuaro no longer removes SVG from the site's allowed upload types, and restores the XML entity loader after cleaning an SVG.
+* Fix: A design only gets download links for images its owner, the viewer or store staff uploaded.
+* Improved: Personal data export and erasure cover deleted and abandoned designs, versions, uploaded images and audit log addresses, and page through large accounts.
+* Improved: SVG print files wrap and fit text like the designer and embed the font; clipart crop, mask and tint are kept in PDF and SVG.
+* Improved: The remaining designer labels, the template editor, print check messages and price lines are translatable.
+* Improved: Native colour picker for the accent colour setting, and Google Fonts are imported again only when the list changes.
+* Improved: Status and tools shows whether saved keys can still be read, and Help and docs covers nginx, proxies and VISUARO_ENCRYPTION_KEY.
+* Improved: "Learn more" links on the product Designer tab and the template import.
 
 = 1.1.0 - 2026-10-15 =
 * New: Export the production queue to CSV (Visuaro, Production queue, "Export to CSV"). The file lists order, date, customer, product, quantity, design, production status and print files, and follows the status filter you have selected.
@@ -189,6 +230,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Print files now match the designer (curved and outlined text, PNG text size), prices entered including tax are charged correctly, block themes keep the design in the cart, and a clipart library manager with a starter pack is added.
 
 = 1.1.0 =
 Adds a CSV export of the production queue and security hardening. The uploads folder moves to uploads/visuaro-product-designer-for-woocommerce automatically.

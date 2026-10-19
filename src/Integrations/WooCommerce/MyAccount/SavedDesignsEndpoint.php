@@ -29,6 +29,37 @@ final class SavedDesignsEndpoint {
 		add_action( 'woocommerce_account_' . self::ENDPOINT . '_endpoint', array( $this, 'render' ) );
 		add_filter( 'woocommerce_endpoint_' . self::ENDPOINT . '_title', static fn(): string => __( 'Saved designs', 'visuaro-product-designer-for-woocommerce' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueueStyles' ) );
+		add_action( 'template_redirect', array( $this, 'handleAction' ) );
+	}
+
+	public const NONCE = 'visuaro_saved_design';
+
+	/**
+	 * Duplicate or delete a saved design from the list (nonce checked; the
+	 * design service checks that the design belongs to the customer).
+	 */
+	public function handleAction(): void {
+		if ( ! isset( $_POST['visuaro_saved_action'], $_POST['visuaro_saved_uuid'] ) || ! is_user_logged_in() ) {
+			return;
+		}
+		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
+			return;
+		}
+		$action = sanitize_key( wp_unslash( (string) $_POST['visuaro_saved_action'] ) );
+		$uuid   = sanitize_text_field( wp_unslash( (string) $_POST['visuaro_saved_uuid'] ) );
+		if ( 'delete' === $action ) {
+			$result = $this->designs->delete( $uuid );
+			$done   = __( 'The design was deleted.', 'visuaro-product-designer-for-woocommerce' );
+		} elseif ( 'duplicate' === $action ) {
+			$result = $this->designs->duplicate( $uuid );
+			$done   = __( 'A copy of the design was saved.', 'visuaro-product-designer-for-woocommerce' );
+		} else {
+			return;
+		}
+		wc_add_notice( $result->isOk() ? $done : (string) $result->message(), $result->isOk() ? 'success' : 'error' );
+		wp_safe_redirect( wc_get_account_endpoint_url( self::ENDPOINT ) );
+		exit;
 	}
 
 	/**

@@ -24,14 +24,14 @@ final class PricingEngine {
 		$breakdown = new PriceBreakdown( $context->basePrice, $context->quantity );
 
 		if ( ( $defaults['base'] ?? 0 ) > 0 ) {
-			$breakdown->addLine( 'Customization', (float) $defaults['base'] );
+			$breakdown->addLine( __( 'Customization', 'visuaro-product-designer-for-woocommerce' ), (float) $defaults['base'] );
 		}
 		$built_in = array(
-			'per_print_area' => array( 'print_areas_used', 'Print areas' ),
-			'per_text'       => array( 'text_count', 'Text' ),
-			'per_image'      => array( 'image_count', 'Images' ),
-			'per_upload'     => array( 'upload_count', 'Uploaded files' ),
-			'per_cm2'        => array( 'area_cm2', 'Print area used' ),
+			'per_print_area' => array( 'print_areas_used', __( 'Print areas', 'visuaro-product-designer-for-woocommerce' ) ),
+			'per_text'       => array( 'text_count', __( 'Text', 'visuaro-product-designer-for-woocommerce' ) ),
+			'per_image'      => array( 'image_count', __( 'Images', 'visuaro-product-designer-for-woocommerce' ) ),
+			'per_upload'     => array( 'upload_count', __( 'Uploaded files', 'visuaro-product-designer-for-woocommerce' ) ),
+			'per_cm2'        => array( 'area_cm2', __( 'Print area used', 'visuaro-product-designer-for-woocommerce' ) ),
 		);
 		foreach ( $built_in as $key => list( $metric, $label ) ) {
 			$rate = (float) ( $defaults[ $key ] ?? 0 );

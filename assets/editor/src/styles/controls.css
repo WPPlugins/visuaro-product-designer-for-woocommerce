@@ -123,6 +123,10 @@
 .dsgn-editor .dsgn-tile svg{width:30px;height:30px}
 .dsgn-editor .dsgn-tile.is-low::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--dsgn-warn)}
 .dsgn-editor .dsgn-tile__badge{position:absolute;left:5px;bottom:5px;font-size:9px;font-weight:700;background:var(--dsgn-primary);color:#fff;padding:1px 5px;border-radius:4px}
+.dsgn-editor .dsgn-tile__price{position:absolute;right:5px;top:5px;font-size:9px;font-weight:700;background:var(--dsgn-surface);color:var(--dsgn-text);border:1px solid var(--dsgn-border-soft);padding:1px 5px;border-radius:4px}
+.dsgn-editor .dsgn-clipart-cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dsgn-editor .dsgn-clipart-cats:empty{display:none}
+.dsgn-editor .dsgn-clipart-cats .dsgn-pill[aria-pressed="true"]{background:var(--dsgn-primary);border-color:var(--dsgn-primary);color:#fff}
 .dsgn-editor .dsgn-tile--emoji{font-size:22px;line-height:1}
 .dsgn-editor .dsgn-tile--sticker{background:#f1f3f7;padding:5px}
 .dsgn-editor .dsgn-tile--sticker img{width:100%;height:100%;object-fit:contain}
@@ -139,3 +143,14 @@
 .dsgn-editor .dsgn-tools [data-tip]:hover::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .dsgn-editor .dsgn-statusbar [data-tip]:hover::after{top:auto;bottom:calc(100% + 6px)}
 .dsgn-editor .dsgn-appbar__right [data-tip]:hover::after{left:auto;right:0;transform:none}
+/* Refused edit message, product palette, store designs and constraints */
+.dsgn-editor .dsgn-statusbar__hint.is-flash{color:var(--dsgn-primary);font-weight:600}
+.dsgn-editor .dsgn-cp__swatch.is-active{outline:2px solid var(--dsgn-primary);outline-offset:1px}
+.dsgn-editor .dsgn-cp--palette{min-width:200px}
+.dsgn-editor .dsgn-ready{margin-bottom:12px}
+.dsgn-editor .dsgn-ready .dsgn-section-title{margin:0 0 4px;font-size:13px;font-weight:650}
+.dsgn-editor .dsgn-ready .dsgn-tile.is-active{border-color:var(--dsgn-primary)}
+.dsgn-editor .dsgn-ready .dsgn-sep{border:0;border-top:1px solid var(--dsgn-border-soft);margin:12px 0 0}
+.dsgn-editor .dsgn-ready-save .dsgn-fieldset{border:0;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dsgn-editor .dsgn-ready-save .dsgn-fieldset legend{font-weight:600;margin-bottom:4px}
+.dsgn-editor .dsgn-constraints{display:flex;flex-direction:column;gap:6px}

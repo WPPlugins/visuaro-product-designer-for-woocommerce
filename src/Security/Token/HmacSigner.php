@@ -18,10 +18,13 @@ final class HmacSigner {
 	}
 
 	/**
-	 * Constant time verification against the current and the previous key.
+	 * Constant time verification against the current key and the keys retired
+	 * within the grace period (48 hours for links by default).
+	 *
+	 * @param int $grace Seconds a retired key keeps verifying.
 	 */
-	public function verify( string $payload, string $signature ): bool {
-		foreach ( SecretStore::keys() as $key ) {
+	public function verify( string $payload, string $signature, int $grace = SecretStore::LINK_GRACE ): bool {
+		foreach ( SecretStore::keys( $grace ) as $key ) {
 			if ( hash_equals( hash_hmac( 'sha256', $payload, $key ), $signature ) ) {
 				return true;
 			}

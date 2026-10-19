@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.1.0\n"
+"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visuaro-product-designer-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-15T16:16:52+00:00\n"
+"POT-Creation-Date: 2026-10-18T06:01:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visuaro-product-designer-for-woocommerce\n"
@@ -39,61 +39,53 @@ msgstr ""
 msgid "https://propluginslab.io/"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:88
-#: src/Frontend/I18n.php:46
-msgid "Saved"
-msgstr ""
-
 #: src/Admin/AdminMenu.php:89
 msgid "Something went wrong."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:90
-msgid "Print files queued for generation. Refresh in a moment."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:91
 msgid "Generating..."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:92
+#: src/Admin/AdminMenu.php:91
 msgid "Print files could not be generated."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:93
+#: src/Admin/AdminMenu.php:92
 msgid "Still generating in the background. Reload this page in a minute."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:94
+#: src/Admin/AdminMenu.php:93
 msgid "Select at least one row."
 msgstr ""
 
 #. translators: 1: rows done, 2: rows selected.
-#: src/Admin/AdminMenu.php:96
+#: src/Admin/AdminMenu.php:95
 #, php-format
 msgid "Generated %1$d of %2$d."
 msgstr ""
 
 #. translators: %d: number of rows that failed.
-#: src/Admin/AdminMenu.php:98
+#: src/Admin/AdminMenu.php:97
 #, php-format
 msgid "%d could not be generated. Open the row for details."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:99
+#: src/Admin/AdminMenu.php:98
 msgid "No matching topics."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:100
+#: src/Admin/AdminMenu.php:99
 msgid "Are you sure?"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:101
+#: src/Admin/AdminMenu.php:100
 msgid "Add print area"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:102
-#: src/Frontend/I18n.php:117
+#: src/Admin/AdminMenu.php:101
+#: src/Frontend/I18n.php:120
+#: templates/admin/clipart.php:201
 #: templates/admin/fonts.php:63
 msgid "Remove"
 msgstr ""
@@ -154,7 +146,7 @@ msgid "A starting point with sensible views and print areas (t-shirt front and b
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:53
-#: src/Frontend/I18n.php:91
+#: src/Frontend/I18n.php:95
 msgid "Views"
 msgstr ""
 
@@ -163,6 +155,7 @@ msgid "Each side of the product (Front, Back, Sleeve...). Each view has its own 
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:54
+#: src/Admin/TemplateEditorStrings.php:25
 msgid "Product photo"
 msgstr ""
 
@@ -187,6 +180,7 @@ msgid "Optional images drawn over the design: shading makes artwork follow folds
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:57
+#: src/Admin/TemplateEditorStrings.php:32
 #: templates/admin/templates.php:52
 msgid "Colours customers can choose"
 msgstr ""
@@ -196,7 +190,8 @@ msgid "Each colour has a name and a value. The product photo is recoloured live 
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:58
-#: src/Application/Service/ProductConfigService.php:166
+#: src/Admin/TemplateEditorStrings.php:71
+#: src/Application/Service/ProductConfigService.php:167
 #: src/Application/Service/TemplateMediaService.php:112
 msgid "Print area"
 msgstr ""
@@ -206,6 +201,7 @@ msgid "The printable region. Drag the box on the photo, then enter the true widt
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:59
+#: src/Admin/TemplateEditorStrings.php:88
 #: src/Frontend/StudioStrings.php:240
 msgid "Shape"
 msgstr ""
@@ -215,6 +211,7 @@ msgid "Rectangle, rounded, ellipse, polygon, curved band (for chest prints and m
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:60
+#: src/Admin/TemplateEditorStrings.php:80
 #: src/Frontend/StudioStrings.php:32
 msgid "Bleed"
 msgstr ""
@@ -224,6 +221,7 @@ msgid "Extra artwork beyond the edge that is trimmed away, so cuts never show a 
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:61
+#: src/Admin/TemplateEditorStrings.php:81
 #: src/Frontend/StudioStrings.php:171
 msgid "Safe zone"
 msgstr ""
@@ -233,7 +231,8 @@ msgid "Distance from the edge that important text should keep. Shown as a dashed
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:62
-#: templates/admin/product-tab.php:66
+#: src/Admin/TemplateEditorStrings.php:82
+#: templates/admin/product-tab.php:74
 msgid "Target DPI"
 msgstr ""
 
@@ -242,299 +241,383 @@ msgid "Resolution of raster print files for this area and the minimum the print 
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:63
-msgid "Allowed print methods"
+#: src/Admin/Screens/ClipartScreen.php:37
+#: src/Frontend/I18n.php:36
+#: templates/admin/clipart.php:31
+msgid "Clipart"
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:63
+msgid "Visuaro, Clipart holds the artwork shoppers add from the designer's Clipart panel. Upload many PNG, JPG, WebP or SVG files at once; every file is checked by its content, SVG files are cleaned of scripts and links, and metadata is removed. Give each item a name and a category, create, rename or delete categories, and move or remove items in bulk. Removing an item only takes it out of the library: designs and orders that already use it keep printing it. A starter pack of 30 original vector shapes and icons is installed once and can be removed item by item or brought back with Install starter clipart. In the designer, clipart is grouped by category with filters and a search box."
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:64
+msgid "Allowed print methods"
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:64
 msgid "Optional. Limits which print methods may use this area; leave all unticked to allow any."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:70
+#: src/Admin/Docs/Documentation.php:71
 msgid "Product Designer tab"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:72
+#: src/Admin/Docs/Documentation.php:73
 msgid "Every WooCommerce product has a Designer tab in its Product data box. These options apply to that product only."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:75
-#: templates/admin/product-tab.php:22
+#: src/Admin/Docs/Documentation.php:76
+#: templates/admin/product-tab.php:23
 msgid "Enable designer"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:75
+#: src/Admin/Docs/Documentation.php:76
 msgid "Shows the Customize button on this product."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:76
-#: templates/admin/product-tab.php:27
+#: src/Admin/Docs/Documentation.php:77
+#: templates/admin/product-tab.php:28
 msgid "Mockup template"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:76
+#: src/Admin/Docs/Documentation.php:77
 msgid "The template with the product photos, colours and print areas. Choose \"None\" to give shoppers a blank print area of the size below."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:77
-#: src/Frontend/I18n.php:110
-#: templates/admin/product-tab.php:37
+#: src/Admin/Docs/Documentation.php:78
+#: src/Frontend/I18n.php:113
+#: templates/admin/product-tab.php:38
 msgid "Print method"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:77
+#: src/Admin/Docs/Documentation.php:78
 msgid "How this product is printed. It sets the print check rules and output details; leave it on the default to use Settings, Print output."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:78
+#: src/Admin/Docs/Documentation.php:79
 #: src/Admin/Settings/SettingsSchema.php:44
-#: templates/admin/product-tab.php:45
+#: templates/admin/product-tab.php:53
 msgid "Button text"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:78
+#: src/Admin/Docs/Documentation.php:79
 msgid "Overrides the global button label for this product."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:79
+#: src/Admin/Docs/Documentation.php:80
 msgid "Blank print area"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:79
+#: src/Admin/Docs/Documentation.php:80
 msgid "Size, bleed, safe zone and DPI used only when no template is selected (for example business cards or stickers)."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:80
-#: templates/admin/product-tab.php:71
+#: src/Admin/Docs/Documentation.php:81
+#: templates/admin/product-tab.php:80
 msgid "Customer tools"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:80
+#: src/Admin/Docs/Documentation.php:81
 msgid "Which tools shoppers get: text, image uploads, shapes (including the pen and brush), clipart and stickers, and QR codes or barcodes. Tools you switch off are hidden in the designer, and a design that contains them is refused at the cart. \"Require a design before adding to cart\" stops the product being bought without a design."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:81
-#: templates/admin/product-tab.php:89
+#: src/Admin/Docs/Documentation.php:82
+#: templates/admin/product-tab.php:98
 msgid "Max objects"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:81
+#: src/Admin/Docs/Documentation.php:82
 msgid "The most elements one view of a design may contain on this product. The designer stops adding more, and larger designs are refused at the cart."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:82
+#: src/Admin/Docs/Documentation.php:83
 msgid "Pricing overrides"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:82
+#: src/Admin/Docs/Documentation.php:83
 msgid "Customisation charges for this product only. Leave a field blank to use the global value from Settings, Pricing."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:89
+#: src/Admin/Docs/Documentation.php:90
 msgid "The designer"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:91
+#: src/Admin/Docs/Documentation.php:92
 msgid "Shoppers get a full design workspace that works with mouse, touch and keyboard on desktop, tablet and phone."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:94
+#: src/Admin/Docs/Documentation.php:95
 msgid "Text with fonts, sizes, weights, colours, outlines, shadows, letter spacing, alignment and curved text."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:95
+#: src/Admin/Docs/Documentation.php:96
 msgid "Image uploads (any common type) with crop, filters, masks and borders, plus a resolution warning when an image is too small to print sharply."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:96
-msgid "Shapes, a shape library, 66 vector stickers, your own clipart, QR codes and Code 128 barcodes."
-msgstr ""
-
 #: src/Admin/Docs/Documentation.php:97
-msgid "Layers with grouping, locking, hiding and reordering; undo and redo with full history; smart guides, rulers in millimetres and snapping."
+msgid "Shapes, a shape library, 66 vector stickers, your own clipart, QR codes and Code 128, EAN-13, UPC-A and Code 39 barcodes (the same in the preview and in print files). Layers a template marks as locked, not removable or not editable cannot be changed by customers."
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:98
-msgid "Product colour picker, live price with the customisation charges, the print check panel and autosave."
+msgid "Layers with grouping, locking, hiding and reordering; undo and redo with full history; smart guides, rulers in millimetres and snapping."
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:99
+msgid "Product colour picker, live price with the customisation charges, the print check panel and autosave."
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:100
 msgid "Saved designs under My account, editing from the cart, and templates (starter designs) shoppers can adapt."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:106
+#: src/Admin/Docs/Documentation.php:107
 msgid "Orders, print files and production"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:110
+#: src/Admin/Docs/Documentation.php:111
 msgid "When an order reaches a status listed in Settings, Print output (Processing and Completed by default), Visuaro makes the print files in the background."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:111
+#: src/Admin/Docs/Documentation.php:112
 msgid "Files are listed in Visuaro, Production queue and in the Visuaro panel under each order item. Download links are signed and only work for staff who can view orders."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:112
+#: src/Admin/Docs/Documentation.php:113
 msgid "The store receives the \"Print files ready\" email with secure links (WooCommerce, Settings, Emails, to change the recipient or switch it off)."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:113
+#: src/Admin/Docs/Documentation.php:114
 msgid "Click Generate (or Regenerate) to make files by hand, for example for an on hold order, or tick several rows and click \"Generate print files for selected\"."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:114
+#: src/Admin/Docs/Documentation.php:115
 msgid "Set each row's production status (Pending, Ready, In production, Completed, On hold, Cancelled) to track work. Changes are recorded in the audit log."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:115
+#: src/Admin/Docs/Documentation.php:116
 msgid "Click \"Export to CSV\" to download the queue as a spreadsheet (order, date, customer, product, quantity, design, production status and print files). When a status filter is selected, only those rows are exported."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:118
+#: src/Admin/Docs/Documentation.php:119
 msgid "Each file is made at the print area's true size: PDF with live text and embedded fonts, SVG for vector work and a transparent PNG at the target DPI. Direct to Film files are mirrored automatically."
 msgstr ""
 
 #. translators: %s: link
-#: src/Admin/Docs/Documentation.php:123
+#: src/Admin/Docs/Documentation.php:124
 #: src/Admin/Screens/FontManagerScreen.php:32
 #: src/Admin/Settings/SettingsSchema.php:274
 #: templates/admin/dashboard.php:36
 msgid "Fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:127
+#: src/Admin/Docs/Documentation.php:128
 #: templates/admin/fonts.php:14
 msgid "Add Google Fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:127
+#: src/Admin/Docs/Documentation.php:128
 msgid "Visuaro, Fonts: type family names (for example Montserrat, Pacifico), pick weights and click \"Add fonts\". The files are downloaded once and served from your site."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:128
+#: src/Admin/Docs/Documentation.php:129
 #: templates/admin/fonts.php:33
 msgid "Upload a font"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:128
-msgid "TTF and OTF files work in the designer and in print files; WOFF and WOFF2 work in the designer only. Check that the font licence allows embedding in print files."
+#: src/Admin/Docs/Documentation.php:129
+msgid "TTF, OTF and WOFF files work in the designer and in print files; WOFF2 works in the designer only (print files use the fallback font, so upload a TTF or OTF next to it). Bold text without an uploaded bold font prints in a bold fallback. Check that the font licence allows embedding in print files."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:129
+#: src/Admin/Docs/Documentation.php:130
 #: src/Admin/Settings/SettingsSchema.php:280
 msgid "System fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:129
+#: src/Admin/Docs/Documentation.php:130
 msgid "Listed in Settings, Fonts. They use the shopper's own device fonts and print with a fallback unless you upload the same family."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:136
+#: src/Admin/Docs/Documentation.php:137
 msgid "Privacy, security and data"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:140
+#: src/Admin/Docs/Documentation.php:141
 msgid "Designs, uploads and print files are stored in wp-content/uploads/visuaro-product-designer-for-woocommerce. Private files are never linked directly; they are served through signed, expiring links after a permission check."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:141
+#: src/Admin/Docs/Documentation.php:142
 msgid "Uploads are identified by their content, size limited, rate limited and stripped of location metadata; SVG files are rebuilt from a strict allow list."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:142
+#: src/Admin/Docs/Documentation.php:143
 msgid "Every admin action checks a nonce and a Visuaro capability; every database query uses prepared statements."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:143
-msgid "Designs are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data)."
+#: src/Admin/Docs/Documentation.php:144
+msgid "Designs (also deleted and abandoned ones), their versions, uploaded and AI images and the audit log entries are included in WordPress personal data export and erasure (Tools, Export and Erase Personal Data). Images used by ordered designs are kept."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:144
+#: src/Admin/Docs/Documentation.php:145
+msgid "On nginx the .htaccess file of the private folder is not read. Add \"location ~* ^/wp-content/uploads/visuaro-product-designer-for-woocommerce(-pro)?(/sites/[0-9]+)?/private/ { deny all; return 404; }\" to the server block, reload nginx and check that a private file URL answers 403 or 404."
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:146
+msgid "Behind a proxy or CDN, define VISUARO_TRUSTED_PROXIES (comma separated addresses or ranges) in wp-config.php so rate limits see the visitor's address. If you ever change the WordPress salts, define VISUARO_ENCRYPTION_KEY first so saved API keys stay readable; Status and tools tells you when they are not."
+msgstr ""
+
+#: src/Admin/Docs/Documentation.php:147
 msgid "Designer statistics are anonymous and stay in your database."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:151
+#: src/Admin/Docs/Documentation.php:154
 msgid "External services"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:153
+#: src/Admin/Docs/Documentation.php:156
 msgid "Visuaro works without any external service. One optional feature contacts a third party, and only when you use it:"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:156
+#: src/Admin/Docs/Documentation.php:159
 #: src/Admin/Settings/SettingsSchema.php:287
 msgid "Google Fonts"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:156
+#: src/Admin/Docs/Documentation.php:159
 msgid "When you add Google Fonts (Visuaro, Fonts or Settings, Fonts), your server downloads the font files from fonts.googleapis.com and fonts.gstatic.com once. No visitor data is sent; visitors load the fonts from your site. Terms: https://developers.google.com/terms, privacy: https://policies.google.com/privacy."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:163
+#: src/Admin/Docs/Documentation.php:166
 msgid "Troubleshooting"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:167
+#: src/Admin/Docs/Documentation.php:170
 msgid "The Customize button does not appear"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:167
+#: src/Admin/Docs/Documentation.php:170
 msgid "Tick \"Enable designer\" in the product's Designer tab and choose a template. Visuaro, Status and tools shows whether everything required is in place."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:168
+#: src/Admin/Docs/Documentation.php:171
 msgid "No print files on an order"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:168
+#: src/Admin/Docs/Documentation.php:171
 msgid "Files are made when the order reaches a status listed in Settings, Print output. For other orders click Generate in Visuaro, Production queue."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:169
+#: src/Admin/Docs/Documentation.php:172
 msgid "A row shows a memory note"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:169
+#: src/Admin/Docs/Documentation.php:172
 msgid "Very large print areas at high DPI need server memory. Raise WP_MAX_MEMORY_LIMIT (512M is comfortable) or lower the area's DPI, then click Generate."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:170
+#: src/Admin/Docs/Documentation.php:173
 msgid "Text prints in a different font"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:170
+#: src/Admin/Docs/Documentation.php:173
 msgid "The font has no TrueType file on the server. Add it under Visuaro, Fonts (Google Fonts or upload a TTF with the same family name)."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:171
+#: src/Admin/Docs/Documentation.php:174
 msgid "Uploads are rejected"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:171
+#: src/Admin/Docs/Documentation.php:174
 msgid "Check Settings, Uploads and privacy for the allowed types and size. Renamed files are refused on purpose because the type is read from the content."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:172
+#: src/Admin/Docs/Documentation.php:175
 msgid "The print area does not sit where I drew it"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:172
+#: src/Admin/Docs/Documentation.php:175
 msgid "Check which template the product uses. In the template, use \"Fit box to size\" when the box shape differs from the width and height in millimetres, then save."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:173
+#: src/Admin/Docs/Documentation.php:176
 msgid "A cached page shows an old design"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:173
+#: src/Admin/Docs/Documentation.php:176
 msgid "Turn on Settings, Advanced, Page cache exclusions, or exclude URLs containing visuaro_ from your page cache."
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:180
+#: src/Admin/Docs/Documentation.php:183
 msgid "Developers"
 msgstr ""
 
-#: src/Admin/Docs/Documentation.php:182
+#: src/Admin/Docs/Documentation.php:185
 msgid "Visuaro exposes actions and filters prefixed visuaro/ (for example visuaro/render/print_files_generated, visuaro/pricing/breakdown, visuaro/render/writers and visuaro/settings/sections), a REST API under visuaro/v1 and WP-CLI commands under \"wp visuaro\" (doctor, migrate, cache, template, render, purge)."
+msgstr ""
+
+#: src/Admin/Screens/ClipartScreen.php:33
+#: templates/admin/product-tab.php:86
+msgid "Clipart library"
+msgstr ""
+
+#: src/Admin/Screens/ClipartScreen.php:69
+msgid "Choose at least one file."
+msgstr ""
+
+#. translators: %d: number of files added
+#: src/Admin/Screens/ClipartScreen.php:85
+#, php-format
+msgid "%d clipart file added."
+msgid_plural "%d clipart files added."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screens/ClipartScreen.php:98
+msgid "Clipart removed from the library."
+msgstr ""
+
+#: src/Admin/Screens/ClipartScreen.php:98
+#: src/Rest/Controllers/AssetController.php:106
+#: src/Rest/Controllers/AssetController.php:118
+msgid "Asset not found."
+msgstr ""
+
+#. translators: %d: number of clipart items
+#: src/Admin/Screens/ClipartScreen.php:125
+#, php-format
+msgid "%d item removed from the library."
+msgid_plural "%d items removed from the library."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of clipart items
+#: src/Admin/Screens/ClipartScreen.php:135
+#, php-format
+msgid "%d item moved."
+msgid_plural "%d items moved."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screens/ClipartScreen.php:137
+msgid "Clipart saved."
+msgstr ""
+
+#: src/Admin/Screens/ClipartScreen.php:144
+msgid "Category deleted. Its clipart is now uncategorised."
+msgstr ""
+
+#: src/Admin/Screens/ClipartScreen.php:152
+msgid "The category could not be added (the list holds up to 100 categories)."
+msgstr ""
+
+#: src/Admin/Screens/ClipartScreen.php:154
+msgid "Categories saved."
+msgstr ""
+
+#. translators: 1: items added, 2: items brought back
+#: src/Admin/Screens/ClipartScreen.php:162
+#, php-format
+msgid "Starter clipart: %1$d added, %2$d brought back."
 msgstr ""
 
 #: src/Admin/Screens/DashboardScreen.php:27
@@ -585,6 +668,7 @@ msgid "Production queue"
 msgstr ""
 
 #: src/Admin/Screens/ProductionQueueScreen.php:64
+#: src/Frontend/I18n.php:39
 msgid "All"
 msgstr ""
 
@@ -643,7 +727,7 @@ msgid "Customer"
 msgstr ""
 
 #: src/Admin/Screens/ProductionQueueScreen.php:94
-#: src/Privacy/PrivacyHandlers.php:83
+#: src/Privacy/PrivacyHandlers.php:109
 #: src/Frontend/Block/index.js:7
 msgid "Product"
 msgstr ""
@@ -653,7 +737,7 @@ msgid "Quantity"
 msgstr ""
 
 #: src/Admin/Screens/ProductionQueueScreen.php:96
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:227
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:368
 msgid "Design"
 msgstr ""
 
@@ -675,16 +759,16 @@ msgid "Visuaro settings"
 msgstr ""
 
 #: src/Admin/Screens/SettingsScreen.php:37
-#: src/Boot/Providers/AdminServiceProvider.php:60
+#: src/Boot/Providers/AdminServiceProvider.php:61
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Screens/SettingsScreen.php:72
+#: src/Admin/Screens/SettingsScreen.php:74
 msgid "Settings saved."
 msgstr ""
 
 #. translators: 1: family, 2: number of styles
-#: src/Admin/Screens/SettingsScreen.php:132
+#: src/Admin/Screens/SettingsScreen.php:134
 #, php-format
 msgid "%1$s downloaded (%2$d styles)."
 msgstr ""
@@ -706,7 +790,7 @@ msgid "Database is up to date."
 msgstr ""
 
 #: src/Admin/Screens/SystemStatusScreen.php:52
-msgid "Signing secret rotated. Links issued before now stay valid for 48 hours."
+msgid "Signing secret rotated. Links issued before now stay valid for 48 hours. Saved API keys and credentials are not affected."
 msgstr ""
 
 #. translators: %d: count
@@ -913,7 +997,7 @@ msgid "Default DPI"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:141
-msgid "Resolution of new print areas."
+msgid "Resolution of new print areas and of products that leave Target DPI empty."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:142
@@ -921,7 +1005,7 @@ msgid "Dots per inch of raster print files and the target used by the print chec
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:145
-#: src/Frontend/I18n.php:93
+#: src/Frontend/I18n.php:97
 msgid "DPI"
 msgstr ""
 
@@ -930,7 +1014,7 @@ msgid "Default print method"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:151
-msgid "Used by products that do not choose a method in their Designer tab."
+msgid "Used by products whose Designer tab is set to \"Store default\"."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:152
@@ -962,7 +1046,7 @@ msgid "Files are made in the background once an order reaches one of these statu
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:176
-#: src/Frontend/I18n.php:81
+#: src/Frontend/I18n.php:85
 msgid "Print check"
 msgstr ""
 
@@ -1080,7 +1164,7 @@ msgid "days"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:263
-#: templates/admin/status.php:61
+#: templates/admin/status.php:63
 msgid "Audit log"
 msgstr ""
 
@@ -1225,7 +1309,7 @@ msgid "Useful for engraving or embroidery, where each line costs time."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:414
-#: templates/admin/product-tab.php:109
+#: templates/admin/product-tab.php:118
 msgid "Per image"
 msgstr ""
 
@@ -1238,7 +1322,7 @@ msgid "Counts every picture on the design."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:415
-#: templates/admin/product-tab.php:110
+#: templates/admin/product-tab.php:119
 msgid "Per uploaded file"
 msgstr ""
 
@@ -1281,6 +1365,352 @@ msgstr ""
 msgid "Measured from the bounding box of all artwork in each print area. Suits DTF and large format, where ink and film use grow with size."
 msgstr ""
 
+#: src/Admin/TemplateEditorStrings.php:26
+msgid "Colour mask (optional; marks the garment to recolour)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:27
+msgid "Shading overlay (optional)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:28
+msgid "Overlay in front (optional)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:29
+#: templates/admin/templates.php:47
+msgid "Template name"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:30
+msgid "Category (apparel/t-shirts)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:31
+msgid "Template details saved."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:33
+msgid "Remove colour"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:34
+msgid "+ Colour"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:35
+msgid "New colour"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:36
+msgid "+ Add view"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:37
+msgid "Name of the new view (for example Back, Left sleeve, Lid)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:38
+msgid "A view with that name exists."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:39
+msgid "Remove this view"
+msgstr ""
+
+#. translators: %s: view id
+#: src/Admin/TemplateEditorStrings.php:41
+#, php-format
+msgid "Remove the \"%s\" view, its photo and its print areas?"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:42
+msgid "Replace"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:43
+#: src/Frontend/I18n.php:34
+#: src/Privacy/PrivacyHandlers.php:127
+#: templates/admin/clipart.php:74
+#: templates/admin/fonts.php:46
+msgid "Upload"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:44
+msgid "Image saved."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:45
+msgid "Detect garment"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:46
+msgid "Builds the mask from the product photo, starting from the print area on the garment."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:47
+msgid "Detecting..."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:48
+msgid "Garment mask saved. Check it on the product page with each colour."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:49
+msgid "Upload the product photo for this view first."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:50
+msgid "Add a print area on the garment first; detection starts from it."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:51
+msgid "No garment found around the print area. Move the area onto the garment or upload a mask."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:52
+msgid "Could not encode the mask."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:53
+msgid "Fit"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:54
+msgid "Drag the box to place the area. Corners resize at the real aspect ratio, hold Shift to change the size in mm. The handle above rotates."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:55
+#: src/Frontend/StudioStrings.php:187
+msgid "Rectangle"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:56
+msgid "Classic box"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:57
+msgid "Rounded"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:58
+#: src/Frontend/I18n.php:134
+msgid "Rounded corners"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:59
+#: src/Frontend/StudioStrings.php:183
+msgid "Ellipse"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:60
+msgid "Oval or circle"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:61
+#: src/Frontend/StudioStrings.php:186
+msgid "Polygon"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:62
+msgid "Hexagon, octagon..."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:63
+msgid "Curved band"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:64
+msgid "Arched chest or mug wrap"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:65
+msgid "Draw"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:66
+msgid "Click points on the photo"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:67
+msgid "SVG path"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:68
+msgid "Paste path data"
+msgstr ""
+
+#. translators: %d: print area number
+#: src/Admin/TemplateEditorStrings.php:70
+#, php-format
+msgid "Print area %d"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:72
+#: src/Domain/Pricing/PricingEngine.php:30
+msgid "Print areas"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:73
+msgid "Save print areas"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:74
+msgid "Saving..."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:75
+msgid "Saved. Customers see the new areas immediately."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:76
+msgid "Could not save."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:77
+#: src/Privacy/PrivacyHandlers.php:108
+#: templates/admin/clipart.php:86
+#: templates/admin/clipart.php:182
+msgid "Name"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:78
+#: src/Frontend/StudioStrings.php:247
+#: templates/admin/product-tab.php:62
+msgid "Width"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:79
+#: src/Frontend/StudioStrings.php:66
+#: templates/admin/product-tab.php:63
+msgid "Height"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:83
+#: src/Frontend/I18n.php:71
+msgid "Rotation"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:84
+msgid "deg"
+msgstr ""
+
+#. translators: 1: width in mm, 2: height in mm
+#: src/Admin/TemplateEditorStrings.php:86
+#, php-format
+msgid "The box on the photo is not shaped like %1$s x %2$s mm, so the print area is shown centred inside it (as customers see it)."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:87
+msgid "Fit box to size"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:89
+#: src/Frontend/I18n.php:202
+msgid "Corner radius"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:90
+#: src/Frontend/I18n.php:203
+msgid "Sides"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:91
+#: src/Frontend/I18n.php:73
+msgid "Curve"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:92
+msgid "Finish drawing"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:93
+msgid "Add points"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:94
+msgid "Smooth curve"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:95
+msgid "Clear points"
+msgstr ""
+
+#. translators: %d: number of points
+#: src/Admin/TemplateEditorStrings.php:97
+#, php-format
+msgid "%d points. Click the photo to add, drag to move, double click to finish."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:98
+msgid "SVG path data (M, L, C, Q, Z)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:99
+msgid "Allowed print methods (none selected = all)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:100
+#: src/Frontend/I18n.php:57
+#: src/Frontend/StudioStrings.php:91
+#: templates/admin/templates.php:88
+#: templates/myaccount/saved-designs.php:37
+msgid "Duplicate"
+msgstr ""
+
+#. translators: %s: print area name
+#: src/Admin/TemplateEditorStrings.php:102
+#, php-format
+msgid "%s copy"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:103
+msgid "Copy to view..."
+msgstr ""
+
+#. translators: 1: screen pixels per centimetre, 2: width in mm, 3: height in mm, 4: DPI, 5: width in pixels, 6: height in pixels
+#: src/Admin/TemplateEditorStrings.php:105
+#, php-format
+msgid "1 cm = %1$s px on screen. Area %2$s x %3$s mm at %4$s dpi = %5$s x %6$s px"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:106
+msgid "View name"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:107
+msgid "Product photo (any image: JPG, PNG, WebP, AVIF, GIF, SVG and more)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:108
+msgid "Optional colour mask (white silhouette image or SVG)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:109
+msgid "+ Add another view"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:110
+msgid "View name (Back, Sleeve, Lid...)"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:111
+#: src/Frontend/StudioStrings.php:86
+msgid "Colour"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:112
+msgid "Template"
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:113
+msgid "Creating template and uploading photos..."
+msgstr ""
+
+#: src/Admin/TemplateEditorStrings.php:114
+msgid "Created. Opening the area editor..."
+msgstr ""
+
 #: src/Admin/UpgradeBanner.php:64
 msgid "AI background removal, upscaling and vectorizing, with no API key needed"
 msgstr ""
@@ -1313,49 +1743,88 @@ msgstr ""
 msgid "You do not have permission to do that."
 msgstr ""
 
-#: src/Application/Service/AssetService.php:90
+#: src/Application/Service/AssetService.php:115
 msgid "This file type is not allowed by the store."
 msgstr ""
 
 #. translators: %s: file format such as WEBP
-#: src/Application/Service/AssetService.php:100
+#: src/Application/Service/AssetService.php:125
 #, php-format
 msgid "This store cannot process %s images. Save the image as PNG or JPEG and upload it again."
 msgstr ""
 
-#: src/Application/Service/AssetService.php:105
-#: src/Application/Service/AssetService.php:122
+#: src/Application/Service/AssetService.php:130
+#: src/Application/Service/AssetService.php:147
 #: src/Application/Service/TemplateMediaService.php:365
 msgid "The image file is corrupt or contains unexpected data."
 msgstr ""
 
-#: src/Application/Service/AssetService.php:129
+#: src/Application/Service/AssetService.php:163
 msgid "The file could not be stored."
 msgstr ""
 
-#: src/Application/Service/AssetService.php:167
+#: src/Application/Service/AssetService.php:205
 msgid "The asset record could not be created."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:72
-#: src/Application/Service/DesignService.php:166
-#: src/Application/Service/DesignService.php:205
+#: src/Application/Service/AssetService.php:270
+msgid "Please log in to upload images."
+msgstr ""
+
+#: src/Application/Service/ClipartLibrary.php:365
+#: src/Frontend/I18n.php:35
+#: templates/admin/product-tab.php:85
+msgid "Shapes"
+msgstr ""
+
+#: src/Application/Service/ClipartLibrary.php:366
+msgid "Badges and banners"
+msgstr ""
+
+#: src/Application/Service/ClipartLibrary.php:367
+msgid "Arrows"
+msgstr ""
+
+#: src/Application/Service/ClipartLibrary.php:368
+msgid "Celebration"
+msgstr ""
+
+#: src/Application/Service/ClipartLibrary.php:369
+msgid "Sports"
+msgstr ""
+
+#: src/Application/Service/ClipartLibrary.php:370
+#: src/Frontend/I18n.php:159
+msgid "Nature"
+msgstr ""
+
+#: src/Application/Service/DesignService.php:73
+#: src/Application/Service/DesignService.php:195
+#: src/Application/Service/DesignService.php:261
 msgid "Design not found."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:81
+#: src/Application/Service/DesignService.php:82
 msgid "Please log in to save your design."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:102
+#: src/Application/Service/DesignService.php:104
 msgid "The design could not be saved."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:170
+#: src/Application/Service/DesignService.php:199
 msgid "Design version not found."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:208
+#. translators: %s: design name
+#. translators: %s: template name
+#: src/Application/Service/DesignService.php:252
+#: src/Application/Service/TemplateMediaService.php:308
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: src/Application/Service/DesignService.php:264
 msgid "Ordered designs cannot be deleted."
 msgstr ""
 
@@ -1367,7 +1836,7 @@ msgstr ""
 msgid "The file could not be saved. Check that the uploads folder (wp-content/uploads/visuaro-product-designer-for-woocommerce) is writable by the web server."
 msgstr ""
 
-#: src/Application/Service/StickerLibrary.php:95
+#: src/Application/Service/StickerLibrary.php:104
 msgid "Sticker not found."
 msgstr ""
 
@@ -1389,12 +1858,6 @@ msgstr ""
 msgid "The image could not be stored."
 msgstr ""
 
-#. translators: %s: template name
-#: src/Application/Service/TemplateMediaService.php:308
-#, php-format
-msgid "%s (copy)"
-msgstr ""
-
 #: src/Application/Service/TemplateMediaService.php:342
 msgid "The file content does not match an image type."
 msgstr ""
@@ -1413,11 +1876,11 @@ msgstr ""
 msgid "The template could not be saved."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:190
+#: src/Application/Service/TemplateService.php:206
 msgid "The archive has no manifest.json at its root."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:195
+#: src/Application/Service/TemplateService.php:211
 msgid "manifest.json is not valid JSON."
 msgstr ""
 
@@ -1431,11 +1894,11 @@ msgstr ""
 msgid "Visuaro Product Designer is inactive:"
 msgstr ""
 
-#: src/Boot/Providers/AdminServiceProvider.php:79
+#: src/Boot/Providers/AdminServiceProvider.php:91
 msgid "Visuaro is active. Create a template from your product photos, then switch the designer on in a product's Designer tab."
 msgstr ""
 
-#: src/Boot/Providers/AdminServiceProvider.php:81
+#: src/Boot/Providers/AdminServiceProvider.php:93
 msgid "Open the getting started guide"
 msgstr ""
 
@@ -1449,7 +1912,8 @@ msgstr ""
 msgid "Print file generation failed: %s"
 msgstr ""
 
-#: src/Boot/Providers/SecurityServiceProvider.php:65
+#: src/Boot/Providers/SecurityServiceProvider.php:40
+#: src/Boot/Providers/SecurityServiceProvider.php:68
 msgid "Visuaro admin is restricted to allowlisted IP addresses."
 msgstr ""
 
@@ -1543,547 +2007,806 @@ msgstr ""
 msgid "Missing, jobs run synchronously"
 msgstr ""
 
+#: src/Domain/Preflight/PreflightEngine.php:47
+msgid "This view has no matching print area."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:74
+msgid "The design is empty. Add text, an image or a shape before continuing."
+msgstr ""
+
+#. translators: 1: number of colours used, 2: print method name, 3: colour limit
+#: src/Domain/Preflight/PreflightEngine.php:79
+#, php-format
+msgid "The design uses %1$d colors, the %2$s method allows %3$d."
+msgstr ""
+
+#. translators: 1: highest ink coverage in percent, 2: ink limit in percent
+#: src/Domain/Preflight/PreflightEngine.php:88
+#, php-format
+msgid "Total ink coverage reaches %1$s%%, above the %2$d%% limit. Very dark colors may bleed or dry slowly."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:148
+msgid "A layer has no size and will not print."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:152
+msgid "An object is completely outside the print area."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:156
+msgid "An object extends past the print area edge and will be cut off."
+msgstr ""
+
+#. translators: %s: safe margin in millimetres
+#: src/Domain/Preflight/PreflightEngine.php:159
+#, php-format
+msgid "An object is inside the %s mm safe margin and may be trimmed."
+msgstr ""
+
+#. translators: %s: minimum stroke width in points
+#: src/Domain/Preflight/PreflightEngine.php:181
+#, php-format
+msgid "A stroke is thinner than %s pt and may not print."
+msgstr ""
+
+#. translators: %s: print method name
+#: src/Domain/Preflight/PreflightEngine.php:194
+#, php-format
+msgid "Gradients cannot be reproduced with %s."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:204
+msgid "A text object is empty."
+msgstr ""
+
+#. translators: %s: minimum text size in points
+#: src/Domain/Preflight/PreflightEngine.php:213
+#, php-format
+msgid "Text below %s pt may be unreadable when printed."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:235
+msgid "An image file is missing. Re-upload it or remove the layer."
+msgstr ""
+
+#. translators: %s: print method name
+#: src/Domain/Preflight/PreflightEngine.php:240
+#, php-format
+msgid "%s needs vector artwork. Photos and PNG files cannot be used."
+msgstr ""
+
+#. translators: 1: effective DPI of the image, 2: minimum DPI
+#: src/Domain/Preflight/PreflightEngine.php:258
+#, php-format
+msgid "This image prints at %1$d DPI. At least %2$d DPI is needed for a sharp result."
+msgstr ""
+
+#: src/Domain/Preflight/PreflightEngine.php:269
+msgid "An image is stretched unevenly."
+msgstr ""
+
 #. translators: 1: number of objects, 2: limit
-#: src/Domain/Preflight/ProductRules.php:36
+#: src/Domain/Preflight/ProductRules.php:38
 #, php-format
 msgid "This view has %1$d objects; this product allows %2$d."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:82
+#. translators: %s: comma separated colour codes
+#: src/Domain/Preflight/ProductRules.php:126
+#, php-format
+msgid "This product only allows the colours of its palette. Change these colours: %s."
+msgstr ""
+
+#. translators: %s: comma separated font names
+#: src/Domain/Preflight/ProductRules.php:158
+#, php-format
+msgid "This product does not offer these fonts: %s. Choose one of its fonts."
+msgstr ""
+
+#: src/Domain/Preflight/ProductRules.php:315
+msgid "A part of this design that the store made required was removed. Start again from the ready-made design."
+msgstr ""
+
+#: src/Domain/Preflight/ProductRules.php:317
+msgid "A part of this design that the store fixed in place was moved or resized."
+msgstr ""
+
+#: src/Domain/Preflight/ProductRules.php:319
+msgid "The style of a text the store fixed was changed. Only its wording can change."
+msgstr ""
+
+#: src/Domain/Preflight/ProductRules.php:321
+msgid "A part of this design that the store fixed was changed."
+msgstr ""
+
+#: src/Domain/Preflight/ProductRules.php:323
+msgid "A text is longer than the store allows."
+msgstr ""
+
+#: src/Domain/Preflight/ProductRules.php:373
 msgid "This product does not allow text."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:84
+#: src/Domain/Preflight/ProductRules.php:375
 msgid "This product does not allow your own images."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:86
+#: src/Domain/Preflight/ProductRules.php:377
 msgid "This product does not allow shapes or drawings."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:88
+#: src/Domain/Preflight/ProductRules.php:379
 msgid "This product does not allow clipart or stickers."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:90
+#: src/Domain/Preflight/ProductRules.php:381
 msgid "This product does not allow QR codes or barcodes."
 msgstr ""
 
-#: src/Frontend/I18n.php:33
-#: templates/admin/product-tab.php:46
-msgid "Customize"
+#: src/Domain/Pricing/PricingEngine.php:27
+msgid "Customization"
 msgstr ""
 
-#: src/Frontend/I18n.php:34
-#: templates/admin/product-tab.php:74
+#: src/Domain/Pricing/PricingEngine.php:31
+#: src/Frontend/I18n.php:33
+#: templates/admin/product-tab.php:83
 msgid "Text"
 msgstr ""
 
-#: src/Frontend/I18n.php:35
-#: templates/admin/fonts.php:46
-msgid "Upload"
+#: src/Domain/Pricing/PricingEngine.php:32
+msgid "Images"
 msgstr ""
 
-#: src/Frontend/I18n.php:36
-#: templates/admin/product-tab.php:76
-msgid "Shapes"
+#: src/Domain/Pricing/PricingEngine.php:33
+msgid "Uploaded files"
+msgstr ""
+
+#: src/Domain/Pricing/PricingEngine.php:34
+msgid "Print area used"
 msgstr ""
 
 #: src/Frontend/I18n.php:37
-msgid "Clipart"
+msgid "Search clipart"
 msgstr ""
 
 #: src/Frontend/I18n.php:38
-msgid "QR code"
-msgstr ""
-
-#: src/Frontend/I18n.php:39
-msgid "Layers"
+msgid "Clipart categories"
 msgstr ""
 
 #: src/Frontend/I18n.php:40
-msgid "Undo"
+msgid "Other"
 msgstr ""
 
 #: src/Frontend/I18n.php:41
-msgid "Redo"
+msgid "No clipart matches your search."
 msgstr ""
 
 #: src/Frontend/I18n.php:42
-msgid "Zoom in"
+msgid "QR code"
 msgstr ""
 
 #: src/Frontend/I18n.php:43
-msgid "Zoom out"
+msgid "Layers"
 msgstr ""
 
 #: src/Frontend/I18n.php:44
-msgid "Fit to screen"
+msgid "Undo"
 msgstr ""
 
 #: src/Frontend/I18n.php:45
-msgid "Save"
+msgid "Redo"
+msgstr ""
+
+#: src/Frontend/I18n.php:46
+msgid "Zoom in"
 msgstr ""
 
 #: src/Frontend/I18n.php:47
-msgid "Saving"
+msgid "Zoom out"
 msgstr ""
 
 #: src/Frontend/I18n.php:48
-msgid "Unsaved changes"
+msgid "Fit to screen"
 msgstr ""
 
 #: src/Frontend/I18n.php:49
-msgid "Add to cart"
+msgid "Save"
 msgstr ""
 
 #: src/Frontend/I18n.php:50
-msgid "Update cart"
+msgid "Saved"
 msgstr ""
 
 #: src/Frontend/I18n.php:51
-msgid "Close"
+msgid "Saving"
 msgstr ""
 
 #: src/Frontend/I18n.php:52
-#: src/Frontend/StudioStrings.php:89
-#: templates/admin/templates.php:89
-msgid "Delete"
+msgid "Unsaved changes"
 msgstr ""
 
 #: src/Frontend/I18n.php:53
-#: src/Frontend/StudioStrings.php:91
-#: templates/admin/templates.php:88
-msgid "Duplicate"
+msgid "Add to cart"
 msgstr ""
 
 #: src/Frontend/I18n.php:54
-msgid "Bring forward"
+msgid "Update cart"
 msgstr ""
 
 #: src/Frontend/I18n.php:55
-msgid "Send backward"
+msgid "Close"
 msgstr ""
 
 #: src/Frontend/I18n.php:56
+#: src/Frontend/StudioStrings.php:89
+#: templates/admin/clipart.php:114
+#: templates/admin/templates.php:89
+#: templates/myaccount/saved-designs.php:39
+msgid "Delete"
+msgstr ""
+
+#: src/Frontend/I18n.php:58
+msgid "Bring forward"
+msgstr ""
+
+#: src/Frontend/I18n.php:59
+msgid "Send backward"
+msgstr ""
+
+#: src/Frontend/I18n.php:60
 #: src/Frontend/StudioStrings.php:99
 msgid "Lock"
 msgstr ""
 
-#: src/Frontend/I18n.php:57
+#: src/Frontend/I18n.php:61
 #: src/Frontend/StudioStrings.php:113
 msgid "Unlock"
 msgstr ""
 
-#: src/Frontend/I18n.php:58
+#: src/Frontend/I18n.php:62
 #: src/Frontend/StudioStrings.php:98
 msgid "Hide"
 msgstr ""
 
-#: src/Frontend/I18n.php:59
+#: src/Frontend/I18n.php:63
 #: src/Frontend/StudioStrings.php:109
 msgid "Show"
 msgstr ""
 
-#: src/Frontend/I18n.php:60
+#: src/Frontend/I18n.php:64
 msgid "Properties"
 msgstr ""
 
-#: src/Frontend/I18n.php:61
+#: src/Frontend/I18n.php:65
 #: src/Frontend/StudioStrings.php:95
 msgid "Font"
 msgstr ""
 
-#: src/Frontend/I18n.php:62
+#: src/Frontend/I18n.php:66
 #: src/Frontend/StudioStrings.php:193
+#: src/Privacy/PrivacyHandlers.php:128
 msgid "Size"
 msgstr ""
 
-#: src/Frontend/I18n.php:63
+#: src/Frontend/I18n.php:67
 msgid "Color"
 msgstr ""
 
-#: src/Frontend/I18n.php:64
+#: src/Frontend/I18n.php:68
 #: src/Frontend/StudioStrings.php:93
 msgid "Fill"
 msgstr ""
 
-#: src/Frontend/I18n.php:65
+#: src/Frontend/I18n.php:69
+#: src/Frontend/I18n.php:170
 msgid "Outline"
 msgstr ""
 
-#: src/Frontend/I18n.php:66
+#: src/Frontend/I18n.php:70
 #: src/Frontend/StudioStrings.php:102
 msgid "Opacity"
 msgstr ""
 
-#: src/Frontend/I18n.php:67
-msgid "Rotation"
-msgstr ""
-
-#: src/Frontend/I18n.php:68
+#: src/Frontend/I18n.php:72
 #: src/Frontend/StudioStrings.php:82
 #: src/Frontend/StudioStrings.php:125
 msgid "Align"
 msgstr ""
 
-#: src/Frontend/I18n.php:69
-msgid "Curve"
-msgstr ""
-
-#: src/Frontend/I18n.php:70
+#: src/Frontend/I18n.php:74
 msgid "Letter spacing"
 msgstr ""
 
-#: src/Frontend/I18n.php:71
+#: src/Frontend/I18n.php:75
 msgid "Line height"
 msgstr ""
 
-#: src/Frontend/I18n.php:72
+#: src/Frontend/I18n.php:76
+#: src/Frontend/I18n.php:169
 msgid "Bold"
 msgstr ""
 
-#: src/Frontend/I18n.php:73
+#: src/Frontend/I18n.php:77
 #: templates/admin/fonts.php:44
 msgid "Italic"
 msgstr ""
 
-#: src/Frontend/I18n.php:74
+#: src/Frontend/I18n.php:78
 msgid "Underline"
 msgstr ""
 
-#: src/Frontend/I18n.php:75
+#: src/Frontend/I18n.php:79
 msgid "Uppercase"
 msgstr ""
 
-#: src/Frontend/I18n.php:76
+#: src/Frontend/I18n.php:80
 msgid "Flip horizontal"
 msgstr ""
 
-#: src/Frontend/I18n.php:77
+#: src/Frontend/I18n.php:81
 msgid "Flip vertical"
 msgstr ""
 
-#: src/Frontend/I18n.php:78
+#: src/Frontend/I18n.php:82
 msgid "Center horizontally"
 msgstr ""
 
-#: src/Frontend/I18n.php:79
+#: src/Frontend/I18n.php:83
 msgid "Center vertically"
 msgstr ""
 
-#: src/Frontend/I18n.php:80
+#: src/Frontend/I18n.php:84
 msgid "Fit to print area"
 msgstr ""
 
-#: src/Frontend/I18n.php:82
+#: src/Frontend/I18n.php:86
 msgid "Ready to print"
 msgstr ""
 
-#: src/Frontend/I18n.php:83
+#: src/Frontend/I18n.php:87
 msgid "Issues found"
 msgstr ""
 
-#: src/Frontend/I18n.php:84
+#: src/Frontend/I18n.php:88
 msgid "Fix"
 msgstr ""
 
-#: src/Frontend/I18n.php:85
+#: src/Frontend/I18n.php:89
 msgid "Price"
 msgstr ""
 
-#: src/Frontend/I18n.php:86
+#: src/Frontend/I18n.php:90
 msgid "Drop an image here or click to upload"
 msgstr ""
 
-#: src/Frontend/I18n.php:87
+#: src/Frontend/I18n.php:91
 msgid "Uploading"
 msgstr ""
 
-#: src/Frontend/I18n.php:88
+#: src/Frontend/I18n.php:92
 msgid "Upload failed"
 msgstr ""
 
-#: src/Frontend/I18n.php:89
+#: src/Frontend/I18n.php:93
 msgid "Your text here"
 msgstr ""
 
-#: src/Frontend/I18n.php:90
+#: src/Frontend/I18n.php:94
 msgid "URL or text"
 msgstr ""
 
-#: src/Frontend/I18n.php:92
+#: src/Frontend/I18n.php:96
 msgid "Product color"
 msgstr ""
 
-#: src/Frontend/I18n.php:94
+#: src/Frontend/I18n.php:98
 msgid "Sharp print quality"
 msgstr ""
 
-#: src/Frontend/I18n.php:95
+#: src/Frontend/I18n.php:99
 msgid "May look soft when printed"
 msgstr ""
 
-#: src/Frontend/I18n.php:96
+#: src/Frontend/I18n.php:100
 msgid "Too low for a good print"
 msgstr ""
 
-#: src/Frontend/I18n.php:97
+#: src/Frontend/I18n.php:101
 msgid "Loading designer"
 msgstr ""
 
-#: src/Frontend/I18n.php:98
+#: src/Frontend/I18n.php:102
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: src/Frontend/I18n.php:99
+#: src/Frontend/I18n.php:103
 msgid "Log in to save your design for later."
 msgstr ""
 
-#: src/Frontend/I18n.php:100
+#: src/Frontend/I18n.php:104
 msgid "Start by adding text, an image or a shape."
 msgstr ""
 
-#: src/Frontend/I18n.php:101
+#: src/Frontend/I18n.php:105
 msgid "Fix the print check issues before adding to cart."
 msgstr ""
 
-#: src/Frontend/I18n.php:102
+#: src/Frontend/I18n.php:106
 msgid "This product does not allow that."
 msgstr ""
 
-#: src/Frontend/I18n.php:103
+#: src/Frontend/I18n.php:107
 msgid "This design has reached the object limit for this product."
 msgstr ""
 
-#: src/Frontend/I18n.php:104
-msgid "Tip: press Ctrl+K for the command palette."
-msgstr ""
-
-#: src/Frontend/I18n.php:105
+#: src/Frontend/I18n.php:108
 msgid "Command palette"
 msgstr ""
 
-#: src/Frontend/I18n.php:106
+#: src/Frontend/I18n.php:109
 msgid "Search actions"
 msgstr ""
 
-#: src/Frontend/I18n.php:107
+#: src/Frontend/I18n.php:110
 msgid "More"
 msgstr ""
 
-#: src/Frontend/I18n.php:108
+#: src/Frontend/I18n.php:111
 msgid "Design canvas. Use arrow keys to move the selected object."
 msgstr ""
 
-#: src/Frontend/I18n.php:109
+#: src/Frontend/I18n.php:112
 msgid "selected"
 msgstr ""
 
-#: src/Frontend/I18n.php:111
+#: src/Frontend/I18n.php:114
 msgid "Palette"
 msgstr ""
 
-#: src/Frontend/I18n.php:112
+#: src/Frontend/I18n.php:115
+#: src/Frontend/I18n.php:174
 msgid "Gradient"
 msgstr ""
 
-#: src/Frontend/I18n.php:113
+#: src/Frontend/I18n.php:116
 msgid "Linear"
 msgstr ""
 
-#: src/Frontend/I18n.php:114
+#: src/Frontend/I18n.php:117
 msgid "Radial"
 msgstr ""
 
-#: src/Frontend/I18n.php:115
+#: src/Frontend/I18n.php:118
 msgid "Angle"
 msgstr ""
 
-#: src/Frontend/I18n.php:116
+#: src/Frontend/I18n.php:119
 msgid "Add colour"
 msgstr ""
 
-#: src/Frontend/I18n.php:118
+#: src/Frontend/I18n.php:121
+#: src/Frontend/I18n.php:171
 msgid "Shadow"
 msgstr ""
 
-#: src/Frontend/I18n.php:119
+#: src/Frontend/I18n.php:122
 msgid "Glow"
 msgstr ""
 
-#: src/Frontend/I18n.php:120
+#: src/Frontend/I18n.php:123
 msgid "Lift"
 msgstr ""
 
-#: src/Frontend/I18n.php:121
+#: src/Frontend/I18n.php:124
 msgid "Blur"
 msgstr ""
 
-#: src/Frontend/I18n.php:122
+#: src/Frontend/I18n.php:125
 msgid "Offset"
 msgstr ""
 
-#: src/Frontend/I18n.php:123
+#: src/Frontend/I18n.php:126
 #: src/Frontend/StudioStrings.php:85
 msgid "Blend mode"
 msgstr ""
 
-#: src/Frontend/I18n.php:124
+#: src/Frontend/I18n.php:127
 #: src/Frontend/StudioStrings.php:88
 msgid "Crop"
 msgstr ""
 
-#: src/Frontend/I18n.php:125
+#: src/Frontend/I18n.php:128
 msgid "Left"
 msgstr ""
 
-#: src/Frontend/I18n.php:126
+#: src/Frontend/I18n.php:129
 msgid "Right"
 msgstr ""
 
-#: src/Frontend/I18n.php:127
+#: src/Frontend/I18n.php:130
 msgid "Top"
 msgstr ""
 
-#: src/Frontend/I18n.php:128
+#: src/Frontend/I18n.php:131
 msgid "Bottom"
 msgstr ""
 
-#: src/Frontend/I18n.php:129
+#: src/Frontend/I18n.php:132
 msgid "Reset"
 msgstr ""
 
-#: src/Frontend/I18n.php:130
+#: src/Frontend/I18n.php:133
 msgid "Shape mask"
 msgstr ""
 
-#: src/Frontend/I18n.php:131
-msgid "Rounded corners"
-msgstr ""
-
-#: src/Frontend/I18n.php:132
+#: src/Frontend/I18n.php:135
 msgid "Border"
 msgstr ""
 
-#: src/Frontend/I18n.php:133
+#: src/Frontend/I18n.php:136
 msgid "Adjustments"
 msgstr ""
 
-#: src/Frontend/I18n.php:134
+#: src/Frontend/I18n.php:137
 msgid "Brightness"
 msgstr ""
 
-#: src/Frontend/I18n.php:135
+#: src/Frontend/I18n.php:138
 msgid "Contrast"
 msgstr ""
 
-#: src/Frontend/I18n.php:136
+#: src/Frontend/I18n.php:139
 msgid "Saturation"
 msgstr ""
 
-#: src/Frontend/I18n.php:137
+#: src/Frontend/I18n.php:140
 msgid "Hue"
 msgstr ""
 
-#: src/Frontend/I18n.php:138
+#: src/Frontend/I18n.php:141
 msgid "Black and white"
 msgstr ""
 
-#: src/Frontend/I18n.php:139
+#: src/Frontend/I18n.php:142
 msgid "Sepia"
 msgstr ""
 
-#: src/Frontend/I18n.php:140
+#: src/Frontend/I18n.php:143
 msgid "Invert"
 msgstr ""
 
-#: src/Frontend/I18n.php:141
+#: src/Frontend/I18n.php:144
 msgid "Tint"
 msgstr ""
 
-#: src/Frontend/I18n.php:142
+#: src/Frontend/I18n.php:145
 msgid "Keep proportions"
 msgstr ""
 
-#: src/Frontend/I18n.php:143
+#: src/Frontend/I18n.php:146
 msgid "Position"
 msgstr ""
 
-#: src/Frontend/I18n.php:144
+#: src/Frontend/I18n.php:147
 msgid "Align left"
 msgstr ""
 
-#: src/Frontend/I18n.php:145
+#: src/Frontend/I18n.php:148
 msgid "Align right"
 msgstr ""
 
-#: src/Frontend/I18n.php:146
+#: src/Frontend/I18n.php:149
 msgid "Align top"
 msgstr ""
 
-#: src/Frontend/I18n.php:147
+#: src/Frontend/I18n.php:150
 msgid "Align bottom"
 msgstr ""
 
-#: src/Frontend/I18n.php:148
+#: src/Frontend/I18n.php:151
 msgid "Spread horizontally"
 msgstr ""
 
-#: src/Frontend/I18n.php:149
+#: src/Frontend/I18n.php:152
 msgid "Spread vertically"
 msgstr ""
 
-#: src/Frontend/I18n.php:150
+#: src/Frontend/I18n.php:153
 msgid "Align selected layers"
 msgstr ""
 
-#: src/Frontend/I18n.php:151
+#: src/Frontend/I18n.php:154
 msgid "Align to print area"
 msgstr ""
 
-#: src/Frontend/I18n.php:152
+#: src/Frontend/I18n.php:155
 msgid "Stickers"
 msgstr ""
 
-#: src/Frontend/I18n.php:153
+#: src/Frontend/I18n.php:156
 msgid "Text styles"
 msgstr ""
 
-#: src/Frontend/I18n.php:154
+#: src/Frontend/I18n.php:157
 msgid "Smileys"
 msgstr ""
 
-#: src/Frontend/I18n.php:155
+#: src/Frontend/I18n.php:158
 msgid "Hearts and sparkle"
 msgstr ""
 
-#: src/Frontend/I18n.php:156
-msgid "Nature"
-msgstr ""
-
-#: src/Frontend/I18n.php:157
+#: src/Frontend/I18n.php:160
 msgid "Animals"
 msgstr ""
 
-#: src/Frontend/I18n.php:158
+#: src/Frontend/I18n.php:161
 msgid "Food and drink"
 msgstr ""
 
-#: src/Frontend/I18n.php:159
+#: src/Frontend/I18n.php:162
 msgid "Fun"
 msgstr ""
 
-#: src/Frontend/I18n.php:160
+#: src/Frontend/I18n.php:163
 msgid "Stickers are vector artwork, so they print sharp at any size."
 msgstr ""
 
-#: src/Frontend/I18n.php:161
+#: src/Frontend/I18n.php:164
 msgid "Toggle grid (5 mm) and snapping"
 msgstr ""
 
-#: src/Frontend/I18n.php:162
+#: src/Frontend/I18n.php:165
 msgid "Powered by Visuaro"
+msgstr ""
+
+#: src/Frontend/I18n.php:166
+msgid "Heading"
+msgstr ""
+
+#: src/Frontend/I18n.php:167
+msgid "Subtitle"
+msgstr ""
+
+#: src/Frontend/I18n.php:168
+msgid "Body"
+msgstr ""
+
+#: src/Frontend/I18n.php:172
+msgid "Neon"
+msgstr ""
+
+#: src/Frontend/I18n.php:173
+msgid "Retro"
+msgstr ""
+
+#: src/Frontend/I18n.php:175
+msgid "Curved"
+msgstr ""
+
+#: src/Frontend/I18n.php:176
+msgid "Spaced"
+msgstr ""
+
+#: src/Frontend/I18n.php:177
+msgid "Circle"
+msgstr ""
+
+#: src/Frontend/I18n.php:178
+msgid "Badge"
+msgstr ""
+
+#: src/Frontend/I18n.php:179
+msgid "Speech bubble"
+msgstr ""
+
+#: src/Frontend/I18n.php:180
+msgid "Ribbon"
+msgstr ""
+
+#: src/Frontend/I18n.php:181
+msgid "Cross"
+msgstr ""
+
+#: src/Frontend/I18n.php:182
+msgid "Diamond"
+msgstr ""
+
+#: src/Frontend/I18n.php:183
+msgid "Hexagon"
+msgstr ""
+
+#: src/Frontend/I18n.php:184
+msgid "Lightning"
+msgstr ""
+
+#: src/Frontend/I18n.php:185
+msgid "Moon"
+msgstr ""
+
+#: src/Frontend/I18n.php:186
+msgid "Check mark"
+msgstr ""
+
+#: src/Frontend/I18n.php:187
+msgid "Paw"
+msgstr ""
+
+#: src/Frontend/I18n.php:188
+msgid "Barcode (Code 128)"
+msgstr ""
+
+#: src/Frontend/I18n.php:189
+msgid "Barcode data"
+msgstr ""
+
+#: src/Frontend/I18n.php:190
+msgid "Barcode type"
+msgstr ""
+
+#: src/Frontend/I18n.php:191
+msgid "This data does not fit the chosen barcode type, so a Code 128 barcode is printed instead."
+msgstr ""
+
+#: src/Frontend/I18n.php:192
+msgid "Fixed by the store"
+msgstr ""
+
+#: src/Frontend/I18n.php:193
+msgid "The store made this part of the design required, so it cannot be removed."
+msgstr ""
+
+#: src/Frontend/I18n.php:194
+msgid "The store fixed the position and size of this part of the design."
+msgstr ""
+
+#: src/Frontend/I18n.php:195
+msgid "The store fixed the style of this text. You can change the wording."
+msgstr ""
+
+#: src/Frontend/I18n.php:196
+msgid "The store fixed this part of the design."
+msgstr ""
+
+#: src/Frontend/I18n.php:197
+msgid "This text cannot be longer."
+msgstr ""
+
+#: src/Frontend/I18n.php:198
+msgid "This product only allows the colours of its palette."
+msgstr ""
+
+#: src/Frontend/I18n.php:199
+msgid "This product does not offer that font."
+msgstr ""
+
+#: src/Frontend/I18n.php:200
+msgid "Product colours"
+msgstr ""
+
+#: src/Frontend/I18n.php:201
+msgid "Error correction"
+msgstr ""
+
+#: src/Frontend/I18n.php:204
+msgid "Inner radius"
+msgstr ""
+
+#: src/Frontend/I18n.php:205
+msgid "B&W"
+msgstr ""
+
+#: src/Frontend/I18n.php:206
+msgid "Vintage"
+msgstr ""
+
+#: src/Frontend/I18n.php:207
+msgid "Pop"
+msgstr ""
+
+#: src/Frontend/I18n.php:208
+msgid "Soft"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:24
@@ -2251,11 +2974,6 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:66
-#: templates/admin/product-tab.php:55
-msgid "Height"
-msgstr ""
-
 #: src/Frontend/StudioStrings.php:67
 msgid "Hex"
 msgstr ""
@@ -2323,10 +3041,6 @@ msgstr ""
 
 #: src/Frontend/StudioStrings.php:84
 msgid "Background"
-msgstr ""
-
-#: src/Frontend/StudioStrings.php:86
-msgid "Colour"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:87
@@ -2467,6 +3181,7 @@ msgid "Object"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:133
+#: templates/admin/clipart.php:178
 #: templates/admin/production-queue.php:55
 msgid "Select"
 msgstr ""
@@ -2482,7 +3197,7 @@ msgstr ""
 #: src/Frontend/StudioStrings.php:136
 #: src/Frontend/StudioStrings.php:241
 #: templates/admin/dashboard.php:46
-#: templates/admin/status.php:53
+#: templates/admin/status.php:55
 msgid "Type"
 msgstr ""
 
@@ -2511,6 +3226,7 @@ msgid "No layers yet. Add text, an image or a shape."
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:144
+#: templates/admin/clipart.php:72
 msgid "None"
 msgstr ""
 
@@ -2623,6 +3339,7 @@ msgid "Search fonts"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:176
+#: templates/admin/clipart.php:159
 #: templates/admin/production-queue.php:43
 msgid "Select all"
 msgstr ""
@@ -2651,24 +3368,12 @@ msgstr ""
 msgid "Arrow"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:183
-msgid "Ellipse"
-msgstr ""
-
 #: src/Frontend/StudioStrings.php:184
 msgid "Heart"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:185
 msgid "Line"
-msgstr ""
-
-#: src/Frontend/StudioStrings.php:186
-msgid "Polygon"
-msgstr ""
-
-#: src/Frontend/StudioStrings.php:187
-msgid "Rectangle"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:188
@@ -2865,7 +3570,7 @@ msgid "Zoom"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:243
-#: templates/admin/status.php:36
+#: templates/admin/status.php:38
 msgid "Tools"
 msgstr ""
 
@@ -2876,11 +3581,6 @@ msgstr ""
 
 #: src/Frontend/StudioStrings.php:246
 msgid "Uploads"
-msgstr ""
-
-#: src/Frontend/StudioStrings.php:247
-#: templates/admin/product-tab.php:54
-msgid "Width"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:249
@@ -2918,35 +3618,40 @@ msgstr ""
 msgid "Designer"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:86
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:87
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:248
-#: src/Integrations/WooCommerce/Order/OrderIntegration.php:221
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:93
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:94
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:389
+#: src/Integrations/WooCommerce/Order/OrderIntegration.php:274
 #: templates/editor/mount.php:32
 msgid "Your design"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:103
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:199
 msgid "Please customize this product before adding it to the cart."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:110
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:206
 msgid "The design could not be found. Please open the designer and try again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:114
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:210
 msgid "The design changed since it was last saved. Please save it again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:136
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:232
 msgid "The design has problems that must be fixed before ordering. Open the designer to review them."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:233
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:355
+msgid "A designed item was removed from your cart because its design is no longer available. Please open the designer and add it again."
+msgstr ""
+
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:374
+#: src/Integrations/WooCommerce/Order/OrderIntegration.php:209
 msgid "(one time)"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:269
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:410
 msgid "Edit design"
 msgstr ""
 
@@ -2977,39 +3682,102 @@ msgid "Comma separated. Defaults to %s."
 msgstr ""
 
 #: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:30
-#: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:65
-#: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:69
-#: src/Privacy/PrivacyHandlers.php:71
+#: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:96
+#: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:100
+#: src/Privacy/PrivacyHandlers.php:104
 msgid "Saved designs"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Order/OrderIntegration.php:154
-#: src/Privacy/PrivacyHandlers.php:75
+#: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:53
+msgid "The design was deleted."
+msgstr ""
+
+#: src/Integrations/WooCommerce/MyAccount/SavedDesignsEndpoint.php:56
+msgid "A copy of the design was saved."
+msgstr ""
+
+#: src/Integrations/WooCommerce/Order/OrderIntegration.php:172
+#: src/Privacy/PrivacyHandlers.php:107
 msgid "Design ID"
 msgstr ""
 
-#: src/Privacy/PrivacyHandlers.php:43
-#: src/Privacy/PrivacyHandlers.php:55
+#: src/Privacy/PrivacyHandlers.php:67
+#: src/Privacy/PrivacyHandlers.php:79
 msgid "Visuaro saved designs"
 msgstr ""
 
-#: src/Privacy/PrivacyHandlers.php:79
-msgid "Name"
-msgstr ""
-
-#: src/Privacy/PrivacyHandlers.php:87
+#: src/Privacy/PrivacyHandlers.php:110
 #: templates/admin/dashboard.php:46
 #: templates/admin/production-queue.php:43
-#: templates/admin/status.php:53
+#: templates/admin/status.php:55
 msgid "Status"
 msgstr ""
 
-#: src/Privacy/PrivacyHandlers.php:91
+#: src/Privacy/PrivacyHandlers.php:110
+msgid "deleted"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:111
+#: templates/admin/dashboard.php:46
+#: templates/admin/status.php:55
+msgid "Created"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:112
 msgid "Last updated"
 msgstr ""
 
-#: src/Privacy/PrivacyHandlers.php:116
+#: src/Privacy/PrivacyHandlers.php:122
+msgid "Uploaded and generated images"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:125
+msgid "Image ID"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:126
+msgid "File name"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:127
+msgid "Source"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:127
+msgid "AI tool"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:129
+msgid "Uploaded"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:138
+msgid "Designer activity log"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:141
+#: templates/admin/status.php:64
+msgid "Action"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:142
+msgid "IP address"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:143
+msgid "Browser"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:144
+msgid "Date"
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:179
 msgid "Designs attached to orders were kept for order fulfilment records."
+msgstr ""
+
+#: src/Privacy/PrivacyHandlers.php:220
+msgid "Images used by ordered designs were kept for order fulfilment records."
 msgstr ""
 
 #: src/Rest/AbstractController.php:65
@@ -3033,26 +3801,23 @@ msgstr ""
 msgid "Job not found."
 msgstr ""
 
-#: src/Rest/Controllers/AssetController.php:81
+#: src/Rest/Controllers/AssetController.php:79
+#: src/Rest/Controllers/AssetController.php:90
 msgid "No file was uploaded."
 msgstr ""
 
-#: src/Rest/Controllers/AssetController.php:103
-msgid "Asset not found."
-msgstr ""
-
-#: src/Rest/Controllers/ConfigController.php:43
+#: src/Rest/Controllers/ConfigController.php:42
 msgid "Product not found."
 msgstr ""
 
-#: src/Rest/Controllers/ConfigController.php:49
-#: src/Rest/Controllers/DesignController.php:135
-#: src/Rest/Controllers/QuoteController.php:113
+#: src/Rest/Controllers/ConfigController.php:48
+#: src/Rest/Controllers/DesignController.php:168
+#: src/Rest/Controllers/QuoteController.php:117
 msgid "This product cannot be customized."
 msgstr ""
 
-#: src/Rest/Controllers/DesignController.php:128
-#: src/Rest/Controllers/QuoteController.php:108
+#: src/Rest/Controllers/DesignController.php:161
+#: src/Rest/Controllers/QuoteController.php:112
 msgid "The design document is missing."
 msgstr ""
 
@@ -3068,24 +3833,191 @@ msgstr ""
 msgid "Invalid print area list."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:70
+#: src/Security/Validator/UploadValidator.php:72
 msgid "The file is larger than the server allows (upload_max_filesize and post_max_size in PHP settings)."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:73
+#: src/Security/Validator/UploadValidator.php:75
 msgid "No file was chosen."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:76
+#: src/Security/Validator/UploadValidator.php:78
 msgid "The upload was interrupted. Please try again."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:80
+#: src/Security/Validator/UploadValidator.php:82
 msgid "The server could not store the upload (missing or read only temporary folder)."
 msgstr ""
 
-#: src/Security/Validator/UploadValidator.php:83
+#: src/Security/Validator/UploadValidator.php:85
 msgid "The upload failed. Please try again."
+msgstr ""
+
+#: templates/admin/clipart.php:32
+msgid "Artwork shoppers can add from the Clipart panel of the designer, grouped by category with a search box. Products whose Designer tab turns off \"Clipart library\" do not show it."
+msgstr ""
+
+#: templates/admin/clipart.php:35
+msgid "Starter clipart"
+msgstr ""
+
+#. translators: %d: number of starter clipart items
+#: templates/admin/clipart.php:41
+#, php-format
+msgid "The bundled pack has %d original vector shapes and icons (stars, badges, banners, arrows, sports balls, nature). Installing adds the ones missing from your library."
+msgstr ""
+
+#: templates/admin/clipart.php:44
+msgid "Also bring back starter items I removed"
+msgstr ""
+
+#: templates/admin/clipart.php:45
+msgid "Install starter clipart"
+msgstr ""
+
+#: templates/admin/clipart.php:52
+msgid "Upload clipart"
+msgstr ""
+
+#. translators: 1: maximum size per file in MB, 2: number of files per upload
+#: templates/admin/clipart.php:56
+#, php-format
+msgid "PNG, JPG, WebP or SVG, up to %1$d MB each. Choose as many files as you like: they upload one by one (without JavaScript, up to %2$d per upload). Every file is checked by its content, SVG files are cleaned of scripts and links, and metadata is removed."
+msgstr ""
+
+#. translators: 1: file number, 2: number of files
+#: templates/admin/clipart.php:61
+#, php-format
+msgid "Uploading %1$d of %2$d..."
+msgstr ""
+
+#. translators: 1: files added, 2: files that failed
+#: templates/admin/clipart.php:63
+#, php-format
+msgid "%1$d added, %2$d failed."
+msgstr ""
+
+#: templates/admin/clipart.php:69
+msgid "File too large"
+msgstr ""
+
+#: templates/admin/clipart.php:72
+#: templates/admin/clipart.php:165
+#: templates/admin/clipart.php:183
+#: templates/admin/templates.php:48
+msgid "Category"
+msgstr ""
+
+#: templates/admin/clipart.php:73
+#: templates/admin/clipart.php:166
+msgid "or a new category"
+msgstr ""
+
+#: templates/admin/clipart.php:81
+msgid "Categories"
+msgstr ""
+
+#: templates/admin/clipart.php:84
+#: templates/admin/clipart.php:121
+msgid "Save categories"
+msgstr ""
+
+#: templates/admin/clipart.php:86
+msgid "Items"
+msgstr ""
+
+#: templates/admin/clipart.php:98
+msgid "No categories yet. Add one below or while uploading."
+msgstr ""
+
+#: templates/admin/clipart.php:102
+msgid "Category name"
+msgstr ""
+
+#: templates/admin/clipart.php:114
+msgid "Delete this category? Its clipart stays in the library without a category."
+msgstr ""
+
+#: templates/admin/clipart.php:120
+msgid "New category name"
+msgstr ""
+
+#: templates/admin/clipart.php:128
+msgid "Filter by category"
+msgstr ""
+
+#. translators: %d: number of clipart items
+#: templates/admin/clipart.php:132
+#, php-format
+msgid "All categories (%d)"
+msgstr ""
+
+#. translators: %d: number of clipart items
+#: templates/admin/clipart.php:141
+#, php-format
+msgid "Uncategorised (%d)"
+msgstr ""
+
+#: templates/admin/clipart.php:145
+msgid "Search by name"
+msgstr ""
+
+#: templates/admin/clipart.php:146
+msgid "Filter"
+msgstr ""
+
+#: templates/admin/clipart.php:148
+msgid "Show all"
+msgstr ""
+
+#: templates/admin/clipart.php:153
+msgid "No clipart yet. Upload your own artwork or install the starter clipart."
+msgstr ""
+
+#: templates/admin/clipart.php:153
+msgid "No clipart matches this filter."
+msgstr ""
+
+#: templates/admin/clipart.php:157
+#: templates/admin/clipart.php:206
+msgid "Save changes"
+msgstr ""
+
+#: templates/admin/clipart.php:160
+msgid "Bulk action"
+msgstr ""
+
+#: templates/admin/clipart.php:161
+msgid "Bulk actions"
+msgstr ""
+
+#: templates/admin/clipart.php:162
+msgid "Move to category"
+msgstr ""
+
+#: templates/admin/clipart.php:163
+msgid "Remove from library"
+msgstr ""
+
+#: templates/admin/clipart.php:165
+#: templates/admin/clipart.php:183
+msgid "No category"
+msgstr ""
+
+#: templates/admin/clipart.php:167
+msgid "Apply this action to the selected clipart?"
+msgstr ""
+
+#: templates/admin/clipart.php:167
+msgid "Apply"
+msgstr ""
+
+#: templates/admin/clipart.php:196
+msgid "starter pack"
+msgstr ""
+
+#: templates/admin/clipart.php:201
+msgid "Remove this clipart from the library? Designs that already use it keep it."
 msgstr ""
 
 #: templates/admin/dashboard.php:16
@@ -3164,13 +4096,8 @@ msgid "%d jobs failed. Review them under Status and tools."
 msgstr ""
 
 #: templates/admin/dashboard.php:46
-#: templates/admin/status.php:53
+#: templates/admin/status.php:55
 msgid "Attempts"
-msgstr ""
-
-#: templates/admin/dashboard.php:46
-#: templates/admin/status.php:53
-msgid "Created"
 msgstr ""
 
 #: templates/admin/dashboard.php:49
@@ -3282,63 +4209,77 @@ msgstr ""
 msgid "Regenerate print files"
 msgstr ""
 
-#: templates/admin/product-tab.php:24
+#: templates/admin/product-tab.php:20
+msgid "Learn more about the Designer tab"
+msgstr ""
+
+#: templates/admin/product-tab.php:25
 msgid "Show the Customize button on this product."
 msgstr ""
 
-#: templates/admin/product-tab.php:29
+#: templates/admin/product-tab.php:30
 msgid "None (blank print area below)"
 msgstr ""
 
-#: templates/admin/product-tab.php:34
+#: templates/admin/product-tab.php:35
 msgid "Templates define the product image, views and print areas. Manage them under Visuaro, Templates."
 msgstr ""
 
-#: templates/admin/product-tab.php:50
+#. translators: %s: print method name
+#: templates/admin/product-tab.php:44
+#, php-format
+msgid "Store default (%s)"
+msgstr ""
+
+#: templates/admin/product-tab.php:54
+msgid "Customize"
+msgstr ""
+
+#: templates/admin/product-tab.php:58
 msgid "Blank print area (used when no template is selected)"
 msgstr ""
 
-#: templates/admin/product-tab.php:52
+#: templates/admin/product-tab.php:60
 msgid "Size (mm)"
 msgstr ""
 
-#: templates/admin/product-tab.php:59
+#: templates/admin/product-tab.php:67
 msgid "Bleed / safe (mm)"
 msgstr ""
 
-#: templates/admin/product-tab.php:75
+#: templates/admin/product-tab.php:76
+msgid "Leave empty to use the store default (Settings, Print output)."
+msgstr ""
+
+#: templates/admin/product-tab.php:84
 msgid "Image uploads"
 msgstr ""
 
-#: templates/admin/product-tab.php:77
-msgid "Clipart library"
-msgstr ""
-
-#: templates/admin/product-tab.php:78
+#: templates/admin/product-tab.php:87
 msgid "QR codes and barcodes"
 msgstr ""
 
-#: templates/admin/product-tab.php:79
+#: templates/admin/product-tab.php:88
 msgid "Require a design before adding to cart"
 msgstr ""
 
-#: templates/admin/product-tab.php:103
+#: templates/admin/product-tab.php:112
 msgid "Pricing overrides (leave blank to use global settings)"
 msgstr ""
 
-#: templates/admin/product-tab.php:106
+#: templates/admin/product-tab.php:115
 msgid "Customization fee"
 msgstr ""
 
-#: templates/admin/product-tab.php:107
+#: templates/admin/product-tab.php:116
 msgid "Per print area used"
 msgstr ""
 
-#: templates/admin/product-tab.php:108
+#: templates/admin/product-tab.php:117
 msgid "Per text object"
 msgstr ""
 
-#: templates/admin/product-tab.php:111
+#: templates/admin/product-tab.php:120
 msgid "Per square cm covered"
 msgstr ""
 
@@ -3366,6 +4307,12 @@ msgstr ""
 msgid "Not generated yet."
 msgstr ""
 
+#. translators: %d: stitch count
+#: templates/admin/production-queue.php:92
+#, php-format
+msgid "%d stitches"
+msgstr ""
+
 #: templates/admin/production-queue.php:103
 msgid "Generate"
 msgstr ""
@@ -3374,15 +4321,16 @@ msgstr ""
 msgid "Regenerate"
 msgstr ""
 
-#: templates/admin/settings.php:76
+#: templates/admin/settings.php:78
 msgid "Stored. Type a new value to replace it."
 msgstr ""
 
-#: templates/admin/settings.php:98
+#: templates/admin/settings.php:100
+#: templates/admin/templates.php:33
 msgid "Learn more"
 msgstr ""
 
-#: templates/admin/settings.php:107
+#: templates/admin/settings.php:109
 msgid "Save settings"
 msgstr ""
 
@@ -3406,66 +4354,74 @@ msgstr ""
 msgid "Missing: run npm install and npm run build"
 msgstr ""
 
-#: templates/admin/status.php:30
-msgid "Queue backend"
+#: templates/admin/status.php:31
+msgid "Saved keys and credentials"
 msgstr ""
 
 #: templates/admin/status.php:31
+msgid "Readable"
+msgstr ""
+
+#: templates/admin/status.php:31
+msgid "Not readable: the WordPress salts changed. Enter your API keys and credentials again, and define VISUARO_ENCRYPTION_KEY in wp-config.php to avoid this in future."
+msgstr ""
+
+#: templates/admin/status.php:32
+msgid "Queue backend"
+msgstr ""
+
+#: templates/admin/status.php:33
 msgid "Plugin version"
 msgstr ""
 
-#: templates/admin/status.php:39
+#: templates/admin/status.php:41
 msgid "Install bundled mockup library"
 msgstr ""
 
-#: templates/admin/status.php:40
+#: templates/admin/status.php:42
 msgid "Run database migrations"
 msgstr ""
 
-#: templates/admin/status.php:41
+#: templates/admin/status.php:43
 msgid "Flush Visuaro cache"
 msgstr ""
 
 #. translators: %d: count
-#: templates/admin/status.php:42
+#: templates/admin/status.php:44
 #, php-format
 msgid "Retry failed jobs (%d)"
 msgstr ""
 
 #. translators: %d: count
-#: templates/admin/status.php:43
+#: templates/admin/status.php:45
 msgid "Rotate signing secret"
 msgstr ""
 
-#: templates/admin/status.php:48
+#: templates/admin/status.php:50
 msgid "WP-CLI: wp visuaro doctor | migrate | cache flush | template install | render <design-uuid> | purge"
 msgstr ""
 
-#: templates/admin/status.php:52
+#: templates/admin/status.php:54
 msgid "Recent jobs"
 msgstr ""
 
-#: templates/admin/status.php:53
+#: templates/admin/status.php:55
 msgid "Error"
 msgstr ""
 
-#: templates/admin/status.php:62
+#: templates/admin/status.php:64
 msgid "When"
 msgstr ""
 
-#: templates/admin/status.php:62
+#: templates/admin/status.php:64
 msgid "Who"
 msgstr ""
 
-#: templates/admin/status.php:62
-msgid "Action"
-msgstr ""
-
-#: templates/admin/status.php:62
+#: templates/admin/status.php:64
 msgid "Subject"
 msgstr ""
 
-#: templates/admin/status.php:66
+#: templates/admin/status.php:68
 msgid "guest"
 msgstr ""
 
@@ -3502,7 +4458,7 @@ msgid "Import"
 msgstr ""
 
 #: templates/admin/templates.php:33
-msgid "manifest.json plus PNG or SVG layers. See docs/guides/mockup-authoring.md."
+msgid "manifest.json plus PNG or SVG layers."
 msgstr ""
 
 #: templates/admin/templates.php:39
@@ -3514,15 +4470,7 @@ msgid "Pick the product type, upload one photo per view (front, back, ...), and 
 msgstr ""
 
 #: templates/admin/templates.php:47
-msgid "Template name"
-msgstr ""
-
-#: templates/admin/templates.php:47
 msgid "Premium Cotton Tee"
-msgstr ""
-
-#: templates/admin/templates.php:48
-msgid "Category"
 msgstr ""
 
 #: templates/admin/templates.php:50
@@ -3558,7 +4506,7 @@ msgid "Visuaro: the editor bundle has not been built. Run \"npm install && npm r
 msgstr ""
 
 #. translators: %s: product name
-#: templates/editor/standalone.php:22
+#: templates/editor/standalone.php:23
 #, php-format
 msgid "Design your %s"
 msgstr ""

@@ -39,5 +39,15 @@ defined( 'ABSPATH' ) || exit;
 			<button type="button" class="button button-small" data-dsgn-regenerate="<?php echo esc_attr( (string) $order_design['id'] ); ?>"><?php esc_html_e( 'Regenerate print files', 'visuaro-product-designer-for-woocommerce' ); ?></button>
 			<a class="button button-small" href="<?php echo esc_url( admin_url( 'admin.php?page=visuaro-production' ) ); ?>"><?php esc_html_e( 'Production queue', 'visuaro-product-designer-for-woocommerce' ); ?></a>
 		</p>
+		<?php
+		/**
+		 * Fires at the end of the design panel under an order item on the admin order screen.
+		 *
+		 * @since 1.2.0
+		 * @param array<string, mixed>      $order_design Order design row.
+		 * @param array<string, mixed>|null $design       Design row.
+		 */
+		do_action( 'visuaro/order/admin_item_after', $order_design, $design );
+		?>
 	</div>
 </div>

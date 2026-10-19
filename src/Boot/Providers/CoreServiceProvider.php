@@ -116,6 +116,7 @@ final class CoreServiceProvider extends ServiceProvider {
 		$c->singleton( PrivacyHandlers::class, static fn( Container $c ): PrivacyHandlers => new PrivacyHandlers( $c->get( DesignRepository::class ), $c->get( AssetRepository::class ), $c->get( OrderDesignRepository::class ), $c->get( StorageManager::class ) ) );
 		$c->singleton( PrintFileService::class, static fn( Container $c ): PrintFileService => new PrintFileService( $c->get( OrderDesignRepository::class ), $c->get( DesignService::class ), $c->get( ProductConfigService::class ), $c->get( AssetRepository::class ), $c->get( \Visuaro\ProductDesigner\Infrastructure\Render\RenderManager::class ), $c->get( StorageManager::class ), $c->get( SignedUrlGenerator::class ), $c->get( Settings::class ), $c->get( \Visuaro\ProductDesigner\Application\Service\StickerLibrary::class ) ) );
 		$c->singleton( \Visuaro\ProductDesigner\Application\Service\StickerLibrary::class, static fn( Container $c ) => new \Visuaro\ProductDesigner\Application\Service\StickerLibrary( $c->get( \Visuaro\ProductDesigner\Application\Service\AssetService::class ), $c->get( AssetRepository::class ) ) );
+		$c->singleton( \Visuaro\ProductDesigner\Application\Service\ClipartLibrary::class, static fn( Container $c ) => new \Visuaro\ProductDesigner\Application\Service\ClipartLibrary( $c->get( AssetRepository::class ), $c->get( AssetService::class ) ) );
 	}
 
 	public function boot(): void {
@@ -135,6 +136,10 @@ final class CoreServiceProvider extends ServiceProvider {
 			static function () use ( $c ): void {
 				if ( ( new MigrationRunner() )->needsMigration() && ( is_admin() || defined( 'WP_CLI' ) ) ) {
 					( new MigrationRunner() )->migrate();
+				}
+				// Switching editions can leave the daily housekeeping unscheduled: put it back.
+				if ( ! wp_next_scheduled( 'visuaro/cron/daily' ) ) {
+					wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'visuaro/cron/daily' );
 				}
 				if ( get_option( 'visuaro_version' ) !== VISUARO_VERSION ) {
 					\Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::ensureDirectories();

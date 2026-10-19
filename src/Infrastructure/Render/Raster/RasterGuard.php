@@ -154,14 +154,53 @@ final class RasterGuard {
 		imagedestroy( $mask );
 	}
 
-	/** Adds a pHYs chunk so print software reads the intended DPI. */
-	public static function withPhys( string $png, int $dpi ): string {
-		if ( strpos( substr( $png, 0, 64 ), 'pHYs' ) !== false ) {
+	/**
+	 * Writes the pHYs chunk (pixels per metre) so print software reads the
+	 * intended DPI. An existing pHYs chunk, such as the whole number one GD
+	 * writes, is replaced with the exact value.
+	 */
+	public static function withPhys( string $png, float $dpi ): string {
+		if ( $dpi <= 0 || "\x89PNG" !== substr( $png, 0, 4 ) ) {
 			return $png;
 		}
 		$dpm   = (int) round( $dpi / 0.0254 );
 		$chunk = 'pHYs' . pack( 'NNC', $dpm, $dpm, 1 );
 		$chunk = pack( 'N', 9 ) . $chunk . pack( 'N', crc32( $chunk ) );
+		$at    = self::chunkOffset( $png, 'pHYs' );
+		if ( null !== $at ) {
+			return substr( $png, 0, $at ) . $chunk . substr( $png, $at + 21 );
+		}
 		return substr( $png, 0, 33 ) . $chunk . substr( $png, 33 );
+	}
+
+	/** DPI from a PNG's pHYs chunk, or null when it has none (or no metric unit). */
+	public static function physDpi( string $png ): ?float {
+		$at = self::chunkOffset( $png, 'pHYs' );
+		if ( null === $at ) {
+			return null;
+		}
+		$data = unpack( 'Nx/Ny/Cunit', substr( $png, $at + 8, 9 ) );
+		if ( false === $data || 1 !== (int) $data['unit'] || (int) $data['x'] <= 0 ) {
+			return null;
+		}
+		return (int) $data['x'] * 0.0254;
+	}
+
+	/** Byte offset of a chunk (at its length field) before the image data, or null. */
+	private static function chunkOffset( string $png, string $type ): ?int {
+		$pos = 8;
+		$len = strlen( $png );
+		while ( $pos + 12 <= $len ) {
+			$size = unpack( 'N', substr( $png, $pos, 4 ) )[1];
+			$name = substr( $png, $pos + 4, 4 );
+			if ( $name === $type ) {
+				return $pos;
+			}
+			if ( 'IDAT' === $name || 'IEND' === $name ) {
+				return null;
+			}
+			$pos += 12 + (int) $size;
+		}
+		return null;
 	}
 }

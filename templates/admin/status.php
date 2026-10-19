@@ -27,6 +27,8 @@ defined( 'ABSPATH' ) || exit;
 			<?php endforeach; ?>
 			<tr><td><?php esc_html_e( 'Database schema', 'visuaro-product-designer-for-woocommerce' ); ?></td><td><?php echo $db_version >= $db_latest ? '<span style="color:#15803d">&#10003;</span>' : '<span style="color:#b45309">&#9888;</span>'; ?> <?php echo esc_html( sprintf( 'v%d / v%d', $db_version, $db_latest ) ); ?></td></tr>
 			<tr><td><?php esc_html_e( 'Editor bundle', 'visuaro-product-designer-for-woocommerce' ); ?></td><td><?php echo $built ? '<span style="color:#15803d">&#10003;</span> ' . esc_html__( 'Built', 'visuaro-product-designer-for-woocommerce' ) : '<span style="color:#b91c1c">&#10007;</span> ' . esc_html__( 'Missing: run npm install and npm run build', 'visuaro-product-designer-for-woocommerce' ); ?></td></tr>
+			<?php $visuaro_sealed_ok = \Visuaro\ProductDesigner\Security\Token\SecretStore::sealedValuesReadable(); ?>
+			<tr><td><?php esc_html_e( 'Saved keys and credentials', 'visuaro-product-designer-for-woocommerce' ); ?></td><td><?php echo $visuaro_sealed_ok ? '<span style="color:#15803d">&#10003;</span> ' . esc_html__( 'Readable', 'visuaro-product-designer-for-woocommerce' ) : '<span style="color:#b91c1c">&#10007;</span> ' . esc_html__( 'Not readable: the WordPress salts changed. Enter your API keys and credentials again, and define VISUARO_ENCRYPTION_KEY in wp-config.php to avoid this in future.', 'visuaro-product-designer-for-woocommerce' ); ?></td></tr>
 			<tr><td><?php esc_html_e( 'Queue backend', 'visuaro-product-designer-for-woocommerce' ); ?></td><td><?php echo esc_html( $queue ); ?></td></tr>
 			<tr><td><?php esc_html_e( 'Plugin version', 'visuaro-product-designer-for-woocommerce' ); ?></td><td><?php echo esc_html( VISUARO_VERSION ); ?></td></tr>
 			</tbody>
