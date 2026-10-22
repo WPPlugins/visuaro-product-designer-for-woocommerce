@@ -10,6 +10,8 @@ export interface Bootstrap {
   locale: string;
   rtl: boolean;
   theme: 'light' | 'dark' | 'auto';
+  /** Measurement unit for sizes shown and typed in the designer (Settings, General). */
+  unit?: 'mm' | 'cm' | 'in';
   primary: string;
   branding: boolean;
   cartUrl: string;

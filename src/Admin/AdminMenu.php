@@ -85,6 +85,7 @@ final class AdminMenu {
 			'restNonce' => wp_create_nonce( 'wp_rest' ),
 			'pluginUrl' => VISUARO_URL,
 			'defaultDpi' => \Visuaro\ProductDesigner\Admin\Settings\Settings::defaultDpi(),
+			'unit'      => $this->container->get( \Visuaro\ProductDesigner\Admin\Settings\Settings::class )->unit(),
 			'i18n'      => TemplateEditorStrings::strings() + array(
 				'error'      => __( 'Something went wrong.', 'visuaro-product-designer-for-woocommerce' ),
 				'generating' => __( 'Generating...', 'visuaro-product-designer-for-woocommerce' ),

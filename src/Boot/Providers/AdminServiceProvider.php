@@ -38,7 +38,7 @@ final class AdminServiceProvider extends ServiceProvider {
 	public function register(): void {
 		$c = $this->container;
 		$c->singleton( AdminMenu::class, static fn( Container $c ): AdminMenu => new AdminMenu( $c, $c->get( AssetLoader::class ) ) );
-		$c->singleton( ProductTab::class, static fn( Container $c ): ProductTab => new ProductTab( $c->get( ProductConfigRepository::class ), $c->get( TemplateRepository::class ), $c->get( AuditLogger::class ) ) );
+		$c->singleton( ProductTab::class, static fn( Container $c ): ProductTab => new ProductTab( $c->get( ProductConfigRepository::class ), $c->get( TemplateRepository::class ), $c->get( AuditLogger::class ), $c->get( \Visuaro\ProductDesigner\Admin\Settings\Settings::class ) ) );
 	}
 
 	public function boot(): void {

@@ -3,6 +3,7 @@ import type { Bounds } from '../geometry/Matrix';
 import { layerBounds } from '../geometry/Matrix';
 import type { ToolHost } from './Tool';
 import { MM_TO_PT } from './Tool';
+import { gridMm } from '../units';
 
 /**
  * Magnetic snapping shared by the select, shape and pen tools: print area
@@ -53,7 +54,7 @@ export class Snapper {
     let dy = by ? by.d : 0;
     if (bx) guides.push({ axis: 'x', pos: bx.t });
     if (by) guides.push({ axis: 'y', pos: by.t });
-    const grid = this.host.workspace.s.grid ? 5 * MM_TO_PT : 0;
+    const grid = this.host.workspace.s.grid ? gridMm() * MM_TO_PT : 0;
     if (grid > 0 && !bx) dx = Math.round(b.x / grid) * grid - b.x;
     if (grid > 0 && !by) dy = Math.round(b.y / grid) * grid - b.y;
     return { dx, dy, guides };

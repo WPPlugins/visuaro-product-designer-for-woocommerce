@@ -157,11 +157,11 @@ final class PdfEffects {
 		$scale = $dpi / 72;
 		// Keep only the shadow: blank the original before compositing.
 		list( $padded, $pad ) = GdEffects::withShadow( $local, (array) $layer['shadow'], $scale );
-		imagedestroy( $local );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $local );
 		$path = TempFile::create( 'visuaro-shadow' ) . '.png';
 		imagesavealpha( $padded, true );
 		imagepng( $padded, $path );
-		imagedestroy( $padded );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $padded );
 		return array(
 			'path' => $path,
 			'x'    => -$pad / $scale,

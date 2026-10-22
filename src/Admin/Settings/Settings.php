@@ -29,6 +29,7 @@ final class Settings {
 			'button_position'               => 'before_add_to_cart',
 			'editor_mode'                   => 'modal',
 			'theme'                         => 'dark',
+			'measurement_unit'              => 'mm',
 			'primary_color'                 => '#2563eb',
 			'show_branding'                 => false,
 			'default_dpi'                   => 300,
@@ -113,6 +114,23 @@ final class Settings {
 
 	public function float( string $key ): float {
 		return (float) $this->get( $key );
+	}
+
+	/** The measurement unit sizes are shown and entered in: mm, cm or in. */
+	public function unit(): string {
+		return \Visuaro\ProductDesigner\Support\Units::displayUnit( $this->string( 'measurement_unit' ) );
+	}
+
+	/** Short label of the measurement unit, translated (mm, cm, in). */
+	public function unitLabel(): string {
+		switch ( $this->unit() ) {
+			case 'cm':
+				return _x( 'cm', 'centimetres, unit abbreviation', 'visuaro-product-designer-for-woocommerce' );
+			case 'in':
+				return _x( 'in', 'inches, unit abbreviation', 'visuaro-product-designer-for-woocommerce' );
+			default:
+				return _x( 'mm', 'millimetres, unit abbreviation', 'visuaro-product-designer-for-woocommerce' );
+		}
 	}
 
 	public function string( string $key ): string {

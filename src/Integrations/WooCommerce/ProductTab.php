@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Integrations\WooCommerce;
 
+use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Database\Repositories\ProductConfigRepository;
 use Visuaro\ProductDesigner\Database\Repositories\TemplateRepository;
 use Visuaro\ProductDesigner\Domain\PrintMethod\PrintMethod;
 use Visuaro\ProductDesigner\Security\Audit\AuditLogger;
 use Visuaro\ProductDesigner\Security\Policy\CapabilityMap;
+use Visuaro\ProductDesigner\Support\Units;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,10 +28,23 @@ final class ProductTab {
 	private ProductConfigRepository $configs;
 	private TemplateRepository $templates;
 	private AuditLogger $audit;
-	public function __construct( ProductConfigRepository $configs, TemplateRepository $templates, AuditLogger $audit ) {
+	private ?Settings $store;
+
+	/** Largest print area side accepted, in millimetres (20 m). */
+	private const MAX_SIDE_MM = 20000.0;
+	/** Largest bleed or safe margin accepted, in millimetres. */
+	private const MAX_MARGIN_MM = 500.0;
+
+	public function __construct( ProductConfigRepository $configs, TemplateRepository $templates, AuditLogger $audit, ?Settings $store = null ) {
 		$this->configs   = $configs;
 		$this->templates = $templates;
 		$this->audit     = $audit;
+		$this->store     = $store;
+	}
+
+	/** The store's measurement unit (mm, cm or in). */
+	private function unit(): string {
+		return null !== $this->store ? $this->store->unit() : 'mm';
 	}
 
 	public function register(): void {
@@ -62,6 +77,8 @@ final class ProductTab {
 		$enabled   = null !== $config && 1 === (int) $config['enabled'];
 		$templates = $this->templates->listByType( 'mockup', null, 500 );
 		$methods   = PrintMethod::cases();
+		$unit       = $this->unit();
+		$unit_label = null !== $this->store ? $this->store->unitLabel() : 'mm';
 		$view      = VISUARO_PATH . 'templates/admin/product-tab.php';
 		if ( is_file( $view ) ) {
 			include $view;
@@ -78,13 +95,20 @@ final class ProductTab {
 
 		$enabled  = ! empty( $raw['enabled'] );
 		$template = absint( $raw['template_id'] ?? 0 );
+		// Sizes arrive in the unit the form was shown in (a form without it predates the setting and is in mm).
+		$unit   = Units::displayUnit( (string) ( $raw['unit'] ?? 'mm' ) );
+		$length = static function ( string $key, float $fallback_mm, float $min_mm, float $max_mm ) use ( $raw, $unit ): float {
+			$value = $raw[ $key ] ?? null;
+			$mm    = is_numeric( $value ) ? Units::displayToMm( (float) $value, $unit ) : $fallback_mm;
+			return min( $max_mm, max( $min_mm, $mm ) );
+		};
 		$settings = array(
 			// Empty means "use the store default" (Settings, Print output).
 			'print_method'    => sanitize_key( (string) ( $raw['print_method'] ?? '' ) ),
-			'width_mm'        => max( 1, (float) ( $raw['width_mm'] ?? 200 ) ),
-			'height_mm'       => max( 1, (float) ( $raw['height_mm'] ?? 250 ) ),
-			'bleed_mm'        => max( 0, (float) ( $raw['bleed_mm'] ?? 0 ) ),
-			'safe_mm'         => max( 0, (float) ( $raw['safe_mm'] ?? 3 ) ),
+			'width_mm'        => $length( 'width_mm', 200.0, 1.0, self::MAX_SIDE_MM ),
+			'height_mm'       => $length( 'height_mm', 250.0, 1.0, self::MAX_SIDE_MM ),
+			'bleed_mm'        => $length( 'bleed_mm', 0.0, 0.0, self::MAX_MARGIN_MM ),
+			'safe_mm'         => $length( 'safe_mm', 3.0, 0.0, self::MAX_MARGIN_MM ),
 			'target_dpi'      => isset( $raw['target_dpi'] ) && '' !== $raw['target_dpi'] ? min( 2400, max( 36, absint( $raw['target_dpi'] ) ) ) : '',
 			'allow_uploads'   => ! empty( $raw['allow_uploads'] ),
 			'allow_text'      => ! empty( $raw['allow_text'] ),
@@ -96,7 +120,8 @@ final class ProductTab {
 			'max_layers'      => max( 1, absint( $raw['max_layers'] ?? 200 ) ),
 		);
 		foreach ( array( 'pricing_base', 'pricing_per_print_area', 'pricing_per_text', 'pricing_per_image', 'pricing_per_upload', 'pricing_per_cm2' ) as $key ) {
-			$settings[ $key ] = isset( $raw[ $key ] ) && '' !== $raw[ $key ] ? (string) max( 0, (float) $raw[ $key ] ) : '';
+			$price            = isset( $raw[ $key ] ) && is_numeric( $raw[ $key ] ) ? (float) $raw[ $key ] : null;
+			$settings[ $key ] = null !== $price && is_finite( $price ) ? (string) min( 1000000.0, max( 0.0, $price ) ) : '';
 		}
 		/**
 		 * Fires when the product Designer tab is saved, after the nonce and

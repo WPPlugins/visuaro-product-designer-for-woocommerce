@@ -3,6 +3,7 @@ import type { Editor } from '../Editor';
 import { MENUS } from '../commands/menus';
 import { collect, first } from '../extensions';
 import { formatKeys } from '../commands/CommandRegistry';
+import { fmtSizeMm } from '../../core/units';
 
 /**
  * Top application bar: brand, menu bar (a hamburger menu on small screens),
@@ -53,7 +54,7 @@ export class AppBar {
     const e = this.e;
     const t = e.t;
     const area = e.activeArea();
-    this.title.replaceChildren(h('strong', null, e.config.product.name), area ? h('small', null, `${area.name} · ${Math.round(area.widthMm)} × ${Math.round(area.heightMm)} mm`) : '');
+    this.title.replaceChildren(h('strong', null, e.config.product.name), area ? h('small', null, `${area.name} · ${fmtSizeMm(area.widthMm, area.heightMm)}`) : '');
     clear(this.right);
     const cmdBtn = (id: string, iconName: string): HTMLElement => {
       const c = e.commands.get(id);

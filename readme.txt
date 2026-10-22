@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,14 @@ Visuaro, Help and docs walks through every step and explains each setting.
 
 == Frequently Asked Questions ==
 
+= Can sizes be shown in inches or centimetres? =
+
+Yes. Choose millimetres, centimetres or inches under Visuaro, Settings, General, Measurement unit. The designer, the product Designer tab and the template editor then show and accept sizes in that unit. Sizes are stored exactly, so you can switch at any time.
+
+= Is Visuaro available in French? =
+
+Yes. A French translation is included and used automatically when the site language is French, including French (Canada). Other languages can be added on translate.wordpress.org.
+
 = Does it work with variable products? =
 
 Yes. The Customize button appears on simple and variable products. The chosen variation is passed to the designer and stored with the design.
@@ -158,18 +166,30 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Screenshots ==
 
-1. The cards cover the last 30 days. Background jobs shows whether print files were generated.
-2. The Visuaro panel under the order item holds the print files and a Regenerate print files button.
-3. The Designer tab sits in the Product data box with the other product tabs.
-4. Leave pricing overrides blank to use the store wide charges.
-5. The top bar shows the live price, the print check issues, Save and Add to cart.
-6. The button text here comes from the product's own Button text in its Designer tab.
-7. Shoppers can reopen, duplicate or delete their saved designs.
-8. The side panel holds the size in millimetres, bleed, safe zone, target DPI, rotation, shape and allowed print methods.
-9. A product can override the button text in its own Designer tab.
-10. Each card shows the category, the number of views and Edit, Duplicate and Delete buttons.
+1. Settings, General: button text and position, editor mode, theme, accent colour, guest designs and autosave, with a description and help link for every option.
+2. Settings, Print output: file formats, default print method and DPI, and the order statuses that create print files.
+3. Settings, Pricing: a customization fee and charges per print area, text, image, upload or square centimetre, with free allowances.
+4. Settings, Uploads and privacy: upload size and rate limits, allowed image types checked by content, photo metadata removal and data retention.
+5. Settings, Fonts: the fonts customers can use, and Google Fonts served from your own site.
+6. Settings, Advanced: canvas renderer, page cache exclusions, admin IP allow list and data removal on uninstall.
+7. Built in Help and docs, with search, explaining every screen and setting.
+8. The Visuaro dashboard: designer opens, saved designs, add to cart rate and print file status for the last 30 days, a getting started list and background jobs.
+9. Templates: the bundled mockup library and your own product photos with views and print areas.
+10. Production queue with previews, print file downloads, status tracking and bulk generation.
+11. The Designer tab on a product: template, print method, print area, customer tools and pricing overrides.
+12. The Customize button on the product page.
+13. Visuaro Studio opening on a product, with a start card for text, uploads, ready made templates and shapes.
+14. Visuaro Studio with a design on the bundled t-shirt mockup, the product colours, the live price and the print ready check.
+15. Visuaro, Status and tools: environment checks and maintenance tools.
+16. The print check explaining problems in plain language, with one click fixes.
 
 == Changelog ==
+
+= 1.3.0 - 2026-10-22 =
+* New: Measurement unit setting (Settings, General): show and enter sizes in millimetres, centimetres or inches. It applies to the designer (print area size, rulers, object size and position, guides and the snapping grid), the product Designer tab and the template editor. Sizes are stored exactly, so switching never changes products, templates, designs or print files.
+* New: French translation for France and Canada is included and used automatically on French sites. Other French variants use it too, and a WordPress.org language pack takes over once one exists.
+* Security: The product Designer tab rejects sizes and prices that are not finite numbers and limits print area sides to 20 m and bleed and safe margins to 500 mm.
+* Tweak: The safe margin print check message no longer shows a size in millimetres, matching the designer.
 
 = 1.2.0 - 2026-10-17 =
 * New: Clipart library screen (Visuaro, Clipart): bulk upload PNG, JPG, WebP and SVG files, name and categorise clipart, and move or remove it in bulk.
@@ -230,6 +250,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds a measurement unit setting (millimetres, centimetres or inches) and a French translation. Existing sizes are not changed.
 
 = 1.2.0 =
 Print files now match the designer (curved and outlined text, PNG text size), prices entered including tax are charged correctly, block themes keep the design in the cart, and a clipart library manager with a starter pack is added.

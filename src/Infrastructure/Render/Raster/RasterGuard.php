@@ -151,7 +151,7 @@ final class RasterGuard {
 			}
 		}
 		imagealphablending( $canvas, true );
-		imagedestroy( $mask );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $mask );
 	}
 
 	/**

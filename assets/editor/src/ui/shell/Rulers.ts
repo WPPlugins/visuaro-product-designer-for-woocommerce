@@ -1,12 +1,10 @@
 import { h } from '../dom';
 import type { Editor } from '../Editor';
 import { childrenBounds } from '../../core/geometry/Matrix';
-
-const MM_TO_PT = 72 / 25.4;
-const STEPS = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+import { ptPerUnit, rulerSteps } from '../../core/units';
 
 /**
- * Millimetre rulers along the top and left of the canvas, measured from
+ * Rulers in the store's measurement unit along the top and left of the canvas, measured from
  * the print area's corner, with cursor and selection markers. Drag from a
  * ruler to create a guide; drag a guide back onto a ruler to delete it.
  */
@@ -92,9 +90,8 @@ export class Rulers {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, rect.width, rect.height);
-    const pxPerMm = viewport.zoom * MM_TO_PT;
-    const major = STEPS.find((s) => s * pxPerMm >= 60) ?? 1000;
-    const minor = major / (major >= 10 && String(major).startsWith('5') ? 5 : 10);
+    const pxPerUnit = viewport.zoom * ptPerUnit();
+    const { major, minor } = rulerSteps(pxPerUnit);
     const origin = axis === 'x' ? viewport.panX : viewport.panY;
     const b = childrenBounds(this.e.store.selectedLayers());
     if (b) {
@@ -107,16 +104,16 @@ export class Rulers {
     ctx.fillStyle = colors.ink;
     ctx.lineWidth = 1;
     ctx.font = '9px Inter, system-ui, sans-serif';
-    const startMm = Math.floor(-origin / pxPerMm / minor) * minor;
-    const endMm = (length - origin) / pxPerMm;
+    const startAt = Math.floor(-origin / pxPerUnit / minor) * minor;
+    const endAt = (length - origin) / pxPerUnit;
     ctx.beginPath();
-    for (let mm = startMm; mm <= endMm; mm += minor) {
-      const p = Math.round(origin + mm * pxPerMm) + 0.5;
-      const isMajor = Math.abs(mm / major - Math.round(mm / major)) < 1e-6;
-      const len = isMajor ? thick : Math.abs(mm / (major / 2) - Math.round(mm / (major / 2))) < 1e-6 ? thick * 0.45 : thick * 0.25;
+    for (let v = startAt; v <= endAt; v += minor) {
+      const p = Math.round(origin + v * pxPerUnit) + 0.5;
+      const isMajor = Math.abs(v / major - Math.round(v / major)) < 1e-6;
+      const len = isMajor ? thick : Math.abs(v / (major / 2) - Math.round(v / (major / 2))) < 1e-6 ? thick * 0.45 : thick * 0.25;
       if (axis === 'x') { ctx.moveTo(p, thick); ctx.lineTo(p, thick - len); } else { ctx.moveTo(thick, p); ctx.lineTo(thick - len, p); }
       if (isMajor) {
-        const label = String(Math.round(mm * 10) / 10);
+        const label = String(Math.round(v * 1000) / 1000);
         if (axis === 'x') ctx.fillText(label, p + 3, 9);
         else { ctx.save(); ctx.translate(9, p + 3); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'right'; ctx.fillText(label, 0, 0); ctx.restore(); }
       }

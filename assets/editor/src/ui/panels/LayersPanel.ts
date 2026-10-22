@@ -57,7 +57,7 @@ export class LayersPanel {
       const c = this.e.commands.get(id);
       return h('button', { type: 'button', class: 'dsgn-iconbtn dsgn-iconbtn--xs', 'aria-label': c?.label ?? id, 'data-tip': c?.label ?? id, disabled: this.e.commands.isEnabled(id) ? undefined : true, onClick: () => this.e.commands.run(id) }, icon(iconName, 15));
     };
-    this.footer.replaceChildren(h('span', { class: 'dsgn-layers__count' }, `${view?.layers.length ?? 0} ${t('layersCount')}`), cmd('object.group', 'group'), cmd('object.ungroup', 'layers'), cmd('object.lock', 'lock'), cmd('edit.duplicate', 'copy'), cmd('edit.delete', 'trash'));
+    this.footer.replaceChildren(h('span', { class: 'dsgn-layers__count' }, `${view?.layers.length ?? 0} ${(view?.layers.length ?? 0) === 1 ? t('layerCountOne') : t('layersCount')}`), cmd('object.group', 'group'), cmd('object.ungroup', 'layers'), cmd('object.lock', 'lock'), cmd('edit.duplicate', 'copy'), cmd('edit.delete', 'trash'));
   }
 
   private renderRow(layer: Layer, depth: number, index: number, parentId: string | null): void {

@@ -97,6 +97,10 @@ final class EditorMount {
 	}
 
 	private function buttonLabel( string $label, int $product_id ): string {
+		// The stored default is English; a store that never changed it gets the label in its own language.
+		if ( 'Customize' === $label ) {
+			$label = __( 'Customize', 'visuaro-product-designer-for-woocommerce' );
+		}
 		/**
 		 * Filter the customize button label (multilingual plugins translate it here).
 		 *
@@ -220,6 +224,7 @@ final class EditorMount {
 			'locale'      => get_locale(),
 			'rtl'         => is_rtl(),
 			'theme'       => $this->settings->string( 'theme' ),
+			'unit'        => $this->settings->unit(),
 			'primary'     => $this->settings->string( 'primary_color' ),
 			'branding'    => $this->settings->bool( 'show_branding' ),
 			'renderer'    => $this->settings->string( 'renderer_backend' ) ?: 'auto',

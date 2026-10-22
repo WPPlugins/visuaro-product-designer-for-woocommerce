@@ -3,12 +3,13 @@ import { collect } from '../../extensions';
 import type { Editor } from '../../Editor';
 import type { Layer, TextLayer } from '../../../types/document';
 import type { OptionsBuild } from './common';
-import { cmdIcon, PT_TO_MM } from './common';
+import { cmdIcon } from './common';
 import { scrubField, fontPicker, segmented } from '../../controls/Fields';
 import { colorChip } from '../../controls/ColorField';
 import { childrenBounds, frameOf, layerBounds, scaleChildren, translatePatch } from '../../../core/geometry/Matrix';
 import { BatchCommand, UpdateLayerCommand } from '../../../core/history/Command';
 import { isTransformFixed } from '../../../core/state/LayerConstraints';
+import { mmToUnit, ptToUnit, scrubStep, unitDigits, unitLabel, unitToPt } from '../../../core/units';
 
 const TYPE_ICON: Record<string, string> = { text: 'text', image: 'image', placeholder: 'image', shape: 'shapes', path: 'pen', qrcode: 'qr', barcode: 'qr', group: 'group', field: 'text' };
 const WEIGHTS = [[100, 'Thin'], [300, 'Light'], [400, 'Regular'], [500, 'Medium'], [600, 'Semibold'], [700, 'Bold'], [800, 'Extra bold'], [900, 'Black']] as const;
@@ -23,39 +24,39 @@ export function selectionOptions(e: Editor, b: OptionsBuild): void {
   const many = layers.length > 1;
   b.add(h('span', { class: 'dsgn-opt__label' }, icon(many ? 'layers' : TYPE_ICON[first.type] ?? 'more', 15), h('span', null, many ? `${layers.length} ${t('layersSelected')}` : first.name || first.type)));
   b.sep();
-  // Transform in millimetres
+  // Transform in the store's measurement unit
   const box = (): { x: number; y: number; w: number; h: number } => childrenBounds(e.store.selectedLayers()) ?? { x: 0, y: 0, w: 0, h: 0 };
-  const moveTo = (axis: 'x' | 'y', mm: number, final: boolean): void => {
+  const moveTo = (axis: 'x' | 'y', value: number, final: boolean): void => {
     const current = box();
-    const delta = mm / PT_TO_MM - current[axis];
+    const delta = unitToPt(value) - current[axis];
     const commands = e.store.selectedLayers().filter((l) => !isTransformFixed(l)).map((l) => new UpdateLayerCommand(e.store.viewIdOf(l.id) ?? e.store.activeViewId, l.id, translatePatch(l, axis === 'x' ? delta : 0, axis === 'y' ? delta : 0), 'Move'));
     if (commands.length) e.store.execute(new BatchCommand(commands, 'Move'), final ? null : 'opt-move');
     if (final) e.store.seal();
   };
-  const x = scrubField(box().x * PT_TO_MM, { label: 'X', step: 0.5, precision: 1, title: t('positionX') }, (v, f) => moveTo('x', v, f));
-  const y = scrubField(box().y * PT_TO_MM, { label: 'Y', step: 0.5, precision: 1, title: t('positionY') }, (v, f) => moveTo('y', v, f));
+  const x = scrubField(ptToUnit(box().x), { label: 'X', unit: unitLabel(), step: scrubStep(), precision: unitDigits(), title: t('positionX') }, (v, f) => moveTo('x', v, f));
+  const y = scrubField(ptToUnit(box().y), { label: 'Y', unit: unitLabel(), step: scrubStep(), precision: unitDigits(), title: t('positionY') }, (v, f) => moveTo('y', v, f));
   b.add(x, y);
-  b.sync(() => { const bx = box(); x.setValue(bx.x * PT_TO_MM); y.setValue(bx.y * PT_TO_MM); });
+  b.sync(() => { const bx = box(); x.setValue(ptToUnit(bx.x)); y.setValue(ptToUnit(bx.y)); });
   if (!many) {
     let linked = first.type === 'image' || first.type === 'text' || first.type === 'group' || first.type === 'qrcode';
-    const resize = (dim: 'w' | 'h', mm: number, final: boolean): void => {
+    const resize = (dim: 'w' | 'h', value: number, final: boolean): void => {
       const layer = live();
       if (!layer || isTransformFixed(layer)) return;
       const f = frameOf(layer);
       const ratio = f.width / Math.max(0.0001, f.height);
-      const wPt = dim === 'w' ? mm / PT_TO_MM : linked ? (mm / PT_TO_MM) * ratio : f.width;
-      const hPt = dim === 'h' ? mm / PT_TO_MM : linked ? mm / PT_TO_MM / ratio : f.height;
+      const wPt = dim === 'w' ? unitToPt(value) : linked ? unitToPt(value) * ratio : f.width;
+      const hPt = dim === 'h' ? unitToPt(value) : linked ? unitToPt(value) / ratio : f.height;
       const patch: Partial<Layer> = layer.type === 'group'
         ? ({ children: scaleChildren(layer.children, { x: f.x, y: f.y, w: f.width, h: f.height }, { x: f.x, y: f.y, w: wPt, h: hPt }) } as Partial<Layer>)
         : { width: wPt / Math.abs(layer.scaleX), height: hPt / Math.abs(layer.scaleY), x: layer.x + (layer.width - wPt) / 2, y: layer.y + (layer.height - hPt) / 2 };
       if (layer.type === 'text' && linked) (patch as Partial<TextLayer>).fontSize = Math.max(1, Math.round(layer.fontSize * (wPt / f.width) * 10) / 10);
       e.updateLayer(layer.id, patch, final ? null : 'opt-size', 'Resize');
     };
-    const w = scrubField(frameOf(first).width * PT_TO_MM, { label: 'W', step: 0.5, precision: 1, min: 0.5, title: t('width') }, (v, f) => resize('w', v, f));
-    const hh = scrubField(frameOf(first).height * PT_TO_MM, { label: 'H', step: 0.5, precision: 1, min: 0.5, title: t('height') }, (v, f) => resize('h', v, f));
+    const w = scrubField(ptToUnit(frameOf(first).width), { label: 'W', unit: unitLabel(), step: scrubStep(), precision: unitDigits(), min: mmToUnit(0.5), title: t('width') }, (v, f) => resize('w', v, f));
+    const hh = scrubField(ptToUnit(frameOf(first).height), { label: 'H', unit: unitLabel(), step: scrubStep(), precision: unitDigits(), min: mmToUnit(0.5), title: t('height') }, (v, f) => resize('h', v, f));
     const link = h('button', { type: 'button', class: 'dsgn-iconbtn dsgn-iconbtn--xs', 'aria-pressed': String(linked), 'aria-label': t('lockRatio'), 'data-tip': t('lockRatio'), onClick: () => { linked = !linked; link.setAttribute('aria-pressed', String(linked)); } }, icon('link', 14));
     b.add(w, link, hh);
-    b.sync(() => { const l = live(); if (l) { const f = frameOf(l); w.setValue(f.width * PT_TO_MM); hh.setValue(f.height * PT_TO_MM); } });
+    b.sync(() => { const l = live(); if (l) { const f = frameOf(l); w.setValue(ptToUnit(f.width)); hh.setValue(ptToUnit(f.height)); } });
     if (first.type !== 'group') {
       const angle = scrubField(first.rotation, { icon: 'rotateCw', unit: '°', step: 1, min: -180, max: 180, title: t('rotation') }, (v, f) => e.updateLayer(first.id, { rotation: v }, f ? null : 'opt-rot', 'Rotate'));
       b.sync(() => angle.setValue(live()?.rotation ?? 0));
@@ -71,7 +72,7 @@ export function selectionOptions(e: Editor, b: OptionsBuild): void {
     b.sync(() => { const l = live(); if (l) sw.setValue(l.strokeWidth); });
     b.add(fill, stroke, sw);
     if (first.type === 'shape' && first.shape === 'rect') {
-      const radius = scrubField(first.cornerRadius * PT_TO_MM, { label: t('radiusShort'), unit: 'mm', step: 0.5, min: 0, precision: 1, title: t('corners') }, (v, f) => e.updateLayer(first.id, { cornerRadius: v / PT_TO_MM } as Partial<Layer>, f ? null : 'opt-r', 'Corners'));
+      const radius = scrubField(ptToUnit(first.cornerRadius), { label: t('radiusShort'), unit: unitLabel(), step: scrubStep(), min: 0, precision: unitDigits(), title: t('corners') }, (v, f) => e.updateLayer(first.id, { cornerRadius: unitToPt(v) } as Partial<Layer>, f ? null : 'opt-r', 'Corners'));
       b.add(radius);
     }
     b.sep();

@@ -120,6 +120,8 @@ final class CoreServiceProvider extends ServiceProvider {
 	}
 
 	public function boot(): void {
+		// Bundled translations (fallback until a WordPress.org language pack exists, and for Pro).
+		add_action( 'init', array( \Visuaro\ProductDesigner\Boot\Translations::class, 'load' ), 1 );
 		$c = $this->container;
 		add_action(
 			'init',

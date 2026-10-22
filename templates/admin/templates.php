@@ -24,7 +24,7 @@ $thumb_for = static function ( array $template ): string {
 	<div class="dsgn-library__bar">
 		<div>
 			<h2><?php esc_html_e( 'Product templates', 'visuaro-product-designer-for-woocommerce' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'A template is the product photo customers design on, the colours they can pick and the printable areas in real millimetres. Use your own photos, install the bundled mockups, or import a ZIP.', 'visuaro-product-designer-for-woocommerce' ); ?></p>
+			<p class="description"><?php esc_html_e( 'A template is the product photo customers design on, the colours they can pick and the printable areas at their real size. Use your own photos, install the bundled mockups, or import a ZIP.', 'visuaro-product-designer-for-woocommerce' ); ?></p>
 		</div>
 		<div class="dsgn-library__actions">
 			<button type="button" class="button button-primary button-hero" data-dsgn-wizard-open><?php esc_html_e( 'New template from my photos', 'visuaro-product-designer-for-woocommerce' ); ?></button>

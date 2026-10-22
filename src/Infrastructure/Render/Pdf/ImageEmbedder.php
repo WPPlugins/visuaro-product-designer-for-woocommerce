@@ -118,7 +118,7 @@ final class ImageEmbedder {
 				$alpha .= chr( $alpha_byte );
 			}
 		}
-		imagedestroy( $image );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $image );
 		$dict = array(
 			'Type'             => '/XObject',
 			'Subtype'          => '/Image',

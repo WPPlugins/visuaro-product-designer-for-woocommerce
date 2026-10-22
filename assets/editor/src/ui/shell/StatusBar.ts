@@ -4,8 +4,8 @@ import type { Editor } from '../Editor';
 import { scrubField, type ScrubEl } from '../controls/Fields';
 import { formatKeys } from '../commands/CommandRegistry';
 import { childrenBounds } from '../../core/geometry/Matrix';
+import { fmtPt, fmtSizeMm, unitLabel } from '../../core/units';
 
-const PT_TO_MM = 25.4 / 72;
 
 /** Bottom status bar: zoom, document size and resolution, cursor position, selection size, tool hint and view toggles. */
 export class StatusBar {
@@ -47,11 +47,11 @@ export class StatusBar {
     const t = e.t;
     this.zoom.setValue(Math.round(e.viewport.zoom * 100));
     const area = e.activeArea();
-    this.doc.textContent = area ? `${Math.round(area.widthMm)} × ${Math.round(area.heightMm)} mm · ${area.targetDpi} dpi` : '';
+    this.doc.textContent = area ? `${fmtSizeMm(area.widthMm, area.heightMm)} · ${area.targetDpi} dpi` : '';
     const c = e.cursorDoc;
-    this.cursor.textContent = c ? `X ${(c.x * PT_TO_MM).toFixed(1)}  Y ${(c.y * PT_TO_MM).toFixed(1)}` : '';
+    this.cursor.textContent = c ? `X ${fmtPt(c.x)}  Y ${fmtPt(c.y)}` : '';
     const b = childrenBounds(e.store.selectedLayers());
-    this.selection.textContent = b ? `${t('selectionSize')} ${(b.w * PT_TO_MM).toFixed(1)} × ${(b.h * PT_TO_MM).toFixed(1)} mm` : '';
+    this.selection.textContent = b ? `${t('selectionSize')} ${fmtPt(b.w)} × ${fmtPt(b.h)} ${unitLabel()}` : '';
     if (Date.now() > this.flashUntil) this.hint.textContent = t(e.tool().hintKey);
     const ws = e.workspace.s;
     const toggle = (id: string, iconName: string, on: boolean): HTMLElement => {

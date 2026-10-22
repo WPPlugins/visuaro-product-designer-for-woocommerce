@@ -107,7 +107,7 @@ final class GdRenderer {
 		ob_start();
 		imagepng( $canvas, null, 6 );
 		$png = (string) ob_get_clean();
-		imagedestroy( $canvas );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $canvas );
 		return '' === $png ? null : RasterGuard::withPhys( $png, $this->effective_dpi );
 	}
 
@@ -180,7 +180,7 @@ final class GdRenderer {
 		} else {
 			imagecopyresampled( $canvas, $local, (int) round( $cx - $dw / 2 ), (int) round( $cy - $dh / 2 ), 0, 0, $dw, $dh, imagesx( $local ), imagesy( $local ) );
 		}
-		imagedestroy( $local );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $local );
 	}
 
 	/**
@@ -208,7 +208,7 @@ final class GdRenderer {
 		if ( 0.0 !== $rotation ) {
 			$rotated = imagerotate( $local, -$rotation, imagecolorallocatealpha( $local, 0, 0, 0, 127 ) );
 			if ( false !== $rotated ) {
-				imagedestroy( $local );
+				\Visuaro\ProductDesigner\Support\Gd::destroy( $local );
 				$local = $rotated;
 				imagesavealpha( $local, true );
 			}
@@ -328,7 +328,7 @@ final class GdRenderer {
 				$shape = $this->blank( imagesx( $local ), imagesy( $local ) );
 				Gd::filledPolygon( $shape, $points, imagecolorallocate( $shape, 255, 255, 255 ) );
 				GdEffects::gradientThrough( $local, $shape, $layer['gradient'] );
-				imagedestroy( $shape );
+				\Visuaro\ProductDesigner\Support\Gd::destroy( $shape );
 			} elseif ( 'transparent' !== $fill && '' !== $fill ) {
 				Gd::filledPolygon( $local, $points, $this->color( $local, $fill ) );
 			}
@@ -387,7 +387,7 @@ final class GdRenderer {
 		}
 		if ( null !== $gradient ) {
 			GdEffects::gradientThrough( $local, $target, $gradient, array( $ox, $oy, imagesx( $local ) - 2 * $ox, imagesy( $local ) - 2 * $oy ) );
-			imagedestroy( $target );
+			\Visuaro\ProductDesigner\Support\Gd::destroy( $target );
 		}
 	}
 
@@ -488,7 +488,7 @@ final class GdRenderer {
 			}
 		}
 		imagealphablending( $image, true );
-		imagedestroy( $mask );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $mask );
 	}
 
 	/** TrueType outlines for a font, or null for CFF fonts and unreadable files. */
@@ -582,7 +582,7 @@ final class GdRenderer {
 			imagealphablending( $local, false );
 			imagecopyresampled( $local, $source, 0, 0, (int) round( $sw * (float) $crop['x'] ), (int) round( $sh * (float) $crop['y'] ), $pw, $ph, max( 1, (int) round( $sw * (float) $crop['w'] ) ), max( 1, (int) round( $sh * (float) $crop['h'] ) ) );
 			imagealphablending( $local, true );
-			imagedestroy( $source );
+			\Visuaro\ProductDesigner\Support\Gd::destroy( $source );
 		}
 		if ( is_array( $layer['filters'] ?? null ) && array() !== $layer['filters'] ) {
 			GdEffects::applyFilters( $local, $layer['filters'] );

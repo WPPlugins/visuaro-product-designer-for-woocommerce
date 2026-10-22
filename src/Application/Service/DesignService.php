@@ -323,7 +323,7 @@ final class DesignService {
 		ob_start();
 		imagepng( $image, null, 6 );
 		$png = (string) ob_get_clean();
-		imagedestroy( $image );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $image );
 		$driver = $this->storage->driver();
 		$key    = $this->storage->newKey( 'public', 'png', 'previews' );
 		if ( ! $driver->put( $key, $png ) ) {

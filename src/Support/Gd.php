@@ -22,6 +22,19 @@ final class Gd {
 	 *
 	 * @param mixed $value Value returned by an image* function.
 	 */
+	/**
+	 * Frees an image on PHP 7.4. Since PHP 8.0 images are objects freed
+	 * automatically, and PHP 8.5 deprecates imagedestroy(), so it is not called there.
+	 *
+	 * @param mixed $image GD image.
+	 */
+	public static function destroy( $image ): void {
+		if ( PHP_VERSION_ID < 80000 && self::isImage( $image ) ) {
+			// phpcs:ignore PHPCompatibility.FunctionUse.RemovedFunctions.imagedestroyDeprecated -- Only reached on PHP 7.4.
+			imagedestroy( $image );
+		}
+	}
+
 	public static function isImage( $value ): bool {
 		if ( class_exists( '\GdImage', false ) && ( is_resource( $value ) || $value instanceof \GdImage ) ) {
 			return true;

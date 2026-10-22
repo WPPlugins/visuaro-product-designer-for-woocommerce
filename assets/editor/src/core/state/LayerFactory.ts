@@ -8,6 +8,12 @@ export function newId(prefix = 'l'): string {
   return `${prefix}${Date.now().toString(36)}${counter.toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
 
+/** Default layer names, translated once the editor has its strings (English until then). */
+let label: (key: string, fallback: string) => string = (_key, fallback) => fallback;
+export function setLayerLabels(lookup: (key: string, fallback: string) => string): void {
+  label = lookup;
+}
+
 function base(type: Layer['type'], name: string, w: number, h: number): BaseLayer {
   return {
     id: newId(),
@@ -35,7 +41,7 @@ function base(type: Layer['type'], name: string, w: number, h: number): BaseLaye
 export function createText(text: string, fontFamily: string, areaWidth: number): TextLayer {
   const fontSize = Math.max(12, Math.round(areaWidth / 8));
   return {
-    ...base('text', 'Text', Math.min(areaWidth * 0.8, fontSize * Math.max(4, text.length * 0.6)), fontSize * 1.3),
+    ...base('text', label('layerNameText', 'Text'), Math.min(areaWidth * 0.8, fontSize * Math.max(4, text.length * 0.6)), fontSize * 1.3),
     type: 'text',
     text,
     fontFamily,
@@ -57,7 +63,7 @@ export function createText(text: string, fontFamily: string, areaWidth: number):
 export function createShape(shape: ShapeKind, size: number): ShapeLayer {
   const isLine = shape === 'line';
   return {
-    ...base('shape', shape.charAt(0).toUpperCase() + shape.slice(1), size, isLine ? Math.max(4, size / 20) : size),
+    ...base('shape', label(`shape_${shape}`, shape.charAt(0).toUpperCase() + shape.slice(1)), size, isLine ? Math.max(4, size / 20) : size),
     type: 'shape',
     shape,
     cornerRadius: 0,
@@ -72,7 +78,7 @@ export function createImage(asset: AssetDto, maxSize: number, source: ImageLayer
   const w = ratio >= 1 ? maxSize : maxSize * ratio;
   const h = ratio >= 1 ? maxSize / ratio : maxSize;
   return {
-    ...base('image', asset.name || 'Image', w, h),
+    ...base('image', asset.name || label('layerNameImage', 'Image'), w, h),
     type: 'image',
     assetId: asset.id,
     source,
@@ -84,16 +90,16 @@ export function createImage(asset: AssetDto, maxSize: number, source: ImageLayer
 }
 
 export function createQr(data: string, size: number): QrLayer {
-  return { ...base('qrcode', 'QR code', size, size), type: 'qrcode', data, ecLevel: 'M', color: '#000000', background: 'transparent' };
+  return { ...base('qrcode', label('layerNameQr', 'QR code'), size, size), type: 'qrcode', data, ecLevel: 'M', color: '#000000', background: 'transparent' };
 }
 
 export function createBarcode(data: string, w: number, h: number): BarcodeLayer {
-  return { ...base('barcode', 'Barcode', w, h), type: 'barcode', data, symbology: 'code128', color: '#000000', showText: true };
+  return { ...base('barcode', label('layerNameBarcode', 'Barcode'), w, h), type: 'barcode', data, symbology: 'code128', color: '#000000', showText: true };
 }
 
 export function createPath(d: string, viewBox: [number, number, number, number], size: number): PathLayer {
   const ratio = viewBox[2] / Math.max(0.0001, viewBox[3]);
-  return { ...base('path', 'Shape', ratio >= 1 ? size : size * ratio, ratio >= 1 ? size / ratio : size), type: 'path', d, viewBox, fillRule: 'nonzero', fill: '#2563eb' };
+  return { ...base('path', label('toolShape', 'Shape'), ratio >= 1 ? size : size * ratio, ratio >= 1 ? size / ratio : size), type: 'path', d, viewBox, fillRule: 'nonzero', fill: '#2563eb' };
 }
 
 export function cloneLayer(layer: Layer, offset = 12): Layer {

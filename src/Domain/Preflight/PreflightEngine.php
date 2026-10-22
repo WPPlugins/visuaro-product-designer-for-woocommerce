@@ -155,8 +155,7 @@ final class PreflightEngine {
 		if ( ! LayerBounds::inside( $bounds, $trim ) ) {
 			$report->add( new Finding( 'crosses_trim', Severity::Warning(), __( 'An object extends past the print area edge and will be cut off.', 'visuaro-product-designer-for-woocommerce' ), $view_id, array( $id ), array( 'type' => 'fit_to_area' ) ) );
 		} elseif ( ! LayerBounds::inside( $bounds, $safe ) ) {
-			/* translators: %s: safe margin in millimetres */
-			$report->add( new Finding( 'outside_safe_zone', Severity::Warning(), sprintf( __( 'An object is inside the %s mm safe margin and may be trimmed.', 'visuaro-product-designer-for-woocommerce' ), rtrim( rtrim( number_format( $area->safeMm, 2, '.', '' ), '0' ), '.' ) ), $view_id, array( $id ), array( 'type' => 'fit_to_safe' ) ) );
+			$report->add( new Finding( 'outside_safe_zone', Severity::Warning(), __( 'An object is inside the safe margin and may be trimmed.', 'visuaro-product-designer-for-woocommerce' ), $view_id, array( $id ), array( 'type' => 'fit_to_safe' ) ) );
 		}
 
 		foreach ( array( 'fill', 'stroke', 'color' ) as $key ) {

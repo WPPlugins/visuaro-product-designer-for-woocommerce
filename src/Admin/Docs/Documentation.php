@@ -32,7 +32,7 @@ final class Documentation {
 					array(
 						'steps' => array(
 							__( 'Open Visuaro, Templates and click "New template from my photos". Pick the product type, upload a photo of each side (front, back...) and the colours shoppers may choose.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'In the template editor, drag the print area box onto the printable part of the photo and enter its real size in millimetres. Save.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'In the template editor, drag the print area box onto the printable part of the photo and enter its real size (in the unit chosen under Settings, General). Save.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Edit a WooCommerce product, open its Designer tab, tick "Enable designer" and choose the template.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'View the product: the Customize button opens the designer. Add text or an image and add it to the cart.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'When the order is paid, print files appear in Visuaro, Production queue and on the order item, and the store receives the "Print files ready" email.', 'visuaro-product-designer-for-woocommerce' ),
@@ -46,7 +46,7 @@ final class Documentation {
 				'id'     => 'templates',
 				'title'  => __( 'Templates and print areas', 'visuaro-product-designer-for-woocommerce' ),
 				'blocks' => array(
-					array( 'p' => __( 'A template is the product as shoppers see it: one photo per view, the colours they may pick, and one or more print areas in real millimetres. Many products can share one template.', 'visuaro-product-designer-for-woocommerce' ) ),
+					array( 'p' => __( 'A template is the product as shoppers see it: one photo per view, the colours they may pick, and one or more print areas at their real size. Many products can share one template.', 'visuaro-product-designer-for-woocommerce' ) ),
 					array(
 						'terms' => array(
 							__( 'Product type', 'visuaro-product-designer-for-woocommerce' )   => __( 'A starting point with sensible views and print areas (t-shirt front and back, mug wrap, phone case and more). Everything can be changed afterwards.', 'visuaro-product-designer-for-woocommerce' ),
@@ -55,7 +55,7 @@ final class Documentation {
 							__( 'Colour mask', 'visuaro-product-designer-for-woocommerce' )    => __( 'Optional white silhouette of the product. Without it, the designer finds the product in the photo automatically when a shopper picks another colour. "Detect garment" builds the mask for you; check each colour on the product page afterwards.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Shading and front overlays', 'visuaro-product-designer-for-woocommerce' ) => __( 'Optional images drawn over the design: shading makes artwork follow folds, a front overlay hides artwork under a pocket or a handle.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Colours customers can choose', 'visuaro-product-designer-for-woocommerce' ) => __( 'Each colour has a name and a value. The product photo is recoloured live in the designer, keeping folds and shading.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'Print area', 'visuaro-product-designer-for-woocommerce' )     => __( 'The printable region. Drag the box on the photo, then enter the true width and height in millimetres. The area keeps these proportions inside the box; when the box shape differs, a notice offers "Fit box to size".', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Print area', 'visuaro-product-designer-for-woocommerce' )     => __( 'The printable region. Drag the box on the photo, then enter the true width and height in the store\'s measurement unit (millimetres, centimetres or inches). The area keeps these proportions inside the box; when the box shape differs, a notice offers "Fit box to size".', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Shape', 'visuaro-product-designer-for-woocommerce' )          => __( 'Rectangle, rounded, ellipse, polygon, curved band (for chest prints and mug wraps), free drawing or pasted SVG path. Artwork is clipped to the shape in the designer and in every print file.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Bleed', 'visuaro-product-designer-for-woocommerce' )          => __( 'Extra artwork beyond the edge that is trimmed away, so cuts never show a white line. 2 to 3 mm is typical for printed paper; 0 for garments.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Safe zone', 'visuaro-product-designer-for-woocommerce' )      => __( 'Distance from the edge that important text should keep. Shown as a dashed line and checked by the print check.', 'visuaro-product-designer-for-woocommerce' ),
@@ -95,7 +95,7 @@ final class Documentation {
 							__( 'Text with fonts, sizes, weights, colours, outlines, shadows, letter spacing, alignment and curved text.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Image uploads (any common type) with crop, filters, masks and borders, plus a resolution warning when an image is too small to print sharply.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Shapes, a shape library, 66 vector stickers, your own clipart, QR codes and Code 128, EAN-13, UPC-A and Code 39 barcodes (the same in the preview and in print files). Layers a template marks as locked, not removable or not editable cannot be changed by customers.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'Layers with grouping, locking, hiding and reordering; undo and redo with full history; smart guides, rulers in millimetres and snapping.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Layers with grouping, locking, hiding and reordering; undo and redo with full history; smart guides, rulers in millimetres, centimetres or inches, and snapping.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Product colour picker, live price with the customisation charges, the print check panel and autosave.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Saved designs under My account, editing from the cart, and templates (starter designs) shoppers can adapt.', 'visuaro-product-designer-for-woocommerce' ),
 						),
@@ -172,7 +172,7 @@ final class Documentation {
 							__( 'A row shows a memory note', 'visuaro-product-designer-for-woocommerce' ) => __( 'Very large print areas at high DPI need server memory. Raise WP_MAX_MEMORY_LIMIT (512M is comfortable) or lower the area\'s DPI, then click Generate.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Text prints in a different font', 'visuaro-product-designer-for-woocommerce' ) => __( 'The font has no TrueType file on the server. Add it under Visuaro, Fonts (Google Fonts or upload a TTF with the same family name).', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Uploads are rejected', 'visuaro-product-designer-for-woocommerce' ) => __( 'Check Settings, Uploads and privacy for the allowed types and size. Renamed files are refused on purpose because the type is read from the content.', 'visuaro-product-designer-for-woocommerce' ),
-							__( 'The print area does not sit where I drew it', 'visuaro-product-designer-for-woocommerce' ) => __( 'Check which template the product uses. In the template, use "Fit box to size" when the box shape differs from the width and height in millimetres, then save.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'The print area does not sit where I drew it', 'visuaro-product-designer-for-woocommerce' ) => __( 'Check which template the product uses. In the template, use "Fit box to size" when the box shape differs from the print area\'s width and height, then save.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'A cached page shows an old design', 'visuaro-product-designer-for-woocommerce' ) => __( 'Turn on Settings, Advanced, Page cache exclusions, or exclude URLs containing visuaro_ from your page cache.', 'visuaro-product-designer-for-woocommerce' ),
 						),
 					),

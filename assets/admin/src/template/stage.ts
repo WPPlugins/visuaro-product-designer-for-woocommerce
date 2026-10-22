@@ -1,5 +1,6 @@
 import { fmt } from '../api';
 import { areaPath, type Area } from './model';
+import { fmtLength, unitLabel } from './units';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -142,7 +143,7 @@ export class Stage {
       label.setAttribute('y', String(a.mockup.y * this.imgH - 8));
       label.setAttribute('class', 'dsgn-te-label');
       label.setAttribute('font-size', String(this.imgW / 42));
-      label.textContent = `${a.name} ${Math.round(a.widthMm)} x ${Math.round(a.heightMm)} mm`;
+      label.textContent = `${a.name} ${fmtLength(a.widthMm)} x ${fmtLength(a.heightMm)} ${unitLabel()}`;
       g.appendChild(label);
       this.areasLayer.appendChild(g);
       if (i === this.active) this.drawHandles(a, g);

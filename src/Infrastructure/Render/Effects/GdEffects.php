@@ -132,7 +132,7 @@ final class GdEffects {
 		imagealphablending( $out, true );
 		imagecopy( $out, $sil, 0, 0, 0, 0, $w, $h );
 		imagecopy( $out, $local, $pad, $pad, 0, 0, imagesx( $local ), imagesy( $local ) );
-		imagedestroy( $sil );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $sil );
 		return array( $out, $pad );
 	}
 
@@ -248,7 +248,7 @@ final class GdEffects {
 			}
 		}
 		imagealphablending( $image, true );
-		imagedestroy( $mask );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $mask );
 	}
 
 	/** Path for an image layer's mask or rounded corners in pixel space, or null for a plain rectangle. */

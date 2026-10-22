@@ -37,6 +37,8 @@ import { TextTool, ShapeTool } from '../core/tools/CreateTools';
 import { PenTool, BrushTool } from '../core/tools/DrawTools';
 import { toolAllowed, productPalette, productFonts } from './ProductRules';
 import { checkChange, setAuthoring, isAuthoring, type ConstraintIssue } from '../core/state/LayerConstraints';
+import { gridMm, setUnit } from '../core/units';
+import { setLayerLabels } from '../core/state/LayerFactory';
 
 export interface EditorOptions {
   root: HTMLElement;
@@ -101,6 +103,8 @@ export class Editor implements EditorContext, RouterHost {
     this.api.setHeaders(Object.assign({}, ...collect((x) => (x.headers ? [x.headers(this)] : []))));
     this.persist = new EditorPersistence(this, (design) => options.onAddToCart?.(design));
     this.t = makeTranslator(options.bootstrap.i18n);
+    setUnit(options.bootstrap.unit, { mm: this.t('unitMm'), cm: this.t('unitCm'), in: this.t('unitIn') });
+    setLayerLabels((key, fallback) => { const v = this.t(key); return v && v !== key ? v : fallback; });
   }
 
   get rootEl(): HTMLElement {
@@ -196,7 +200,7 @@ export class Editor implements EditorContext, RouterHost {
     const ws = this.workspace.s;
     this.applyTheme();
     this.renderer.showGuides = ws.printGuides;
-    this.renderer.gridMm = ws.grid ? 5 : 0;
+    this.renderer.gridMm = ws.grid ? gridMm() : 0;
     this.mockup.visible = ws.showMockup;
     this.root.classList.toggle('no-rulers', !ws.rulers);
     this.root.classList.toggle('panels-hidden', ws.panelsHidden);

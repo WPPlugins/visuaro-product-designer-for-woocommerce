@@ -7,6 +7,8 @@
  * @var bool                      $enabled
  * @var list<array<string,mixed>> $templates
  * @var list<\Visuaro\ProductDesigner\Domain\PrintMethod\PrintMethod> $methods
+ * @var string                    $unit       Measurement unit the size fields are shown in (mm, cm or in).
+ * @var string                    $unit_label Translated unit abbreviation.
  * @package Visuaro\ProductDesigner
  */
 
@@ -57,17 +59,28 @@ $field = static function ( string $key, $default = '' ) use ( $settings ): strin
 	<div class="options_group">
 		<p><strong><?php esc_html_e( 'Blank print area (used when no template is selected)', 'visuaro-product-designer-for-woocommerce' ); ?></strong></p>
 		<p class="form-field dimensions_field">
-			<label><?php esc_html_e( 'Size (mm)', 'visuaro-product-designer-for-woocommerce' ); ?></label>
+			<label>
+			<?php
+			/* translators: %s: measurement unit abbreviation (mm, cm or in) */
+			echo esc_html( sprintf( __( 'Size (%s)', 'visuaro-product-designer-for-woocommerce' ), $unit_label ) );
+			?>
+			</label>
 			<span class="wrap">
-				<input type="number" step="0.1" min="1" name="visuaro[width_mm]" value="<?php echo esc_attr( $field( 'width_mm', '200' ) ); ?>" placeholder="<?php esc_attr_e( 'Width', 'visuaro-product-designer-for-woocommerce' ); ?>" style="width:90px" />
-				<input type="number" step="0.1" min="1" name="visuaro[height_mm]" value="<?php echo esc_attr( $field( 'height_mm', '250' ) ); ?>" placeholder="<?php esc_attr_e( 'Height', 'visuaro-product-designer-for-woocommerce' ); ?>" style="width:90px" />
+				<input type="hidden" name="visuaro[unit]" value="<?php echo esc_attr( $unit ); ?>" />
+				<input type="number" step="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::inputStep( $unit ) ); ?>" min="0" name="visuaro[width_mm]" value="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::formatDisplay( (float) $field( 'width_mm', '200' ), $unit ) ); ?>" placeholder="<?php esc_attr_e( 'Width', 'visuaro-product-designer-for-woocommerce' ); ?>" style="width:90px" />
+				<input type="number" step="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::inputStep( $unit ) ); ?>" min="0" name="visuaro[height_mm]" value="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::formatDisplay( (float) $field( 'height_mm', '250' ), $unit ) ); ?>" placeholder="<?php esc_attr_e( 'Height', 'visuaro-product-designer-for-woocommerce' ); ?>" style="width:90px" />
 			</span>
 		</p>
 		<p class="form-field">
-			<label><?php esc_html_e( 'Bleed / safe (mm)', 'visuaro-product-designer-for-woocommerce' ); ?></label>
+			<label>
+			<?php
+			/* translators: %s: measurement unit abbreviation (mm, cm or in) */
+			echo esc_html( sprintf( __( 'Bleed / safe (%s)', 'visuaro-product-designer-for-woocommerce' ), $unit_label ) );
+			?>
+			</label>
 			<span class="wrap">
-				<input type="number" step="0.1" min="0" name="visuaro[bleed_mm]" value="<?php echo esc_attr( $field( 'bleed_mm', '0' ) ); ?>" style="width:90px" />
-				<input type="number" step="0.1" min="0" name="visuaro[safe_mm]" value="<?php echo esc_attr( $field( 'safe_mm', '3' ) ); ?>" style="width:90px" />
+				<input type="number" step="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::inputStep( $unit ) ); ?>" min="0" name="visuaro[bleed_mm]" value="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::formatDisplay( (float) $field( 'bleed_mm', '0' ), $unit ) ); ?>" style="width:90px" />
+				<input type="number" step="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::inputStep( $unit ) ); ?>" min="0" name="visuaro[safe_mm]" value="<?php echo esc_attr( \Visuaro\ProductDesigner\Support\Units::formatDisplay( (float) $field( 'safe_mm', '3' ), $unit ) ); ?>" style="width:90px" />
 			</span>
 		</p>
 		<p class="form-field">

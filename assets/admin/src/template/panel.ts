@@ -1,5 +1,6 @@
 import { newArea, syncShape, type Area, type AreaKind, type TemplateData } from './model';
 import { str, fmt } from '../api';
+import { fmtLength, mmToUnit, unitLabel, unitStep, unitToMm } from './units';
 
 export interface PanelCallbacks {
   select(index: number): void;
@@ -59,7 +60,7 @@ export class Panel {
       if (a.viewId !== viewId) return;
       const row = el('button', `dsgn-te-item ${i === active ? 'is-active' : ''}`);
       row.type = 'button';
-      row.append(el('span', 'dsgn-te-item__name', a.name), el('span', 'dsgn-te-item__meta', `${a.widthMm} x ${a.heightMm} mm, ${kinds().find((k) => k.kind === a.params.kind)?.label ?? a.shape}`));
+      row.append(el('span', 'dsgn-te-item__name', a.name), el('span', 'dsgn-te-item__meta', `${fmtLength(a.widthMm)} x ${fmtLength(a.heightMm)} ${unitLabel()}, ${kinds().find((k) => k.kind === a.params.kind)?.label ?? a.shape}`));
       row.addEventListener('click', () => this.cb.select(i));
       list.appendChild(row);
     });
@@ -109,10 +110,10 @@ export class Panel {
     name.appendChild(nameInput);
     form.appendChild(name);
     form.append(
-      numberField(str('teWidth', 'Width'), area.widthMm, 0.5, 1, (v) => { const ratio = area.mockup.w / area.widthMm; area.widthMm = v; area.mockup.w = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, 'mm'),
-      numberField(str('teHeight', 'Height'), area.heightMm, 0.5, 1, (v) => { const ratio = area.mockup.h / area.heightMm; area.heightMm = v; area.mockup.h = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, 'mm'),
-      numberField(str('teBleed', 'Bleed'), area.bleedMm, 0.5, 0, (v) => { area.bleedMm = v; this.cb.changed(); }, 'mm'),
-      numberField(str('teSafe', 'Safe zone'), area.safeMm, 0.5, 0, (v) => { area.safeMm = v; this.cb.changed(); }, 'mm'),
+      numberField(str('teWidth', 'Width'), mmToUnit(area.widthMm), unitStep(0.5), mmToUnit(1), (u) => { const v = unitToMm(u); const ratio = area.mockup.w / area.widthMm; area.widthMm = v; area.mockup.w = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, unitLabel()),
+      numberField(str('teHeight', 'Height'), mmToUnit(area.heightMm), unitStep(0.5), mmToUnit(1), (u) => { const v = unitToMm(u); const ratio = area.mockup.h / area.heightMm; area.heightMm = v; area.mockup.h = Math.min(1, ratio * v); syncShape(area); this.cb.changed(); }, unitLabel()),
+      numberField(str('teBleed', 'Bleed'), mmToUnit(area.bleedMm), unitStep(0.5), 0, (u) => { area.bleedMm = unitToMm(u); this.cb.changed(); }, unitLabel()),
+      numberField(str('teSafe', 'Safe zone'), mmToUnit(area.safeMm), unitStep(0.5), 0, (u) => { area.safeMm = unitToMm(u); this.cb.changed(); }, unitLabel()),
       numberField(str('teDpi', 'Target DPI'), area.targetDpi, 1, 36, (v) => { area.targetDpi = Math.round(v); this.cb.changed(); }),
       numberField(str('teRotation', 'Rotation'), area.mockup.rotation ?? 0, 1, -180, (v) => { area.mockup.rotation = v; this.cb.changed(); }, str('teDeg', 'deg')),
     );
@@ -122,7 +123,7 @@ export class Panel {
       const mmRatio = area.widthMm / area.heightMm;
       if (Math.abs(boxRatio / mmRatio - 1) > 0.03) {
         const note = el('div', 'dsgn-te-note dsgn-te-field--full');
-        note.append(el('span', '', `${fmt('teBoxMismatch', 'The box on the photo is not shaped like %1$s x %2$s mm, so the print area is shown centred inside it (as customers see it).', Math.round(area.widthMm), Math.round(area.heightMm))} `));
+        note.append(el('span', '', `${fmt('teBoxMismatchUnit', 'The box on the photo is not shaped like %1$s x %2$s %3$s, so the print area is shown centred inside it (as customers see it).', fmtLength(area.widthMm), fmtLength(area.heightMm), unitLabel())} `));
         const fit = el('button', 'button button-small', str('teFitBox', 'Fit box to size'));
         fit.type = 'button';
         fit.addEventListener('click', () => {
@@ -161,7 +162,7 @@ export class Panel {
     shapeWrap.append(el('span', '', str('teShape', 'Shape')), shapes);
     form.appendChild(shapeWrap);
     const p = area.params;
-    if (p.kind === 'rounded') form.appendChild(numberField(str('teCornerRadius', 'Corner radius'), p.radius ?? 10, 0.5, 0, (v) => { p.radius = v; syncShape(area); this.cb.changed(); }, 'mm'));
+    if (p.kind === 'rounded') form.appendChild(numberField(str('teCornerRadius', 'Corner radius'), mmToUnit(p.radius ?? 10), unitStep(0.5), 0, (u) => { p.radius = unitToMm(u); syncShape(area); this.cb.changed(); }, unitLabel()));
     if (p.kind === 'polygon') form.appendChild(numberField(str('teSides', 'Sides'), p.sides ?? 6, 1, 3, (v) => { p.sides = Math.round(v); syncShape(area); this.cb.changed(); }));
     if (p.kind === 'arc') {
       const wrap = el('label', 'dsgn-te-field dsgn-te-field--full');

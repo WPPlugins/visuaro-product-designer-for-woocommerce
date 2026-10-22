@@ -93,7 +93,7 @@ final class ImageProcessor {
 		imagesavealpha( $image, true );
 		ob_start();
 		imagepng( $image, null, 6 );
-		imagedestroy( $image );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $image );
 		$bytes = (string) ob_get_clean();
 		return '' === $bytes ? null : $bytes;
 	}
@@ -181,8 +181,8 @@ final class ImageProcessor {
 			imagejpeg( $target, null, 88 );
 		}
 		$bytes = (string) ob_get_clean();
-		imagedestroy( $source );
-		imagedestroy( $target );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $source );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $target );
 		return $bytes;
 	}
 

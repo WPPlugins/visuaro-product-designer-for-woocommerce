@@ -1,5 +1,5 @@
 import type { Tool, ToolHost, ToolPointer } from './Tool';
-import { drawBadge, MM_TO_PT } from './Tool';
+import { drawBadge } from './Tool';
 import type { Layer, TextLayer } from '../../types/document';
 import { selectionHandles, cursorFor, type HandleType } from '../render/SelectionHandles';
 import { hitTest, hitList, layersInRect } from '../scene/HitTester';
@@ -7,6 +7,7 @@ import { layerMatrix, layerBounds, frameOf, translatePatch, scaleChildren, child
 import { UpdateLayerCommand } from '../history/Command';
 import { Snapper } from './Snapper';
 import { isTransformFixed } from '../state/LayerConstraints';
+import { fmtPt, unitLabel } from '../units';
 
 type Drag =
   | { kind: 'move'; ids: string[]; start: { x: number; y: number }; origin: Map<string, Layer>; box: Bounds; moved: boolean; drill: string | null }
@@ -15,7 +16,7 @@ type Drag =
   | { kind: 'marquee'; start: { x: number; y: number }; end: { x: number; y: number }; base: string[] }
   | { kind: 'guide'; index: number; axis: 'x' | 'y'; remove: boolean };
 
-const mm = (pt: number): string => (Math.round((pt / MM_TO_PT) * 10) / 10).toFixed(1);
+const mm = (pt: number): string => fmtPt(pt);
 
 /**
  * Move tool (V): click to select, Shift to add, drag to move with smart
@@ -137,7 +138,7 @@ export class SelectTool implements Tool {
         const o = d.origin.get(id);
         if (o) store.execute(new UpdateLayerCommand(viewId, id, translatePatch(o, dx, dy), 'Move'), `move:${id}`);
       }
-      this.label = { text: `X ${mm(d.box.x + dx)}  Y ${mm(d.box.y + dy)} mm`, x: p.sx, y: p.sy + 18 };
+      this.label = { text: `X ${mm(d.box.x + dx)}  Y ${mm(d.box.y + dy)} ${unitLabel()}`, x: p.sx, y: p.sy + 18 };
       return;
     }
     if (d.kind === 'rotate') {
@@ -170,7 +171,7 @@ export class SelectTool implements Tool {
       d.remove = p.sx < 0 || p.sy < 0 || p.sx > rect.width || p.sy > rect.height;
       guides[d.index] = { axis: d.axis, pos: Math.round((d.axis === 'x' ? p.x : p.y) * 100) / 100 };
       this.host.workspace.setGuides(viewId, guides);
-      this.label = { text: `${mm(guides[d.index]!.pos)} mm`, x: p.sx, y: p.sy + 18 };
+      this.label = { text: `${mm(guides[d.index]!.pos)} ${unitLabel()}`, x: p.sx, y: p.sy + 18 };
       renderer.invalidate();
     }
   }
@@ -208,7 +209,7 @@ export class SelectTool implements Tool {
       if (d.source.type === 'text' && keepRatio && h.length === 2) (patch as Partial<TextLayer>).fontSize = Math.max(1, Math.round(d.source.fontSize * (w / Math.max(1, o.width)) * 10) / 10);
     }
     this.host.store.execute(new UpdateLayerCommand(viewId, d.id, patch, 'Resize'), `resize:${d.id}`);
-    this.label = { text: `${mm(w)} × ${mm(ht)} mm`, x: p.sx, y: p.sy + 18 };
+    this.label = { text: `${mm(w)} × ${mm(ht)} ${unitLabel()}`, x: p.sx, y: p.sy + 18 };
   }
 
   up(): void {

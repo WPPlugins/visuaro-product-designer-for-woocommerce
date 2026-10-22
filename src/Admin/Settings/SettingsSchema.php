@@ -81,6 +81,18 @@ final class SettingsSchema {
 						),
 					),
 					array(
+						'key'         => 'measurement_unit',
+						'type'        => 'select',
+						'label'       => __( 'Measurement unit', 'visuaro-product-designer-for-woocommerce' ),
+						'description' => __( 'Unit for sizes in the designer, the Designer tab and the template editor.', 'visuaro-product-designer-for-woocommerce' ),
+						'help'        => __( 'Customers see print area sizes, rulers and object sizes in this unit, and you enter print area sizes in it. Sizes are stored exactly, so you can switch at any time without changing products, templates, designs or print files. Prices per square centimetre stay per square centimetre.', 'visuaro-product-designer-for-woocommerce' ),
+						'options'     => array(
+							'mm' => __( 'Millimetres (mm)', 'visuaro-product-designer-for-woocommerce' ),
+							'cm' => __( 'Centimetres (cm)', 'visuaro-product-designer-for-woocommerce' ),
+							'in' => __( 'Inches (in)', 'visuaro-product-designer-for-woocommerce' ),
+						),
+					),
+					array(
 						'key'         => 'primary_color',
 						'type'        => 'color',
 						'label'       => __( 'Accent colour', 'visuaro-product-designer-for-woocommerce' ),

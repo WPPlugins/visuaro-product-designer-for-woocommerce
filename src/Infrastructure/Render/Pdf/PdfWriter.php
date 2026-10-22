@@ -628,7 +628,7 @@ final class PdfWriter {
 		GdEffects::applyFilters( $image, $filters );
 		$file = TempFile::create( 'visuaro-filtered' );
 		imagepng( $image, $file );
-		imagedestroy( $image );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $image );
 		return $file;
 	}
 
@@ -643,13 +643,13 @@ final class PdfWriter {
 		$inset_x              = max( 0.0, ( imagesx( $image ) - ceil( (float) ( $layer['width'] ?? 0 ) * $dpi / 72 ) ) / 2 );
 		$inset_y              = max( 0.0, ( imagesy( $image ) - ceil( (float) ( $layer['height'] ?? 0 ) * $dpi / 72 ) ) / 2 );
 		list( $padded, $pad ) = GdEffects::withShadow( $image, (array) $layer['shadow'], $dpi / 72 );
-		imagedestroy( $image );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $image );
 		$pw   = imagesx( $padded );
 		$ph   = imagesy( $padded );
 		$file = TempFile::create( 'visuaro-shadow' );
 		imagesavealpha( $padded, true );
 		imagepng( $padded, $file );
-		imagedestroy( $padded );
+		\Visuaro\ProductDesigner\Support\Gd::destroy( $padded );
 		$key = $this->images->register( $file, 'image/png' );
 		if ( null === $key ) {
 			return;

@@ -82,8 +82,11 @@ final class TemplateEditorStrings {
 			'teDpi' => __( 'Target DPI', 'visuaro-product-designer-for-woocommerce' ),
 			'teRotation' => __( 'Rotation', 'visuaro-product-designer-for-woocommerce' ),
 			'teDeg' => __( 'deg', 'visuaro-product-designer-for-woocommerce' ),
-			/* translators: 1: width in mm, 2: height in mm */
-			'teBoxMismatch' => __( 'The box on the photo is not shaped like %1$s x %2$s mm, so the print area is shown centred inside it (as customers see it).', 'visuaro-product-designer-for-woocommerce' ),
+			/* translators: 1: width, 2: height, 3: unit abbreviation (mm, cm or in) */
+			'teBoxMismatchUnit' => __( 'The box on the photo is not shaped like %1$s x %2$s %3$s, so the print area is shown centred inside it (as customers see it).', 'visuaro-product-designer-for-woocommerce' ),
+			'unitMm' => _x( 'mm', 'millimetres, unit abbreviation', 'visuaro-product-designer-for-woocommerce' ),
+			'unitCm' => _x( 'cm', 'centimetres, unit abbreviation', 'visuaro-product-designer-for-woocommerce' ),
+			'unitIn' => _x( 'in', 'inches, unit abbreviation', 'visuaro-product-designer-for-woocommerce' ),
 			'teFitBox' => __( 'Fit box to size', 'visuaro-product-designer-for-woocommerce' ),
 			'teShape' => __( 'Shape', 'visuaro-product-designer-for-woocommerce' ),
 			'teCornerRadius' => __( 'Corner radius', 'visuaro-product-designer-for-woocommerce' ),

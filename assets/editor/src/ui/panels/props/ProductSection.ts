@@ -3,6 +3,7 @@ import { collect } from '../../extensions';
 import type { EditorContext } from '../../EditorContext';
 import type { Editor } from '../../Editor';
 import { UpdateDocumentCommand } from '../../../core/history/Command';
+import { fmtMm, fmtSizeMm, unitLabel } from '../../../core/units';
 
 /** Shown in Properties when nothing is selected: print area facts, product colour, view background and proofing. */
 export function productSection(ctx: EditorContext, body: HTMLElement): void {
@@ -15,11 +16,11 @@ export function productSection(ctx: EditorContext, body: HTMLElement): void {
     body.appendChild(h('div', { class: 'dsgn-prop-card' },
       h('div', { class: 'dsgn-prop-card__title' }, icon('target', 16), h('strong', null, area.name)),
       h('dl', { class: 'dsgn-facts' },
-        h('dt', null, t('size')), h('dd', null, `${Math.round(area.widthMm)} × ${Math.round(area.heightMm)} mm`),
+        h('dt', null, t('size')), h('dd', null, fmtSizeMm(area.widthMm, area.heightMm)),
         h('dt', null, t('resolution')), h('dd', null, `${area.targetDpi} dpi`),
         h('dt', null, t('printMethod')), h('dd', null, profile.label),
-        area.bleedMm ? [h('dt', null, t('bleed')), h('dd', null, `${area.bleedMm} mm`)] : null,
-        area.safeMm ? [h('dt', null, t('safeZone')), h('dd', null, `${area.safeMm} mm`)] : null,
+        area.bleedMm ? [h('dt', null, t('bleed')), h('dd', null, `${fmtMm(area.bleedMm)} ${unitLabel()}`)] : null,
+        area.safeMm ? [h('dt', null, t('safeZone')), h('dd', null, `${fmtMm(area.safeMm)} ${unitLabel()}`)] : null,
       ),
     ));
   }

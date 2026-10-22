@@ -1,11 +1,12 @@
 import type { Tool, ToolHost, ToolPointer } from './Tool';
-import { drawBadge, MM_TO_PT } from './Tool';
+import { drawBadge } from './Tool';
 import { createShape, createText } from '../state/LayerFactory';
 import { shapePath } from '../../engine/vector/ShapeFactory';
 import { hitTest } from '../scene/HitTester';
 import { Snapper } from './Snapper';
+import { fmtPt, unitLabel } from '../units';
 
-const mm = (pt: number): string => (Math.round((pt / MM_TO_PT) * 10) / 10).toFixed(1);
+const mm = (pt: number): string => fmtPt(pt);
 
 /** Text tool (T): click a text layer to edit it, click anywhere else to start typing a new one. */
 export class TextTool implements Tool {
@@ -142,6 +143,6 @@ export class ShapeTool implements Tool {
     if (kind !== 'line') ctx.fill(path);
     ctx.stroke(path);
     ctx.restore();
-    drawBadge(ctx, `${mm(r.w)} × ${mm(r.h)} mm`, a.x + (r.w * viewport.zoom) / 2, a.y + r.h * viewport.zoom + 8, renderer.accent);
+    drawBadge(ctx, `${mm(r.w)} × ${mm(r.h)} ${unitLabel()}`, a.x + (r.w * viewport.zoom) / 2, a.y + r.h * viewport.zoom + 8, renderer.accent);
   }
 }
