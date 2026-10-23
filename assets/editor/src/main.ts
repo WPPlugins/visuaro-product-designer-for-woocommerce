@@ -132,21 +132,36 @@ function close(): void {
   document.body.classList.remove('dsgn-modal-open');
 }
 
+/** Close for the full page designer: back to the product page, same site only. */
+function backToProduct(url: string | undefined): (() => void) | undefined {
+  if (!url) return undefined;
+  let target: URL;
+  try {
+    target = new URL(url, window.location.href);
+  } catch {
+    return undefined;
+  }
+  if (target.origin !== window.location.origin) return undefined;
+  return () => window.location.assign(target.href);
+}
+
 async function open(options: OpenOptions = {}): Promise<Editor> {
   const boot = bootstrapData();
   if (!boot) throw new Error('Visuaro bootstrap data missing');
   const mount = document.querySelector<HTMLElement>(`.dsgn-mount[data-dsgn-product="${options.productId ?? boot.productId}"]`) ?? document.querySelector<HTMLElement>('.dsgn-mount');
-  const mode = mount?.dataset.dsgnMode ?? boot.mode;
+  // The mount carries the store's editor_mode setting (modal, inline, fullpage); modal is the product mode.
+  const declared = mount?.dataset.dsgnMode ?? boot.mode;
+  const mode: Bootstrap['mode'] = declared === 'inline' || declared === 'fullpage' ? declared : 'product';
   const inlineRoot = mount?.querySelector<HTMLElement>('[data-dsgn-inline-root]');
   const container = options.container ?? (mode === 'inline' || mode === 'fullpage' ? inlineRoot : null) ?? modalRoot();
   const variationId = options.variationId ?? selectedVariation(productForm(mount)).id;
   if (current) current.destroy();
   const editor = new Editor({
     root: container,
-    bootstrap: { ...boot, productId: options.productId ?? boot.productId, designUuid: options.designUuid ?? mount?.dataset.dsgnDesign ?? boot.designUuid, cartKey: mount?.dataset.dsgnCart ?? boot.cartKey, mode: mode as Bootstrap['mode'] },
+    bootstrap: { ...boot, productId: options.productId ?? boot.productId, designUuid: options.designUuid ?? mount?.dataset.dsgnDesign ?? boot.designUuid, cartKey: mount?.dataset.dsgnCart ?? boot.cartKey, mode },
     variationId,
     onAddToCart: (design) => (options.onAddToCart ? options.onAddToCart(design) : mount ? submitToCart(mount, design, boot) : undefined),
-    onClose: () => close(),
+    onClose: mode === 'product' ? () => close() : mode === 'fullpage' ? backToProduct(boot.productUrl) : undefined,
   });
   current = editor;
   await editor.boot();

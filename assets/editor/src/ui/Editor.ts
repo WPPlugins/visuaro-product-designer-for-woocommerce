@@ -412,7 +412,14 @@ export class Editor implements EditorContext, RouterHost {
     this.renderer.invalidate();
   }
 
+  /** Whether the shopper can leave the designer from inside it (modal and full page, not inline). */
+  canClose(): boolean {
+    return this.bootstrap.mode !== 'inline' && !!this.options.onClose;
+  }
+
   close(): void {
+    if (!this.canClose()) return;
+    if (this.store.dirty && !window.confirm(this.t('confirmClose'))) return;
     this.bus.emit('editor:close', {});
     this.options.onClose?.();
   }

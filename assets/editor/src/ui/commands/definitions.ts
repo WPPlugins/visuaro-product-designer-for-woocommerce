@@ -25,7 +25,7 @@ export function studioCommands(e: Editor): EditorCommand[] {
     { id: 'file.downloadArtwork', group: 'file', label: t('downloadArtwork'), run: () => void a.download(false) },
     { id: 'file.preflight', group: 'file', label: t('preflight'), icon: 'check', run: () => e.openPanel('preflight') },
     { id: 'file.cart', group: 'file', label: first((x) => x.primaryLabel?.(e)) ?? (e.bootstrap.cartKey ? t('updateCart') : t('addToCart')), keys: 'Mod+Enter', global: true, icon: 'cart', run: () => void e.addToCart() },
-    { id: 'file.close', group: 'file', label: t('close'), run: () => e.close(), enabled: () => e.bootstrap.mode === 'product' },
+    { id: 'file.close', group: 'file', label: t('close'), run: () => e.close(), enabled: () => e.canClose() },
     // Edit
     { id: 'edit.undo', group: 'edit', label: t('undo'), keys: 'Mod+Z', icon: 'undo', run: () => e.store.undo(), enabled: () => e.store.canUndo() },
     { id: 'edit.redo', group: 'edit', label: t('redo'), keys: 'Mod+Shift+Z|Mod+Y', icon: 'redo', run: () => e.store.redo(), enabled: () => e.store.canRedo() },

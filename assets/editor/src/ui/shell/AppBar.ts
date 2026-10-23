@@ -77,6 +77,6 @@ export class AppBar {
     this.right.appendChild(h('button', { type: 'button', class: `dsgn-pill dsgn-save dsgn-save--${e.saveState}`, 'data-tip': `${t('save')} ${formatKeys('Mod+S')}`, onClick: () => void e.save('saved') }, icon('save', 15), h('span', { class: 'dsgn-hide-sm' }, saveLabel)));
     this.right.append(...collect((x) => x.appBarEnd?.(e)));
     this.right.appendChild(h('button', { type: 'button', class: 'dsgn-btn dsgn-btn--primary dsgn-btn--sm dsgn-cart', onClick: () => void e.addToCart() }, icon('cart', 16), h('span', null, first((x) => x.primaryLabel?.(e)) ?? (e.bootstrap.cartKey ? t('updateCart') : t('addToCart')))));
-    if (e.bootstrap.mode === 'product') this.right.appendChild(h('button', { type: 'button', class: 'dsgn-iconbtn', 'aria-label': t('close'), 'data-tip': t('close'), onClick: () => e.close() }, icon('close', 18)));
+    if (e.canClose()) this.right.appendChild(h('button', { type: 'button', class: 'dsgn-iconbtn', 'aria-label': t('close'), 'data-tip': t('close'), onClick: () => e.close() }, icon('close', 18)));
   }
 }

@@ -4423,3 +4423,7 @@ msgstr "Personnalisateur de produits Visuaro"
 msgctxt "block description"
 msgid "Embed the product designer for a customizable product."
 msgstr "Intégrez le personnalisateur de produits pour un produit personnalisable."
+
+#: src/Frontend/StudioStrings.php:39
+msgid "Close the designer? Changes that are not saved yet will be lost."
+msgstr "Fermer l’éditeur ? Les modifications qui ne sont pas encore enregistrées seront perdues."

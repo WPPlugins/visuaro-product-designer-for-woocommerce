@@ -88,10 +88,11 @@
 .dsgn-editor .dsgn-start__card{pointer-events:auto;width:min(460px,100%);padding:20px 20px 14px;border:1px solid var(--dsgn-border);border-radius:14px;background:var(--dsgn-surface);box-shadow:var(--dsgn-shadow);text-align:center;animation:dsgn-rise .3s ease-out}
 .dsgn-editor .dsgn-start__card h2{margin:0 0 4px;font-size:17px;font-weight:650;letter-spacing:-.01em}
 .dsgn-editor .dsgn-start__card>p{margin:0 0 14px;color:var(--dsgn-muted);font-size:12.5px}
-.dsgn-editor .dsgn-start__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.dsgn-editor .dsgn-start__action{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--dsgn-border-soft);border-radius:10px;background:var(--dsgn-surface-2);color:var(--dsgn-text);cursor:pointer;transition:border-color .12s,transform .12s}
+.dsgn-editor .dsgn-start__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dsgn-editor .dsgn-start__action{display:grid;grid-template-columns:auto minmax(0,1fr);min-width:0;width:100%;margin:0;height:auto;white-space:normal;font:inherit;line-height:1.3;text-transform:none;letter-spacing:normal;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--dsgn-border-soft);border-radius:10px;background:var(--dsgn-surface-2);color:var(--dsgn-text);cursor:pointer;transition:border-color .12s,transform .12s}
 .dsgn-editor .dsgn-start__action:hover{border-color:var(--dsgn-primary);transform:translateY(-1px)}
 .dsgn-editor .dsgn-start__icon{grid-row:1/3;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:var(--dsgn-active);color:var(--dsgn-primary)}
+.dsgn-editor .dsgn-start__action strong,.dsgn-editor .dsgn-start__action small{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .dsgn-editor .dsgn-start__action strong{font-size:12.5px}
 .dsgn-editor .dsgn-start__action small{color:var(--dsgn-muted);font-size:11px}
 .dsgn-editor .dsgn-start__foot{margin:12px 0 0!important;font-size:11px!important;color:var(--dsgn-faint)!important}

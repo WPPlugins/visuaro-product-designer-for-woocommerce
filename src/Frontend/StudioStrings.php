@@ -36,6 +36,7 @@ final class StudioStrings {
 			'clearGuides' => __( 'Clear guides', 'visuaro-product-designer-for-woocommerce' ),
 			'collapse' => __( 'Collapse', 'visuaro-product-designer-for-woocommerce' ),
 			'confirmNew' => __( 'Start a new design? Everything on every view will be removed. You can undo this.', 'visuaro-product-designer-for-woocommerce' ),
+			'confirmClose' => __( 'Close the designer? Changes that are not saved yet will be lost.', 'visuaro-product-designer-for-woocommerce' ),
 			'copied' => __( 'Copied', 'visuaro-product-designer-for-woocommerce' ),
 			'copy' => __( 'Copy', 'visuaro-product-designer-for-woocommerce' ),
 			'cut' => __( 'Cut', 'visuaro-product-designer-for-woocommerce' ),

@@ -6,7 +6,10 @@ export interface Bootstrap {
   productId: number;
   designUuid: string;
   cartKey: string;
+  /** product: the modal opened from a product page; inline: shortcode or block; fullpage: the designer's own page. */
   mode: 'product' | 'inline' | 'fullpage';
+  /** Product page, where Close returns to from the full page designer. */
+  productUrl?: string;
   locale: string;
   rtl: boolean;
   theme: 'light' | 'dark' | 'auto';

@@ -229,6 +229,8 @@ final class EditorMount {
 			'branding'    => $this->settings->bool( 'show_branding' ),
 			'renderer'    => $this->settings->string( 'renderer_backend' ) ?: 'auto',
 			'cartUrl'     => wc_get_cart_url(),
+			// Close in the full page designer returns here.
+			'productUrl'  => esc_url_raw( (string) get_permalink( $product_id ) ),
 			// Block themes add to the cart through the Store API, which needs its own nonce.
 			'storeApiUrl'   => esc_url_raw( rest_url( 'wc/store/v1/cart/add-item' ) ),
 			'storeApiNonce' => wp_create_nonce( 'wc_store_api' ),

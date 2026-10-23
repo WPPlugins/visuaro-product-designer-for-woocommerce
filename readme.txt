@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,6 +185,10 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.3.1 - 2026-10-23 =
+* Fix: Shoppers can close the designer again. In the default modal mode, File, Close and the close button in the top bar were unavailable, so the designer could only be left by adding the product to the cart. In full page mode, Close now returns to the product page. If there are unsaved changes, the designer asks first.
+* Fix: The "Start your design" card no longer spills outside its box with longer translations (such as French) or with themes that stop button text from wrapping.
+
 = 1.3.0 - 2026-10-22 =
 * New: Measurement unit setting (Settings, General): show and enter sizes in millimetres, centimetres or inches. It applies to the designer (print area size, rulers, object size and position, guides and the snapping grid), the product Designer tab and the template editor. Sizes are stored exactly, so switching never changes products, templates, designs or print files.
 * New: French translation for France and Canada is included and used automatically on French sites. Other French variants use it too, and a WordPress.org language pack takes over once one exists.
@@ -250,6 +254,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Shoppers can close the designer again without adding to the cart. Recommended for every store.
 
 = 1.3.0 =
 Adds a measurement unit setting (millimetres, centimetres or inches) and a French translation. Existing sizes are not changed.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.3.0\n"
+"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visuaro-product-designer-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T09:37:21+00:00\n"
+"POT-Creation-Date: 2026-10-23T08:43:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visuaro-product-designer-for-woocommerce\n"
@@ -202,7 +202,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:59
 #: src/Admin/TemplateEditorStrings.php:91
-#: src/Frontend/StudioStrings.php:249
+#: src/Frontend/StudioStrings.php:250
 msgid "Shape"
 msgstr ""
 
@@ -222,7 +222,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:61
 #: src/Admin/TemplateEditorStrings.php:81
-#: src/Frontend/StudioStrings.php:180
+#: src/Frontend/StudioStrings.php:181
 msgid "Safe zone"
 msgstr ""
 
@@ -807,7 +807,7 @@ msgstr ""
 
 #. translators: %s: link
 #: src/Admin/Screens/TemplateLibraryScreen.php:35
-#: src/Frontend/StudioStrings.php:218
+#: src/Frontend/StudioStrings.php:219
 #: templates/admin/dashboard.php:33
 msgid "Templates"
 msgstr ""
@@ -824,21 +824,21 @@ msgstr ""
 
 #: src/Admin/Settings/Settings.php:128
 #: src/Admin/TemplateEditorStrings.php:88
-#: src/Frontend/StudioStrings.php:162
+#: src/Frontend/StudioStrings.php:163
 msgctxt "centimetres, unit abbreviation"
 msgid "cm"
 msgstr ""
 
 #: src/Admin/Settings/Settings.php:130
 #: src/Admin/TemplateEditorStrings.php:89
-#: src/Frontend/StudioStrings.php:163
+#: src/Frontend/StudioStrings.php:164
 msgctxt "inches, unit abbreviation"
 msgid "in"
 msgstr ""
 
 #: src/Admin/Settings/Settings.php:132
 #: src/Admin/TemplateEditorStrings.php:87
-#: src/Frontend/StudioStrings.php:155
+#: src/Frontend/StudioStrings.php:156
 msgctxt "millimetres, unit abbreviation"
 msgid "mm"
 msgstr ""
@@ -916,12 +916,12 @@ msgid "Dark puts the focus on the product and the artwork, like professional des
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:78
-#: src/Frontend/StudioStrings.php:228
+#: src/Frontend/StudioStrings.php:229
 msgid "Dark"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:79
-#: src/Frontend/StudioStrings.php:229
+#: src/Frontend/StudioStrings.php:230
 msgid "Light"
 msgstr ""
 
@@ -1526,7 +1526,7 @@ msgid "Drag the box to place the area. Corners resize at the real aspect ratio, 
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:55
-#: src/Frontend/StudioStrings.php:196
+#: src/Frontend/StudioStrings.php:197
 msgid "Rectangle"
 msgstr ""
 
@@ -1544,7 +1544,7 @@ msgid "Rounded corners"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:59
-#: src/Frontend/StudioStrings.php:192
+#: src/Frontend/StudioStrings.php:193
 msgid "Ellipse"
 msgstr ""
 
@@ -1553,7 +1553,7 @@ msgid "Oval or circle"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:61
-#: src/Frontend/StudioStrings.php:195
+#: src/Frontend/StudioStrings.php:196
 msgid "Polygon"
 msgstr ""
 
@@ -1620,13 +1620,13 @@ msgid "Name"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:78
-#: src/Frontend/StudioStrings.php:256
+#: src/Frontend/StudioStrings.php:257
 #: templates/admin/product-tab.php:70
 msgid "Width"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:79
-#: src/Frontend/StudioStrings.php:66
+#: src/Frontend/StudioStrings.php:67
 #: templates/admin/product-tab.php:71
 msgid "Height"
 msgstr ""
@@ -1697,7 +1697,7 @@ msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:103
 #: src/Frontend/I18n.php:57
-#: src/Frontend/StudioStrings.php:91
+#: src/Frontend/StudioStrings.php:92
 #: templates/admin/templates.php:88
 #: templates/myaccount/saved-designs.php:37
 msgid "Duplicate"
@@ -1740,7 +1740,7 @@ msgid "View name (Back, Sleeve, Lid...)"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:114
-#: src/Frontend/StudioStrings.php:86
+#: src/Frontend/StudioStrings.php:87
 msgid "Colour"
 msgstr ""
 
@@ -2288,7 +2288,7 @@ msgid "Close"
 msgstr ""
 
 #: src/Frontend/I18n.php:56
-#: src/Frontend/StudioStrings.php:89
+#: src/Frontend/StudioStrings.php:90
 #: templates/admin/clipart.php:114
 #: templates/admin/templates.php:89
 #: templates/myaccount/saved-designs.php:39
@@ -2304,22 +2304,22 @@ msgid "Send backward"
 msgstr ""
 
 #: src/Frontend/I18n.php:60
-#: src/Frontend/StudioStrings.php:99
+#: src/Frontend/StudioStrings.php:100
 msgid "Lock"
 msgstr ""
 
 #: src/Frontend/I18n.php:61
-#: src/Frontend/StudioStrings.php:113
+#: src/Frontend/StudioStrings.php:114
 msgid "Unlock"
 msgstr ""
 
 #: src/Frontend/I18n.php:62
-#: src/Frontend/StudioStrings.php:98
+#: src/Frontend/StudioStrings.php:99
 msgid "Hide"
 msgstr ""
 
 #: src/Frontend/I18n.php:63
-#: src/Frontend/StudioStrings.php:109
+#: src/Frontend/StudioStrings.php:110
 msgid "Show"
 msgstr ""
 
@@ -2328,12 +2328,12 @@ msgid "Properties"
 msgstr ""
 
 #: src/Frontend/I18n.php:65
-#: src/Frontend/StudioStrings.php:95
+#: src/Frontend/StudioStrings.php:96
 msgid "Font"
 msgstr ""
 
 #: src/Frontend/I18n.php:66
-#: src/Frontend/StudioStrings.php:202
+#: src/Frontend/StudioStrings.php:203
 #: src/Privacy/PrivacyHandlers.php:128
 msgid "Size"
 msgstr ""
@@ -2343,7 +2343,7 @@ msgid "Color"
 msgstr ""
 
 #: src/Frontend/I18n.php:68
-#: src/Frontend/StudioStrings.php:93
+#: src/Frontend/StudioStrings.php:94
 msgid "Fill"
 msgstr ""
 
@@ -2353,13 +2353,13 @@ msgid "Outline"
 msgstr ""
 
 #: src/Frontend/I18n.php:70
-#: src/Frontend/StudioStrings.php:102
+#: src/Frontend/StudioStrings.php:103
 msgid "Opacity"
 msgstr ""
 
 #: src/Frontend/I18n.php:72
-#: src/Frontend/StudioStrings.php:82
-#: src/Frontend/StudioStrings.php:125
+#: src/Frontend/StudioStrings.php:83
+#: src/Frontend/StudioStrings.php:126
 msgid "Align"
 msgstr ""
 
@@ -2556,12 +2556,12 @@ msgid "Offset"
 msgstr ""
 
 #: src/Frontend/I18n.php:126
-#: src/Frontend/StudioStrings.php:85
+#: src/Frontend/StudioStrings.php:86
 msgid "Blend mode"
 msgstr ""
 
 #: src/Frontend/I18n.php:127
-#: src/Frontend/StudioStrings.php:88
+#: src/Frontend/StudioStrings.php:89
 msgid "Crop"
 msgstr ""
 
@@ -2914,749 +2914,753 @@ msgid "Start a new design? Everything on every view will be removed. You can und
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:39
-msgid "Copied"
+msgid "Close the designer? Changes that are not saved yet will be lost."
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:40
-msgid "Copy"
+msgid "Copied"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:41
-msgid "Cut"
+msgid "Copy"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:42
-msgid "Default colours"
+msgid "Cut"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:43
-msgid "Deselect"
+msgid "Default colours"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:44
-msgid "Document colours"
+msgid "Deselect"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:45
-msgid "Download artwork (PNG)"
+msgid "Document colours"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:46
-msgid "Download preview (PNG)"
+msgid "Download artwork (PNG)"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:47
-msgid "Elements"
+msgid "Download preview (PNG)"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:48
-msgid "Expand"
+msgid "Elements"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:49
-msgid "Fill closed paths"
+msgid "Expand"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:50
-msgid "Fit to safe zone"
+msgid "Fill closed paths"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:51
-msgid "Increase font size"
+msgid "Fit to safe zone"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:52
-msgid "Decrease font size"
+msgid "Increase font size"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:53
-msgid "Font weight"
+msgid "Decrease font size"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:54
-msgid "Foreground colour"
+msgid "Font weight"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:55
-msgid "Full screen"
+msgid "Foreground colour"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:56
-msgid "Brush size"
+msgid "Full screen"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:57
-msgid "Resize from the centre"
+msgid "Brush size"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:58
-msgid "Constrain to an axis or ratio"
+msgid "Resize from the centre"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:59
-msgid "Duplicate while moving"
+msgid "Constrain to an axis or ratio"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:60
-msgid "Edit text or enter a group"
+msgid "Duplicate while moving"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:61
-msgid "Nudge the selection"
+msgid "Edit text or enter a group"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:62
-msgid "Pan the canvas"
+msgid "Nudge the selection"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:63
-msgid "Zoom the canvas"
+msgid "Pan the canvas"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:64
-msgid "Mouse and touch"
+msgid "Zoom the canvas"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:65
-#: src/Frontend/StudioStrings.php:97
+msgid "Mouse and touch"
+msgstr ""
+
+#: src/Frontend/StudioStrings.php:66
+#: src/Frontend/StudioStrings.php:98
 msgid "Group"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:67
+#: src/Frontend/StudioStrings.php:68
 msgid "Hex"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:68
+#: src/Frontend/StudioStrings.php:69
 msgid "Hide or show"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:69
+#: src/Frontend/StudioStrings.php:70
 msgid "Brush: drag to paint smooth vector strokes. [ and ] change the size."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:70
+#: src/Frontend/StudioStrings.php:71
 msgid "Click anywhere to pick a colour for the selection."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:71
+#: src/Frontend/StudioStrings.php:72
 msgid "Drag to pan. Hold Space with any tool to pan."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:72
+#: src/Frontend/StudioStrings.php:73
 msgid "Click for corners, drag for curves, click the first point to close, Enter to finish."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:73
+#: src/Frontend/StudioStrings.php:74
 msgid "Click to select, drag to move, Shift to add, Alt drag to duplicate."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:74
+#: src/Frontend/StudioStrings.php:75
 msgid "Drag to draw. Shift keeps it regular, Alt draws from the centre."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:75
+#: src/Frontend/StudioStrings.php:76
 msgid "Click on the canvas to type, or click text to edit it."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:76
+#: src/Frontend/StudioStrings.php:77
 msgid "Click to zoom in, Alt click to zoom out, drag to zoom to an area."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:77
+#: src/Frontend/StudioStrings.php:78
 msgid "Add layout"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:78
+#: src/Frontend/StudioStrings.php:79
 msgid "Add image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:79
+#: src/Frontend/StudioStrings.php:80
 msgid "Add path"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:80
+#: src/Frontend/StudioStrings.php:81
 msgid "Add shape"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:81
+#: src/Frontend/StudioStrings.php:82
 msgid "Add text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:83
-#: src/Frontend/StudioStrings.php:126
+#: src/Frontend/StudioStrings.php:84
+#: src/Frontend/StudioStrings.php:127
 msgid "Arrange"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:84
+#: src/Frontend/StudioStrings.php:85
 msgid "Background"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:87
+#: src/Frontend/StudioStrings.php:88
 msgid "Product colour"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:90
+#: src/Frontend/StudioStrings.php:91
 msgid "Distribute"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:92
-#: src/Frontend/StudioStrings.php:127
+#: src/Frontend/StudioStrings.php:93
+#: src/Frontend/StudioStrings.php:128
 #: templates/admin/templates.php:87
 msgid "Edit"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:94
+#: src/Frontend/StudioStrings.php:95
 msgid "Flip"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:96
+#: src/Frontend/StudioStrings.php:97
 msgid "Font size"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:100
-#: src/Frontend/StudioStrings.php:248
+#: src/Frontend/StudioStrings.php:101
+#: src/Frontend/StudioStrings.php:249
 msgid "Move"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:101
-#: src/Frontend/StudioStrings.php:141
+#: src/Frontend/StudioStrings.php:102
+#: src/Frontend/StudioStrings.php:142
 msgid "New design"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:103
-#: src/Frontend/StudioStrings.php:148
+#: src/Frontend/StudioStrings.php:104
+#: src/Frontend/StudioStrings.php:149
 msgid "Paste"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:104
-#: src/Frontend/StudioStrings.php:170
+#: src/Frontend/StudioStrings.php:105
+#: src/Frontend/StudioStrings.php:171
 msgid "Rename"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:105
+#: src/Frontend/StudioStrings.php:106
 msgid "Reorder"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:106
-#: src/Frontend/StudioStrings.php:171
+#: src/Frontend/StudioStrings.php:107
+#: src/Frontend/StudioStrings.php:172
 msgid "Replace image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:107
+#: src/Frontend/StudioStrings.php:108
 msgid "Resize"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:108
+#: src/Frontend/StudioStrings.php:109
 msgid "Rotate"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:110
+#: src/Frontend/StudioStrings.php:111
 msgid "Stroke"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:111
+#: src/Frontend/StudioStrings.php:112
 msgid "Edit text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:112
-#: src/Frontend/StudioStrings.php:253
+#: src/Frontend/StudioStrings.php:113
+#: src/Frontend/StudioStrings.php:254
 msgid "Ungroup"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:114
+#: src/Frontend/StudioStrings.php:115
 msgid "History"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:115
+#: src/Frontend/StudioStrings.php:116
 #: templates/myaccount/saved-designs.php:32
 msgid "Open"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:116
+#: src/Frontend/StudioStrings.php:117
 msgid "issue"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:117
+#: src/Frontend/StudioStrings.php:118
 msgid "issues"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:118
+#: src/Frontend/StudioStrings.php:119
 msgid "layers"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:119
+#: src/Frontend/StudioStrings.php:120
 msgid "layers selected"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:120
+#: src/Frontend/StudioStrings.php:121
 msgid "LH"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:121
+#: src/Frontend/StudioStrings.php:122
 msgid "Library"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:122
+#: src/Frontend/StudioStrings.php:123
 msgid "Lock guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:123
+#: src/Frontend/StudioStrings.php:124
 msgid "Lock or unlock"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:124
+#: src/Frontend/StudioStrings.php:125
 msgid "Menu"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:128
+#: src/Frontend/StudioStrings.php:129
 msgid "Export"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:129
+#: src/Frontend/StudioStrings.php:130
 msgid "File"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:130
+#: src/Frontend/StudioStrings.php:131
 msgid "Guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:131
+#: src/Frontend/StudioStrings.php:132
 msgid "Help"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:132
+#: src/Frontend/StudioStrings.php:133
 msgid "Object"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:133
+#: src/Frontend/StudioStrings.php:134
 #: templates/admin/clipart.php:178
 #: templates/admin/production-queue.php:55
 msgid "Select"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:134
+#: src/Frontend/StudioStrings.php:135
 msgid "Theme"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:135
+#: src/Frontend/StudioStrings.php:136
 msgid "Transform"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:136
-#: src/Frontend/StudioStrings.php:250
+#: src/Frontend/StudioStrings.php:137
+#: src/Frontend/StudioStrings.php:251
 #: templates/admin/dashboard.php:46
 #: templates/admin/status.php:55
 msgid "Type"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:137
+#: src/Frontend/StudioStrings.php:138
 msgid "View"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:138
+#: src/Frontend/StudioStrings.php:139
 msgid "Window"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:139
+#: src/Frontend/StudioStrings.php:140
 msgid "My designs"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:140
+#: src/Frontend/StudioStrings.php:141
 msgid "Navigator"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:142
+#: src/Frontend/StudioStrings.php:143
 msgid "You have no saved designs for this product yet."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:143
+#: src/Frontend/StudioStrings.php:144
 msgid "No layers yet. Add text, an image or a shape."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:144
+#: src/Frontend/StudioStrings.php:145
 #: templates/admin/clipart.php:72
 msgid "None"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:145
+#: src/Frontend/StudioStrings.php:146
 msgid "Op"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:146
+#: src/Frontend/StudioStrings.php:147
 msgid "Tool options"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:147
+#: src/Frontend/StudioStrings.php:148
 msgid "Panels"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:149
+#: src/Frontend/StudioStrings.php:150
 msgid "Paste in place"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:150
+#: src/Frontend/StudioStrings.php:151
 msgid "Click for corners, drag for curves, Enter to finish."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:151
+#: src/Frontend/StudioStrings.php:152
 msgid "Path"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:152
+#: src/Frontend/StudioStrings.php:153
 msgid "Upload image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:153
+#: src/Frontend/StudioStrings.php:154
 msgid "Horizontal position"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:154
+#: src/Frontend/StudioStrings.php:155
 msgid "Vertical position"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:156
+#: src/Frontend/StudioStrings.php:157
 msgctxt "default name of a new text layer"
 msgid "Text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:157
+#: src/Frontend/StudioStrings.php:158
 msgctxt "default name of a new image layer"
 msgid "Image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:158
+#: src/Frontend/StudioStrings.php:159
 msgctxt "default name of a new QR code layer"
 msgid "QR code"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:159
+#: src/Frontend/StudioStrings.php:160
 msgctxt "default name of a new barcode layer"
 msgid "Barcode"
 msgstr ""
 
 #. translators: shown after the number 1 in the layers panel, as in "1 layer"
-#: src/Frontend/StudioStrings.php:161
+#: src/Frontend/StudioStrings.php:162
 msgid "layer"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:164
+#: src/Frontend/StudioStrings.php:165
 msgid "Print guides (bleed and safe zone)"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:165
+#: src/Frontend/StudioStrings.php:166
 msgid "Print ready"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:166
+#: src/Frontend/StudioStrings.php:167
 msgid "Quick start"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:167
+#: src/Frontend/StudioStrings.php:168
 msgid "R"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:168
+#: src/Frontend/StudioStrings.php:169
 msgid "Recent"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:169
+#: src/Frontend/StudioStrings.php:170
 msgid "Recently used"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:172
+#: src/Frontend/StudioStrings.php:173
 msgid "Reset rotation"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:173
+#: src/Frontend/StudioStrings.php:174
 msgid "Reset workspace"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:174
+#: src/Frontend/StudioStrings.php:175
 msgid "Resize panels"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:175
+#: src/Frontend/StudioStrings.php:176
 msgid "Resolution"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:176
+#: src/Frontend/StudioStrings.php:177
 msgid "right click to remove"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:177
+#: src/Frontend/StudioStrings.php:178
 msgid "Rotate 90° left"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:178
+#: src/Frontend/StudioStrings.php:179
 msgid "Rotate 90° right"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:179
+#: src/Frontend/StudioStrings.php:180
 msgid "Rulers"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:181
+#: src/Frontend/StudioStrings.php:182
 msgid "Save as copy"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:182
+#: src/Frontend/StudioStrings.php:183
 msgid "Save swatch"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:183
+#: src/Frontend/StudioStrings.php:184
 msgid "Saved swatches"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:184
+#: src/Frontend/StudioStrings.php:185
 msgid "Search fonts"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:185
+#: src/Frontend/StudioStrings.php:186
 #: templates/admin/clipart.php:159
 #: templates/admin/production-queue.php:43
 msgid "Select all"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:186
+#: src/Frontend/StudioStrings.php:187
 msgid "Select next layer"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:187
+#: src/Frontend/StudioStrings.php:188
 msgid "Select previous layer"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:188
+#: src/Frontend/StudioStrings.php:189
 msgid "Selection"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:189
+#: src/Frontend/StudioStrings.php:190
 msgid "Send to back"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:190
+#: src/Frontend/StudioStrings.php:191
 msgid "Drag on the canvas to draw."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:191
+#: src/Frontend/StudioStrings.php:192
 msgid "Arrow"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:193
+#: src/Frontend/StudioStrings.php:194
 msgid "Heart"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:194
+#: src/Frontend/StudioStrings.php:195
 msgid "Line"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:197
+#: src/Frontend/StudioStrings.php:198
 msgid "Star"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:198
+#: src/Frontend/StudioStrings.php:199
 msgid "Triangle"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:199
+#: src/Frontend/StudioStrings.php:200
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:200
+#: src/Frontend/StudioStrings.php:201
 msgid "Show guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:201
+#: src/Frontend/StudioStrings.php:202
 msgid "Show product"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:203
+#: src/Frontend/StudioStrings.php:204
 msgid "Smoothing"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:204
+#: src/Frontend/StudioStrings.php:205
 msgid "Snap"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:205
+#: src/Frontend/StudioStrings.php:206
 msgid "Tip: drop or paste images anywhere on the canvas."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:206
+#: src/Frontend/StudioStrings.php:207
 msgid "Shapes, lines and icons"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:207
+#: src/Frontend/StudioStrings.php:208
 msgid "Editable ready made layouts"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:208
+#: src/Frontend/StudioStrings.php:209
 msgid "Pick a starting point. Everything stays editable."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:209
+#: src/Frontend/StudioStrings.php:210
 msgid "Headlines, names and quotes"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:210
+#: src/Frontend/StudioStrings.php:211
 msgid "Start your design"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:211
+#: src/Frontend/StudioStrings.php:212
 msgid "Photos, logos and SVG"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:212
+#: src/Frontend/StudioStrings.php:213
 msgid "Club badge"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:213
+#: src/Frontend/StudioStrings.php:214
 msgid "Made with love"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:214
+#: src/Frontend/StudioStrings.php:215
 msgid "Stacked words"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:215
+#: src/Frontend/StudioStrings.php:216
 msgid "Bold statement"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:216
+#: src/Frontend/StudioStrings.php:217
 msgid "Retro sunset"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:217
+#: src/Frontend/StudioStrings.php:218
 msgid "Team name and number"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:219
+#: src/Frontend/StudioStrings.php:220
 msgid "Add a layout, then double click any text inside to make it yours."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:220
+#: src/Frontend/StudioStrings.php:221
 msgid "Stroke width"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:221
+#: src/Frontend/StudioStrings.php:222
 msgid "Swap colours"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:222
+#: src/Frontend/StudioStrings.php:223
 msgid "Swatches"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:223
+#: src/Frontend/StudioStrings.php:224
 msgid "Centre text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:224
+#: src/Frontend/StudioStrings.php:225
 msgid "Justify text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:225
+#: src/Frontend/StudioStrings.php:226
 msgid "Align text left"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:226
+#: src/Frontend/StudioStrings.php:227
 msgid "Align text right"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:227
+#: src/Frontend/StudioStrings.php:228
 msgid "Match system"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:230
+#: src/Frontend/StudioStrings.php:231
 msgid "Pick a colour in the Colour panel or with the eyedropper (I). It applies to the fill or stroke of the selection."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:231
+#: src/Frontend/StudioStrings.php:232
 msgid "Colour anything"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:232
+#: src/Frontend/StudioStrings.php:233
 msgid "Drag from a ruler to add a guide. Objects snap to guides, the print area and each other. Drag a guide back to the ruler to remove it."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:233
+#: src/Frontend/StudioStrings.php:234
 msgid "Rulers and guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:234
+#: src/Frontend/StudioStrings.php:235
 msgid "Double click a layer name to rename it. Select several layers and press Ctrl or Cmd plus G to group them."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:235
+#: src/Frontend/StudioStrings.php:236
 msgid "Organise layers"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:236
+#: src/Frontend/StudioStrings.php:237
 msgid "With the pen (P), click to place corners and drag to pull smooth curves. Click the first point to close the shape."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:237
+#: src/Frontend/StudioStrings.php:238
 msgid "Draw your own shapes"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:238
+#: src/Frontend/StudioStrings.php:239
 msgid "The print check watches resolution, safe zones and text size as you work, and fixes most issues in one click."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:239
+#: src/Frontend/StudioStrings.php:240
 msgid "Print ready every time"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:240
+#: src/Frontend/StudioStrings.php:241
 msgid "Hold Shift to add to the selection, Alt drag to duplicate, and use the arrow keys to nudge."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:241
+#: src/Frontend/StudioStrings.php:242
 msgid "Select and move"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:242
+#: src/Frontend/StudioStrings.php:243
 msgid "Tips"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:243
+#: src/Frontend/StudioStrings.php:244
 msgid "Show panels"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:244
+#: src/Frontend/StudioStrings.php:245
 msgid "Brush"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:245
+#: src/Frontend/StudioStrings.php:246
 msgid "Eyedropper"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:246
+#: src/Frontend/StudioStrings.php:247
 msgid "Hand"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:247
+#: src/Frontend/StudioStrings.php:248
 msgid "Pen"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:251
-#: src/Frontend/StudioStrings.php:257
+#: src/Frontend/StudioStrings.php:252
+#: src/Frontend/StudioStrings.php:258
 msgid "Zoom"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:252
+#: src/Frontend/StudioStrings.php:253
 #: templates/admin/status.php:38
 msgid "Tools"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:254
+#: src/Frontend/StudioStrings.php:255
 #: templates/myaccount/saved-designs.php:26
 msgid "Untitled design"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:255
+#: src/Frontend/StudioStrings.php:256
 msgid "Uploads"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:258
+#: src/Frontend/StudioStrings.php:259
 msgid "Zoom to selection"
 msgstr ""
 
