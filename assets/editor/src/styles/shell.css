@@ -95,6 +95,7 @@
 .dsgn-editor .dsgn-start__action strong,.dsgn-editor .dsgn-start__action small{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .dsgn-editor .dsgn-start__action strong{font-size:12.5px}
 .dsgn-editor .dsgn-start__action small{color:var(--dsgn-muted);font-size:11px}
+.dsgn-editor .dsgn-ready:not(:empty)~.dsgn-starters-empty{display:none}
 .dsgn-editor .dsgn-start__foot{margin:12px 0 0!important;font-size:11px!important;color:var(--dsgn-faint)!important}
 /* Dock */
 .dsgn-editor .dsgn-dock{position:relative;display:flex;flex-direction:column;width:var(--dsgn-dock-w,300px);flex:none;background:var(--dsgn-surface);border-left:1px solid var(--dsgn-border-soft);min-height:0;z-index:3}

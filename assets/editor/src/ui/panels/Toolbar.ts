@@ -5,7 +5,7 @@ import { createText, createShape, createImage, createQr, createBarcode, createPa
 import { SHAPE_LIBRARY } from '../../engine/vector/ShapeFactory';
 import type { ShapeKind, TextLayer, Layer } from '../../types/document';
 import type { AssetDto } from '../../types/config';
-import { startersPanel } from '../library/StartersPanel';
+import { startersAvailable, startersPanel } from '../library/StartersPanel';
 
 export interface LibraryTab {
   name: 'text' | 'uploads' | 'shapes' | 'clipart' | 'qr' | 'stickers' | 'starters';
@@ -21,7 +21,7 @@ export function libraryTabs(ctx: EditorContext): LibraryTab[] {
   return [
     { name: 'uploads', label: t('uploads'), icon: 'upload', enabled: s.allow_uploads !== false },
     { name: 'text', label: t('textStyles'), icon: 'text', enabled: s.allow_text !== false },
-    { name: 'starters', label: t('starters'), icon: 'wand', enabled: s.allow_text !== false || s.allow_shapes !== false },
+    { name: 'starters', label: t('starters'), icon: 'wand', enabled: startersAvailable(ctx) },
     { name: 'shapes', label: t('elements'), icon: 'shapes', enabled: s.allow_shapes !== false },
     { name: 'clipart', label: t('clipart'), icon: 'clipart', enabled: s.allow_clipart !== false && ctx.config.clipart.length > 0 },
     { name: 'stickers', label: t('stickers'), icon: 'sticker', enabled: s.allow_clipart !== false },

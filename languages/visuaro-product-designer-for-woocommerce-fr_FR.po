@@ -4427,3 +4427,39 @@ msgstr "Intégrez le personnalisateur de produits pour un produit personnalisabl
 #: src/Frontend/StudioStrings.php:39
 msgid "Close the designer? Changes that are not saved yet will be lost."
 msgstr "Fermer l’éditeur ? Les modifications qui ne sont pas encore enregistrées seront perdues."
+
+#: src/Frontend/StudioStrings.php
+msgid "No templates for this product yet."
+msgstr "Aucun modèle pour ce produit pour le moment."
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "Designer opens with"
+msgstr "L’éditeur s’ouvre sur"
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "What customers see first when they open the designer on a blank design."
+msgstr "Ce que vos clients voient en premier lorsqu’ils ouvrent l’éditeur sur une création vierge."
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "The start card offers four ways to begin: add text, upload an image, pick a template or add a shape. Choose Templates panel to open the list of templates straight away, which suits stores that sell mostly ready-made layouts. A design that already has content always opens as it is."
+msgstr "La carte de démarrage propose quatre façons de commencer : ajouter du texte, téléverser une image, choisir un modèle ou ajouter une forme. Choisissez Panneau des modèles pour afficher directement la liste des modèles, idéal pour les boutiques qui vendent surtout des mises en page prêtes à l’emploi. Une création qui a déjà du contenu s’ouvre toujours telle quelle."
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "Start card"
+msgstr "Carte de démarrage"
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "Templates panel"
+msgstr "Panneau des modèles"
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "Built-in layouts"
+msgstr "Mises en page incluses"
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "Show the example layouts included with Visuaro (such as Good vibes and Adventure club) in the Templates panel."
+msgstr "Afficher les mises en page d’exemple incluses avec Visuaro (comme Good vibes et Adventure club) dans le panneau des modèles."
+
+#: src/Admin/Settings/SettingsSchema.php
+msgid "Turn this off to offer only your own ready-made designs, which you create with Visuaro Pro. When there is nothing to offer, the Templates panel and its buttons are hidden."
+msgstr "Désactivez cette option pour ne proposer que vos propres créations prêtes à l’emploi, que vous créez avec Visuaro Pro. Lorsqu’il n’y a rien à proposer, le panneau des modèles et ses boutons sont masqués."

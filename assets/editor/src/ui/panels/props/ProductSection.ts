@@ -1,5 +1,6 @@
 import { h, icon, colorInput } from '../../dom';
 import { collect } from '../../extensions';
+import { startersAvailable } from '../../library/StartersPanel';
 import type { EditorContext } from '../../EditorContext';
 import type { Editor } from '../../Editor';
 import { UpdateDocumentCommand } from '../../../core/history/Command';
@@ -42,7 +43,7 @@ export function productSection(ctx: EditorContext, body: HTMLElement): void {
   const quick = h('div', { class: 'dsgn-quick' },
     h('button', { type: 'button', class: 'dsgn-quick__btn', onClick: () => e.setTool('text') }, icon('text', 18), h('span', null, t('addText'))),
     h('button', { type: 'button', class: 'dsgn-quick__btn', onClick: () => e.commands.run('file.place') }, icon('upload', 18), h('span', null, t('placeImage'))),
-    h('button', { type: 'button', class: 'dsgn-quick__btn', onClick: () => ctx.openPanel('starters') }, icon('wand', 18), h('span', null, t('starters'))),
+    startersAvailable(ctx) ? h('button', { type: 'button', class: 'dsgn-quick__btn', onClick: () => ctx.openPanel('starters') }, icon('wand', 18), h('span', null, t('starters'))) : null,
     h('button', { type: 'button', class: 'dsgn-quick__btn', onClick: () => ctx.openPanel('shapes') }, icon('shapes', 18), h('span', null, t('elements'))),
   );
   body.append(h('h4', null, t('quickStart')), quick, h('button', { type: 'button', class: 'dsgn-linkbtn', onClick: () => e.dialogs.shortcuts() }, icon('keyboard', 15), h('span', null, t('shortcuts'))));

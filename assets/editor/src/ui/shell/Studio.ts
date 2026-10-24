@@ -16,6 +16,7 @@ import { ColorPanel } from '../panels/ColorPanel';
 import { NavigatorPanel } from '../panels/NavigatorPanel';
 import { createText } from '../../core/state/LayerFactory';
 import { collect } from '../extensions';
+import { startersAvailable } from '../library/StartersPanel';
 
 /**
  * Studio layout: app bar, options bar, tool palette, asset library drawer,
@@ -58,7 +59,7 @@ export class Studio {
           ...[
             allow.allow_text !== false ? start(t('addText'), t('startTextHint'), 'text', () => this.addStarterText()) : null,
             allow.allow_uploads !== false ? start(t('placeImage'), t('startUploadHint'), 'upload', () => e.commands.run('file.place')) : null,
-            allow.allow_text !== false || allow.allow_shapes !== false ? start(t('starters'), t('startStartersHint'), 'wand', () => e.openPanel('starters')) : null,
+            startersAvailable(e) ? start(t('starters'), t('startStartersHint'), 'wand', () => e.openPanel('starters')) : null,
             allow.allow_shapes !== false ? start(t('shapes'), t('startShapesHint'), 'shapes', () => e.openPanel('shapes')) : null,
           ].filter((el): el is HTMLElement => el !== null),
         ),
@@ -94,7 +95,8 @@ export class Studio {
     this.library.update();
     this.dock.update();
     const view = this.e.store.view();
-    this.empty.hidden = !view || view.layers.length > 0 || this.e.workspace.s.tool !== 'select';
+    // The start card steps aside while the Templates panel is open; it offers the same choices.
+    this.empty.hidden = !view || view.layers.length > 0 || this.e.workspace.s.tool !== 'select' || this.e.activePanel === 'starters';
     this.backdrop.hidden = !(this.e.isMobile() && (this.e.workspace.s.sheet || this.e.activePanel));
     this.e.rootEl.classList.toggle('has-library', !!this.e.activePanel);
   }

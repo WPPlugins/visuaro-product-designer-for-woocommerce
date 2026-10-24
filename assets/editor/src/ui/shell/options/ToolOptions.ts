@@ -5,6 +5,7 @@ import { cmdIcon, labelChip } from './common';
 import { scrubField, segmented } from '../../controls/Fields';
 import { colorChip } from '../../controls/ColorField';
 import { SHAPE_KINDS, shapeIcon } from '../ToolPalette';
+import { startersAvailable } from '../../library/StartersPanel';
 
 /** Options for tools that are not editing a selection. */
 export function toolOptions(e: Editor, b: OptionsBuild): boolean {
@@ -66,7 +67,8 @@ export function toolOptions(e: Editor, b: OptionsBuild): boolean {
     b.add(labelChip(t('toolSelect'), 'cursor'));
     b.sep();
     const quick = (label: string, iconName: string, run: () => void): HTMLElement => h('button', { type: 'button', class: 'dsgn-btn dsgn-btn--sm', onClick: run }, icon(iconName, 15), h('span', null, label));
-    b.add(quick(t('addText'), 'text', () => e.setTool('text')), quick(t('placeImage'), 'upload', () => e.commands.run('file.place')), quick(t('shapes'), 'shapes', () => e.openPanel('shapes')), quick(t('starters'), 'wand', () => e.openPanel('starters')));
+    b.add(quick(t('addText'), 'text', () => e.setTool('text')), quick(t('placeImage'), 'upload', () => e.commands.run('file.place')), quick(t('shapes'), 'shapes', () => e.openPanel('shapes')));
+    if (startersAvailable(e)) b.add(quick(t('starters'), 'wand', () => e.openPanel('starters')));
     b.sep();
     b.add(h('span', { class: 'dsgn-opt__hint' }, t('hintSelect')));
     return true;

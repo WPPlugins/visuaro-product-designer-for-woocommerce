@@ -5,12 +5,29 @@ import { paintLayer } from '../../core/render/LayerPainter';
 import { extensions } from '../extensions';
 import type { Editor } from '../Editor';
 
+/** Built-in layouts, unless the store turned them off (Settings, General). */
+export function builtInStarters(ctx: EditorContext): boolean {
+  return ctx.config.settings.starter_layouts !== false;
+}
+
+/** Whether the Templates panel has anything to offer: built-in layouts or store designs (Visuaro Pro). */
+export function startersAvailable(ctx: EditorContext): boolean {
+  const s = ctx.config.config.settings;
+  if (s.allow_text === false && s.allow_shapes === false) return false;
+  return builtInStarters(ctx) || extensions().some((x) => !!x.starters);
+}
+
 /** Grid of design starters with live previews rendered from their layers. */
 export function startersPanel(ctx: EditorContext, body: HTMLElement): void {
   const t = ctx.t;
   const font = ctx.config.fonts[0]?.family ?? 'Arial';
   // Store authored designs (Visuaro Pro) come before the built-in layouts.
   for (const x of extensions()) x.starters?.(ctx as unknown as Editor, body);
+  if (!builtInStarters(ctx)) {
+    // Hidden by CSS once store designs fill the section above.
+    body.appendChild(h('p', { class: 'dsgn-hint dsgn-starters-empty' }, t('startersEmpty')));
+    return;
+  }
   body.appendChild(h('p', { class: 'dsgn-hint dsgn-hint--small' }, t('startersHint')));
   const grid = h('div', { class: 'dsgn-grid dsgn-grid--starters' });
   for (const starter of STARTERS) {

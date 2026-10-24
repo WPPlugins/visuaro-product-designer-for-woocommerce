@@ -93,6 +93,24 @@ final class SettingsSchema {
 						),
 					),
 					array(
+						'key'         => 'editor_start',
+						'type'        => 'select',
+						'label'       => __( 'Designer opens with', 'visuaro-product-designer-for-woocommerce' ),
+						'description' => __( 'What customers see first when they open the designer on a blank design.', 'visuaro-product-designer-for-woocommerce' ),
+						'help'        => __( 'The start card offers four ways to begin: add text, upload an image, pick a template or add a shape. Choose Templates panel to open the list of templates straight away, which suits stores that sell mostly ready-made layouts. A design that already has content always opens as it is.', 'visuaro-product-designer-for-woocommerce' ),
+						'options'     => array(
+							'start'     => __( 'Start card', 'visuaro-product-designer-for-woocommerce' ),
+							'templates' => __( 'Templates panel', 'visuaro-product-designer-for-woocommerce' ),
+						),
+					),
+					array(
+						'key'         => 'starter_layouts',
+						'type'        => 'checkbox',
+						'label'       => __( 'Built-in layouts', 'visuaro-product-designer-for-woocommerce' ),
+						'description' => __( 'Show the example layouts included with Visuaro (such as Good vibes and Adventure club) in the Templates panel.', 'visuaro-product-designer-for-woocommerce' ),
+						'help'        => __( 'Turn this off to offer only your own ready-made designs, which you create with Visuaro Pro. When there is nothing to offer, the Templates panel and its buttons are hidden.', 'visuaro-product-designer-for-woocommerce' ),
+					),
+					array(
 						'key'         => 'primary_color',
 						'type'        => 'color',
 						'label'       => __( 'Accent colour', 'visuaro-product-designer-for-woocommerce' ),

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.3.1\n"
+"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visuaro-product-designer-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-23T08:43:09+00:00\n"
+"POT-Creation-Date: 2026-10-24T06:19:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visuaro-product-designer-for-woocommerce\n"
@@ -202,7 +202,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:59
 #: src/Admin/TemplateEditorStrings.php:91
-#: src/Frontend/StudioStrings.php:250
+#: src/Frontend/StudioStrings.php:251
 msgid "Shape"
 msgstr ""
 
@@ -222,7 +222,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:61
 #: src/Admin/TemplateEditorStrings.php:81
-#: src/Frontend/StudioStrings.php:181
+#: src/Frontend/StudioStrings.php:182
 msgid "Safe zone"
 msgstr ""
 
@@ -406,7 +406,7 @@ msgstr ""
 #. translators: %s: link
 #: src/Admin/Docs/Documentation.php:124
 #: src/Admin/Screens/FontManagerScreen.php:32
-#: src/Admin/Settings/SettingsSchema.php:286
+#: src/Admin/Settings/SettingsSchema.php:304
 #: templates/admin/dashboard.php:36
 msgid "Fonts"
 msgstr ""
@@ -430,7 +430,7 @@ msgid "TTF, OTF and WOFF files work in the designer and in print files; WOFF2 wo
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:130
-#: src/Admin/Settings/SettingsSchema.php:292
+#: src/Admin/Settings/SettingsSchema.php:310
 msgid "System fonts"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgid "Visuaro works without any external service. One optional feature contacts
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:159
-#: src/Admin/Settings/SettingsSchema.php:299
+#: src/Admin/Settings/SettingsSchema.php:317
 msgid "Google Fonts"
 msgstr ""
 
@@ -807,7 +807,7 @@ msgstr ""
 
 #. translators: %s: link
 #: src/Admin/Screens/TemplateLibraryScreen.php:35
-#: src/Frontend/StudioStrings.php:219
+#: src/Frontend/StudioStrings.php:220
 #: templates/admin/dashboard.php:33
 msgid "Templates"
 msgstr ""
@@ -822,23 +822,23 @@ msgstr ""
 msgid "Template imported."
 msgstr ""
 
-#: src/Admin/Settings/Settings.php:128
+#: src/Admin/Settings/Settings.php:130
 #: src/Admin/TemplateEditorStrings.php:88
-#: src/Frontend/StudioStrings.php:163
+#: src/Frontend/StudioStrings.php:164
 msgctxt "centimetres, unit abbreviation"
 msgid "cm"
 msgstr ""
 
-#: src/Admin/Settings/Settings.php:130
+#: src/Admin/Settings/Settings.php:132
 #: src/Admin/TemplateEditorStrings.php:89
-#: src/Frontend/StudioStrings.php:164
+#: src/Frontend/StudioStrings.php:165
 msgctxt "inches, unit abbreviation"
 msgid "in"
 msgstr ""
 
-#: src/Admin/Settings/Settings.php:132
+#: src/Admin/Settings/Settings.php:134
 #: src/Admin/TemplateEditorStrings.php:87
-#: src/Frontend/StudioStrings.php:156
+#: src/Frontend/StudioStrings.php:157
 msgctxt "millimetres, unit abbreviation"
 msgid "mm"
 msgstr ""
@@ -916,12 +916,12 @@ msgid "Dark puts the focus on the product and the artwork, like professional des
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:78
-#: src/Frontend/StudioStrings.php:229
+#: src/Frontend/StudioStrings.php:230
 msgid "Dark"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:79
-#: src/Frontend/StudioStrings.php:230
+#: src/Frontend/StudioStrings.php:231
 msgid "Light"
 msgstr ""
 
@@ -954,459 +954,491 @@ msgid "Inches (in)"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:98
-msgid "Accent colour"
+msgid "Designer opens with"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:99
-msgid "Buttons, selection handles and highlights in the designer."
+msgid "What customers see first when they open the designer on a blank design."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:100
-msgid "Use your brand colour. The designer keeps text on this colour readable automatically."
+msgid "The start card offers four ways to begin: add text, upload an image, pick a template or add a shape. Choose Templates panel to open the list of templates straight away, which suits stores that sell mostly ready-made layouts. A design that already has content always opens as it is."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:105
-msgid "Guest designs"
+#: src/Admin/Settings/SettingsSchema.php:102
+msgid "Start card"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:106
-msgid "Let shoppers who are not logged in design and order."
+#: src/Admin/Settings/SettingsSchema.php:103
+msgid "Templates panel"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:107
-msgid "Guests get a private, signed cookie that identifies their designs. When they log in or register, their designs move to the account. Turn this off to ask shoppers to log in before they can save."
+#: src/Admin/Settings/SettingsSchema.php:109
+msgid "Built-in layouts"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:112
-msgid "Autosave"
+#: src/Admin/Settings/SettingsSchema.php:110
+msgid "Show the example layouts included with Visuaro (such as Good vibes and Adventure club) in the Templates panel."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:113
-msgid "Seconds of inactivity before the design is saved as a draft (0 turns autosave off)."
+#: src/Admin/Settings/SettingsSchema.php:111
+msgid "Turn this off to offer only your own ready-made designs, which you create with Visuaro Pro. When there is nothing to offer, the Templates panel and its buttons are hidden."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:114
-msgid "Autosave protects shoppers from losing work. Drafts appear under My account, Saved designs. Ten seconds is a good balance between safety and server load."
+#: src/Admin/Settings/SettingsSchema.php:116
+msgid "Accent colour"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:117
-msgid "seconds"
+msgid "Buttons, selection handles and highlights in the designer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:122
-msgid "Versions per design"
+#: src/Admin/Settings/SettingsSchema.php:118
+msgid "Use your brand colour. The designer keeps text on this colour readable automatically."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:123
-msgid "How many saved versions of each design are kept."
+msgid "Guest designs"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:124
-msgid "Older versions are removed automatically, except versions that belong to an order, which are never deleted. At least three are always kept."
+msgid "Let shoppers who are not logged in design and order."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:125
+msgid "Guests get a private, signed cookie that identifies their designs. When they log in or register, their designs move to the account. Turn this off to ask shoppers to log in before they can save."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:130
+msgid "Autosave"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:131
-msgid "Branding"
+msgid "Seconds of inactivity before the design is saved as a draft (0 turns autosave off)."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:132
-msgid "Show a small \"Powered by Visuaro\" note in the designer footer."
+msgid "Autosave protects shoppers from losing work. Drafts appear under My account, Saved designs. Ten seconds is a good balance between safety and server load."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:133
-msgid "Off by default. When you turn it on, the note links to propluginslab.io. It has no effect on any feature."
-msgstr ""
-
-#: src/Admin/Settings/SettingsSchema.php:138
-msgid "Designer statistics"
-msgstr ""
-
-#: src/Admin/Settings/SettingsSchema.php:139
-msgid "Count designer opens, saves and add to cart events on this site."
+#: src/Admin/Settings/SettingsSchema.php:135
+msgid "seconds"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:140
-msgid "Feeds the Dashboard funnel. Events are stored in your own database with a hashed, anonymous session id; nothing is sent anywhere and no personal data is kept."
+msgid "Versions per design"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:146
-msgid "Print output"
+#: src/Admin/Settings/SettingsSchema.php:141
+msgid "How many saved versions of each design are kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:147
-msgid "Which print files are made for each order and when."
+#: src/Admin/Settings/SettingsSchema.php:142
+msgid "Older versions are removed automatically, except versions that belong to an order, which are never deleted. At least three are always kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:152
-msgid "Default DPI"
+#: src/Admin/Settings/SettingsSchema.php:149
+msgid "Branding"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:153
-msgid "Resolution of new print areas and of products that leave Target DPI empty."
+#: src/Admin/Settings/SettingsSchema.php:150
+msgid "Show a small \"Powered by Visuaro\" note in the designer footer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:154
-msgid "Dots per inch of raster print files and the target used by the print check. 300 suits most printing; large format work often uses 150. Each print area can override it in the template editor."
+#: src/Admin/Settings/SettingsSchema.php:151
+msgid "Off by default. When you turn it on, the note links to propluginslab.io. It has no effect on any feature."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:156
+msgid "Designer statistics"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:157
+msgid "Count designer opens, saves and add to cart events on this site."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:158
+msgid "Feeds the Dashboard funnel. Events are stored in your own database with a hashed, anonymous session id; nothing is sent anywhere and no personal data is kept."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:164
+msgid "Print output"
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:165
+msgid "Which print files are made for each order and when."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:170
+msgid "Default DPI"
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:171
+msgid "Resolution of new print areas and of products that leave Target DPI empty."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:172
+msgid "Dots per inch of raster print files and the target used by the print check. 300 suits most printing; large format work often uses 150. Each print area can override it in the template editor."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:175
 #: src/Frontend/I18n.php:97
 msgid "DPI"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:162
+#: src/Admin/Settings/SettingsSchema.php:180
 msgid "Default print method"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:163
+#: src/Admin/Settings/SettingsSchema.php:181
 msgid "Used by products whose Designer tab is set to \"Store default\"."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:164
+#: src/Admin/Settings/SettingsSchema.php:182
 msgid "The print method sets the print check rules (minimum resolution, smallest readable text, thinnest printable line, colour limits) and whether files are mirrored. Direct to Garment and Direct to Film produce a transparent PNG at the print resolution; Direct to Film is mirrored for transfer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:170
+#: src/Admin/Settings/SettingsSchema.php:188
 msgid "Print file formats"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:171
+#: src/Admin/Settings/SettingsSchema.php:189
 msgid "Files made for every printed view of an order."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:172
+#: src/Admin/Settings/SettingsSchema.php:190
 msgid "PDF keeps vector shapes and live text with the fonts embedded, which printers prefer. SVG is a vector file for cutters, lasers and design tools. PNG is a transparent raster image at the print resolution for DTF, DTG and sublimation. Files appear as download buttons in Visuaro, Production queue and on the order item."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:180
+#: src/Admin/Settings/SettingsSchema.php:198
 msgid "Generate when the order becomes"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:181
+#: src/Admin/Settings/SettingsSchema.php:199
 msgid "Order statuses that start print file generation."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:182
+#: src/Admin/Settings/SettingsSchema.php:200
 msgid "Files are made in the background once an order reaches one of these statuses, normally when it is paid (Processing). On hold orders, such as bank transfers, wait until you mark them paid. You can always generate files by hand with the Generate button in the production queue."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:188
+#: src/Admin/Settings/SettingsSchema.php:206
 #: src/Frontend/I18n.php:85
 msgid "Print check"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:189
+#: src/Admin/Settings/SettingsSchema.php:207
 msgid "Block add to cart while a design has blocking print problems."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:190
+#: src/Admin/Settings/SettingsSchema.php:208
 msgid "The print check flags images too low in resolution, artwork outside the printable area, missing images and text too small to print. Blocking problems stop the order until fixed; warnings only inform. Turn this off to let shoppers order anyway."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:195
+#: src/Admin/Settings/SettingsSchema.php:213
 msgid "Attach files to the \"Print files ready\" email"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:196
+#: src/Admin/Settings/SettingsSchema.php:214
 msgid "Attach the files instead of secure download links."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:197
+#: src/Admin/Settings/SettingsSchema.php:215
 msgid "When print files for an order are ready, the store receives the \"Print files ready\" email (WooCommerce, Settings, Emails). It contains secure download links valid for seven days. Tick this to attach the files as well; large files may exceed your mail server's attachment limit."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:203
+#: src/Admin/Settings/SettingsSchema.php:221
 msgid "Pricing"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:204
+#: src/Admin/Settings/SettingsSchema.php:222
 msgid "Customisation charges added to the product price. A product can set its own values in its Designer tab."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:209
+#: src/Admin/Settings/SettingsSchema.php:227
 msgid "Uploads and privacy"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:210
+#: src/Admin/Settings/SettingsSchema.php:228
 msgid "What shoppers may upload and how long data is kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:215
+#: src/Admin/Settings/SettingsSchema.php:233
 msgid "Maximum upload size"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:216
+#: src/Admin/Settings/SettingsSchema.php:234
 msgid "Largest image a shopper may upload."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:217
+#: src/Admin/Settings/SettingsSchema.php:235
 msgid "The server limit also applies; it is shown on the System status screen. Print quality depends on pixel size, not file size, so 20 MB is plenty for most photos."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:225
+#: src/Admin/Settings/SettingsSchema.php:243
 msgid "Uploads per hour"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:226
+#: src/Admin/Settings/SettingsSchema.php:244
 msgid "Per visitor, to stop abuse."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:227
+#: src/Admin/Settings/SettingsSchema.php:245
 msgid "Counted per logged in user, or per guest session and IP address. Shoppers who reach the limit see a friendly message and can continue an hour later."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:234
+#: src/Admin/Settings/SettingsSchema.php:252
 msgid "Allowed image types"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:235
+#: src/Admin/Settings/SettingsSchema.php:253
 msgid "Types are checked by file content, never by name."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:236
+#: src/Admin/Settings/SettingsSchema.php:254
 msgid "Every file is inspected byte by byte; a renamed file is rejected. SVG files are rebuilt from a strict allow list, so scripts and external links never survive. Formats this server cannot read are converted to PNG in the shopper's browser before upload."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:251
+#: src/Admin/Settings/SettingsSchema.php:269
 msgid "Remove photo metadata"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:252
+#: src/Admin/Settings/SettingsSchema.php:270
 msgid "Strip EXIF, GPS location, XMP and IPTC data from uploads."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:253
+#: src/Admin/Settings/SettingsSchema.php:271
 msgid "Phone photos often carry the location where they were taken. Removing it protects shoppers and never changes the image itself."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:258
+#: src/Admin/Settings/SettingsSchema.php:276
 msgid "Keep colour profiles"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:259
+#: src/Admin/Settings/SettingsSchema.php:277
 msgid "Keep the embedded ICC colour profile when metadata is removed."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:260
+#: src/Admin/Settings/SettingsSchema.php:278
 msgid "The colour profile tells printers how the colours were meant to look. Keep it on unless your print shop asks otherwise."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:265
+#: src/Admin/Settings/SettingsSchema.php:283
 msgid "Abandoned drafts"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:266
+#: src/Admin/Settings/SettingsSchema.php:284
 msgid "Days after which unsaved drafts are cleaned up."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:267
+#: src/Admin/Settings/SettingsSchema.php:285
 msgid "Drafts that were never saved by name, added to the cart or ordered are removed with their uploads after this many days. Ordered designs are never removed."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:270
-#: src/Admin/Settings/SettingsSchema.php:280
+#: src/Admin/Settings/SettingsSchema.php:288
+#: src/Admin/Settings/SettingsSchema.php:298
 msgid "days"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:275
+#: src/Admin/Settings/SettingsSchema.php:293
 #: templates/admin/status.php:63
 msgid "Audit log"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:276
+#: src/Admin/Settings/SettingsSchema.php:294
 msgid "Days to keep the audit log of admin changes."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:277
+#: src/Admin/Settings/SettingsSchema.php:295
 msgid "The audit log records who changed settings, templates and production statuses, shown on the System status screen."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:287
+#: src/Admin/Settings/SettingsSchema.php:305
 msgid "Fonts offered in the designer. Upload or add Google Fonts under Visuaro, Fonts."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:293
+#: src/Admin/Settings/SettingsSchema.php:311
 msgid "Comma separated. Shown using the shopper's device fonts."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:294
+#: src/Admin/Settings/SettingsSchema.php:312
 msgid "System fonts cost nothing to load but can look slightly different on each device, and print files use a fallback unless you upload the same font as a TrueType file under Visuaro, Fonts."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:300
+#: src/Admin/Settings/SettingsSchema.php:318
 msgid "Comma separated families, downloaded to your site when you save."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:301
+#: src/Admin/Settings/SettingsSchema.php:319
 msgid "Each family is downloaded once from Google Fonts and then served from your own site, so visitors never contact Google and print files embed the exact typeface. Google Fonts are open source (SIL Open Font License) and may be used on printed products."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:308
+#: src/Admin/Settings/SettingsSchema.php:326
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:309
+#: src/Admin/Settings/SettingsSchema.php:327
 msgid "Performance, caching, access and removal."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:314
+#: src/Admin/Settings/SettingsSchema.php:332
 msgid "Canvas renderer"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:315
+#: src/Admin/Settings/SettingsSchema.php:333
 msgid "Drawing engine used by the designer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:316
+#: src/Admin/Settings/SettingsSchema.php:334
 msgid "Automatic picks WebGPU or WebGL2 where the browser supports them and falls back to Canvas 2D. Choose Canvas 2D only if a shopper's graphics driver shows glitches. Print files are never affected."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:318
+#: src/Admin/Settings/SettingsSchema.php:336
 msgid "Automatic"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:321
+#: src/Admin/Settings/SettingsSchema.php:339
 msgid "Canvas 2D only"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:327
+#: src/Admin/Settings/SettingsSchema.php:345
 msgid "Page cache exclusions"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:328
+#: src/Admin/Settings/SettingsSchema.php:346
 msgid "Keep personal designer pages out of page caches."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:329
+#: src/Admin/Settings/SettingsSchema.php:347
 msgid "Registers exclusions with WP Rocket, LiteSpeed Cache, W3 Total Cache and WP Super Cache, and sends \"do not cache\" signals to other caches, so one shopper never sees another shopper's design."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:334
+#: src/Admin/Settings/SettingsSchema.php:352
 msgid "Admin IP allow list"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:335
+#: src/Admin/Settings/SettingsSchema.php:353
 msgid "Comma separated IP addresses or ranges allowed to open Visuaro admin screens. Empty allows all."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:336
+#: src/Admin/Settings/SettingsSchema.php:354
 msgid "An extra lock for stores with a fixed office address. Accepts single addresses (203.0.113.5) and CIDR ranges (198.51.100.0/24). Make sure your own address is included before saving."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:342
+#: src/Admin/Settings/SettingsSchema.php:360
 msgid "Remove data on uninstall"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:343
+#: src/Admin/Settings/SettingsSchema.php:361
 msgid "Delete all Visuaro tables, settings and files when the plugin is deleted."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:344
+#: src/Admin/Settings/SettingsSchema.php:362
 msgid "Off by default so a reinstall keeps everything. When ticked, deleting the plugin from the Plugins screen removes designs, templates, uploads and print files permanently. Data is always kept while the other Visuaro edition is still installed."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:388
+#: src/Admin/Settings/SettingsSchema.php:406
 msgid "PDF: vector, live text, embedded fonts"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:389
+#: src/Admin/Settings/SettingsSchema.php:407
 msgid "SVG: vector, for cutters and lasers"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:390
+#: src/Admin/Settings/SettingsSchema.php:408
 msgid "PNG: transparent raster at the print resolution"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:418
+#: src/Admin/Settings/SettingsSchema.php:436
 msgid "Customisation fee"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:419
+#: src/Admin/Settings/SettingsSchema.php:437
 msgid "Added once per unit to every customised product."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:420
+#: src/Admin/Settings/SettingsSchema.php:438
 msgid "A flat charge for personalisation, for example to cover setup. Leave at 0 to charge only for what the design uses."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:424
+#: src/Admin/Settings/SettingsSchema.php:442
 msgid "Per print area"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:424
+#: src/Admin/Settings/SettingsSchema.php:442
 msgid "For each print area that has artwork, for example front and back."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:424
+#: src/Admin/Settings/SettingsSchema.php:442
 msgid "Charge for the second side by keeping one area free."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:425
+#: src/Admin/Settings/SettingsSchema.php:443
 msgid "Per text"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:425
+#: src/Admin/Settings/SettingsSchema.php:443
 msgid "For each text element in the design."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:425
+#: src/Admin/Settings/SettingsSchema.php:443
 msgid "Useful for engraving or embroidery, where each line costs time."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:426
+#: src/Admin/Settings/SettingsSchema.php:444
 #: templates/admin/product-tab.php:131
 msgid "Per image"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:426
+#: src/Admin/Settings/SettingsSchema.php:444
 msgid "For each image, sticker or clipart element."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:426
+#: src/Admin/Settings/SettingsSchema.php:444
 msgid "Counts every picture on the design."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:427
+#: src/Admin/Settings/SettingsSchema.php:445
 #: templates/admin/product-tab.php:132
 msgid "Per uploaded file"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:427
+#: src/Admin/Settings/SettingsSchema.php:445
 msgid "For each image the shopper uploaded."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:427
+#: src/Admin/Settings/SettingsSchema.php:445
 msgid "Stickers and clipart are not counted as uploads."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:435
+#: src/Admin/Settings/SettingsSchema.php:453
 msgid "Set the free allowance below to include some at no charge."
 msgstr ""
 
 #. translators: %s: charge name
-#: src/Admin/Settings/SettingsSchema.php:440
+#: src/Admin/Settings/SettingsSchema.php:458
 #, php-format
 msgid "%s: free allowance"
 msgstr ""
 
 #. translators: %s: charge name
-#: src/Admin/Settings/SettingsSchema.php:441
+#: src/Admin/Settings/SettingsSchema.php:459
 msgid "How many are included before the charge applies."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:442
+#: src/Admin/Settings/SettingsSchema.php:460
 msgid "For example a free allowance of 1 on print areas charges only for the second and further areas."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:450
+#: src/Admin/Settings/SettingsSchema.php:468
 msgid "Per square centimetre"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:451
+#: src/Admin/Settings/SettingsSchema.php:469
 msgid "By the area the artwork covers."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:452
+#: src/Admin/Settings/SettingsSchema.php:470
 msgid "Measured from the bounding box of all artwork in each print area. Suits DTF and large format, where ink and film use grow with size."
 msgstr ""
 
@@ -1526,7 +1558,7 @@ msgid "Drag the box to place the area. Corners resize at the real aspect ratio, 
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:55
-#: src/Frontend/StudioStrings.php:197
+#: src/Frontend/StudioStrings.php:198
 msgid "Rectangle"
 msgstr ""
 
@@ -1544,7 +1576,7 @@ msgid "Rounded corners"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:59
-#: src/Frontend/StudioStrings.php:193
+#: src/Frontend/StudioStrings.php:194
 msgid "Ellipse"
 msgstr ""
 
@@ -1553,7 +1585,7 @@ msgid "Oval or circle"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:61
-#: src/Frontend/StudioStrings.php:196
+#: src/Frontend/StudioStrings.php:197
 msgid "Polygon"
 msgstr ""
 
@@ -1620,13 +1652,13 @@ msgid "Name"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:78
-#: src/Frontend/StudioStrings.php:257
+#: src/Frontend/StudioStrings.php:258
 #: templates/admin/product-tab.php:70
 msgid "Width"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:79
-#: src/Frontend/StudioStrings.php:67
+#: src/Frontend/StudioStrings.php:68
 #: templates/admin/product-tab.php:71
 msgid "Height"
 msgstr ""
@@ -1697,7 +1729,7 @@ msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:103
 #: src/Frontend/I18n.php:57
-#: src/Frontend/StudioStrings.php:92
+#: src/Frontend/StudioStrings.php:93
 #: templates/admin/templates.php:88
 #: templates/myaccount/saved-designs.php:37
 msgid "Duplicate"
@@ -1740,7 +1772,7 @@ msgid "View name (Back, Sleeve, Lid...)"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:114
-#: src/Frontend/StudioStrings.php:87
+#: src/Frontend/StudioStrings.php:88
 msgid "Colour"
 msgstr ""
 
@@ -2288,7 +2320,7 @@ msgid "Close"
 msgstr ""
 
 #: src/Frontend/I18n.php:56
-#: src/Frontend/StudioStrings.php:90
+#: src/Frontend/StudioStrings.php:91
 #: templates/admin/clipart.php:114
 #: templates/admin/templates.php:89
 #: templates/myaccount/saved-designs.php:39
@@ -2304,22 +2336,22 @@ msgid "Send backward"
 msgstr ""
 
 #: src/Frontend/I18n.php:60
-#: src/Frontend/StudioStrings.php:100
+#: src/Frontend/StudioStrings.php:101
 msgid "Lock"
 msgstr ""
 
 #: src/Frontend/I18n.php:61
-#: src/Frontend/StudioStrings.php:114
+#: src/Frontend/StudioStrings.php:115
 msgid "Unlock"
 msgstr ""
 
 #: src/Frontend/I18n.php:62
-#: src/Frontend/StudioStrings.php:99
+#: src/Frontend/StudioStrings.php:100
 msgid "Hide"
 msgstr ""
 
 #: src/Frontend/I18n.php:63
-#: src/Frontend/StudioStrings.php:110
+#: src/Frontend/StudioStrings.php:111
 msgid "Show"
 msgstr ""
 
@@ -2328,12 +2360,12 @@ msgid "Properties"
 msgstr ""
 
 #: src/Frontend/I18n.php:65
-#: src/Frontend/StudioStrings.php:96
+#: src/Frontend/StudioStrings.php:97
 msgid "Font"
 msgstr ""
 
 #: src/Frontend/I18n.php:66
-#: src/Frontend/StudioStrings.php:203
+#: src/Frontend/StudioStrings.php:204
 #: src/Privacy/PrivacyHandlers.php:128
 msgid "Size"
 msgstr ""
@@ -2343,7 +2375,7 @@ msgid "Color"
 msgstr ""
 
 #: src/Frontend/I18n.php:68
-#: src/Frontend/StudioStrings.php:94
+#: src/Frontend/StudioStrings.php:95
 msgid "Fill"
 msgstr ""
 
@@ -2353,13 +2385,13 @@ msgid "Outline"
 msgstr ""
 
 #: src/Frontend/I18n.php:70
-#: src/Frontend/StudioStrings.php:103
+#: src/Frontend/StudioStrings.php:104
 msgid "Opacity"
 msgstr ""
 
 #: src/Frontend/I18n.php:72
-#: src/Frontend/StudioStrings.php:83
-#: src/Frontend/StudioStrings.php:126
+#: src/Frontend/StudioStrings.php:84
+#: src/Frontend/StudioStrings.php:127
 msgid "Align"
 msgstr ""
 
@@ -2556,12 +2588,12 @@ msgid "Offset"
 msgstr ""
 
 #: src/Frontend/I18n.php:126
-#: src/Frontend/StudioStrings.php:86
+#: src/Frontend/StudioStrings.php:87
 msgid "Blend mode"
 msgstr ""
 
 #: src/Frontend/I18n.php:127
-#: src/Frontend/StudioStrings.php:89
+#: src/Frontend/StudioStrings.php:90
 msgid "Crop"
 msgstr ""
 
@@ -2914,753 +2946,757 @@ msgid "Start a new design? Everything on every view will be removed. You can und
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:39
-msgid "Close the designer? Changes that are not saved yet will be lost."
+msgid "No templates for this product yet."
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:40
-msgid "Copied"
+msgid "Close the designer? Changes that are not saved yet will be lost."
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:41
-msgid "Copy"
+msgid "Copied"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:42
-msgid "Cut"
+msgid "Copy"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:43
-msgid "Default colours"
+msgid "Cut"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:44
-msgid "Deselect"
+msgid "Default colours"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:45
-msgid "Document colours"
+msgid "Deselect"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:46
-msgid "Download artwork (PNG)"
+msgid "Document colours"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:47
-msgid "Download preview (PNG)"
+msgid "Download artwork (PNG)"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:48
-msgid "Elements"
+msgid "Download preview (PNG)"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:49
-msgid "Expand"
+msgid "Elements"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:50
-msgid "Fill closed paths"
+msgid "Expand"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:51
-msgid "Fit to safe zone"
+msgid "Fill closed paths"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:52
-msgid "Increase font size"
+msgid "Fit to safe zone"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:53
-msgid "Decrease font size"
+msgid "Increase font size"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:54
-msgid "Font weight"
+msgid "Decrease font size"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:55
-msgid "Foreground colour"
+msgid "Font weight"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:56
-msgid "Full screen"
+msgid "Foreground colour"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:57
-msgid "Brush size"
+msgid "Full screen"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:58
-msgid "Resize from the centre"
+msgid "Brush size"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:59
-msgid "Constrain to an axis or ratio"
+msgid "Resize from the centre"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:60
-msgid "Duplicate while moving"
+msgid "Constrain to an axis or ratio"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:61
-msgid "Edit text or enter a group"
+msgid "Duplicate while moving"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:62
-msgid "Nudge the selection"
+msgid "Edit text or enter a group"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:63
-msgid "Pan the canvas"
+msgid "Nudge the selection"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:64
-msgid "Zoom the canvas"
+msgid "Pan the canvas"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:65
-msgid "Mouse and touch"
+msgid "Zoom the canvas"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:66
-#: src/Frontend/StudioStrings.php:98
+msgid "Mouse and touch"
+msgstr ""
+
+#: src/Frontend/StudioStrings.php:67
+#: src/Frontend/StudioStrings.php:99
 msgid "Group"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:68
+#: src/Frontend/StudioStrings.php:69
 msgid "Hex"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:69
+#: src/Frontend/StudioStrings.php:70
 msgid "Hide or show"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:70
+#: src/Frontend/StudioStrings.php:71
 msgid "Brush: drag to paint smooth vector strokes. [ and ] change the size."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:71
+#: src/Frontend/StudioStrings.php:72
 msgid "Click anywhere to pick a colour for the selection."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:72
+#: src/Frontend/StudioStrings.php:73
 msgid "Drag to pan. Hold Space with any tool to pan."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:73
+#: src/Frontend/StudioStrings.php:74
 msgid "Click for corners, drag for curves, click the first point to close, Enter to finish."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:74
+#: src/Frontend/StudioStrings.php:75
 msgid "Click to select, drag to move, Shift to add, Alt drag to duplicate."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:75
+#: src/Frontend/StudioStrings.php:76
 msgid "Drag to draw. Shift keeps it regular, Alt draws from the centre."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:76
+#: src/Frontend/StudioStrings.php:77
 msgid "Click on the canvas to type, or click text to edit it."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:77
+#: src/Frontend/StudioStrings.php:78
 msgid "Click to zoom in, Alt click to zoom out, drag to zoom to an area."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:78
+#: src/Frontend/StudioStrings.php:79
 msgid "Add layout"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:79
+#: src/Frontend/StudioStrings.php:80
 msgid "Add image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:80
+#: src/Frontend/StudioStrings.php:81
 msgid "Add path"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:81
+#: src/Frontend/StudioStrings.php:82
 msgid "Add shape"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:82
+#: src/Frontend/StudioStrings.php:83
 msgid "Add text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:84
-#: src/Frontend/StudioStrings.php:127
+#: src/Frontend/StudioStrings.php:85
+#: src/Frontend/StudioStrings.php:128
 msgid "Arrange"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:85
+#: src/Frontend/StudioStrings.php:86
 msgid "Background"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:88
+#: src/Frontend/StudioStrings.php:89
 msgid "Product colour"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:91
+#: src/Frontend/StudioStrings.php:92
 msgid "Distribute"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:93
-#: src/Frontend/StudioStrings.php:128
+#: src/Frontend/StudioStrings.php:94
+#: src/Frontend/StudioStrings.php:129
 #: templates/admin/templates.php:87
 msgid "Edit"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:95
+#: src/Frontend/StudioStrings.php:96
 msgid "Flip"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:97
+#: src/Frontend/StudioStrings.php:98
 msgid "Font size"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:101
-#: src/Frontend/StudioStrings.php:249
+#: src/Frontend/StudioStrings.php:102
+#: src/Frontend/StudioStrings.php:250
 msgid "Move"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:102
-#: src/Frontend/StudioStrings.php:142
+#: src/Frontend/StudioStrings.php:103
+#: src/Frontend/StudioStrings.php:143
 msgid "New design"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:104
-#: src/Frontend/StudioStrings.php:149
+#: src/Frontend/StudioStrings.php:105
+#: src/Frontend/StudioStrings.php:150
 msgid "Paste"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:105
-#: src/Frontend/StudioStrings.php:171
+#: src/Frontend/StudioStrings.php:106
+#: src/Frontend/StudioStrings.php:172
 msgid "Rename"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:106
+#: src/Frontend/StudioStrings.php:107
 msgid "Reorder"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:107
-#: src/Frontend/StudioStrings.php:172
+#: src/Frontend/StudioStrings.php:108
+#: src/Frontend/StudioStrings.php:173
 msgid "Replace image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:108
+#: src/Frontend/StudioStrings.php:109
 msgid "Resize"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:109
+#: src/Frontend/StudioStrings.php:110
 msgid "Rotate"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:111
+#: src/Frontend/StudioStrings.php:112
 msgid "Stroke"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:112
+#: src/Frontend/StudioStrings.php:113
 msgid "Edit text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:113
-#: src/Frontend/StudioStrings.php:254
+#: src/Frontend/StudioStrings.php:114
+#: src/Frontend/StudioStrings.php:255
 msgid "Ungroup"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:115
+#: src/Frontend/StudioStrings.php:116
 msgid "History"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:116
+#: src/Frontend/StudioStrings.php:117
 #: templates/myaccount/saved-designs.php:32
 msgid "Open"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:117
+#: src/Frontend/StudioStrings.php:118
 msgid "issue"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:118
+#: src/Frontend/StudioStrings.php:119
 msgid "issues"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:119
+#: src/Frontend/StudioStrings.php:120
 msgid "layers"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:120
+#: src/Frontend/StudioStrings.php:121
 msgid "layers selected"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:121
+#: src/Frontend/StudioStrings.php:122
 msgid "LH"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:122
+#: src/Frontend/StudioStrings.php:123
 msgid "Library"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:123
+#: src/Frontend/StudioStrings.php:124
 msgid "Lock guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:124
+#: src/Frontend/StudioStrings.php:125
 msgid "Lock or unlock"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:125
+#: src/Frontend/StudioStrings.php:126
 msgid "Menu"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:129
+#: src/Frontend/StudioStrings.php:130
 msgid "Export"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:130
+#: src/Frontend/StudioStrings.php:131
 msgid "File"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:131
+#: src/Frontend/StudioStrings.php:132
 msgid "Guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:132
+#: src/Frontend/StudioStrings.php:133
 msgid "Help"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:133
+#: src/Frontend/StudioStrings.php:134
 msgid "Object"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:134
+#: src/Frontend/StudioStrings.php:135
 #: templates/admin/clipart.php:178
 #: templates/admin/production-queue.php:55
 msgid "Select"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:135
+#: src/Frontend/StudioStrings.php:136
 msgid "Theme"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:136
+#: src/Frontend/StudioStrings.php:137
 msgid "Transform"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:137
-#: src/Frontend/StudioStrings.php:251
+#: src/Frontend/StudioStrings.php:138
+#: src/Frontend/StudioStrings.php:252
 #: templates/admin/dashboard.php:46
 #: templates/admin/status.php:55
 msgid "Type"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:138
+#: src/Frontend/StudioStrings.php:139
 msgid "View"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:139
+#: src/Frontend/StudioStrings.php:140
 msgid "Window"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:140
+#: src/Frontend/StudioStrings.php:141
 msgid "My designs"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:141
+#: src/Frontend/StudioStrings.php:142
 msgid "Navigator"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:143
+#: src/Frontend/StudioStrings.php:144
 msgid "You have no saved designs for this product yet."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:144
+#: src/Frontend/StudioStrings.php:145
 msgid "No layers yet. Add text, an image or a shape."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:145
+#: src/Frontend/StudioStrings.php:146
 #: templates/admin/clipart.php:72
 msgid "None"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:146
+#: src/Frontend/StudioStrings.php:147
 msgid "Op"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:147
+#: src/Frontend/StudioStrings.php:148
 msgid "Tool options"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:148
+#: src/Frontend/StudioStrings.php:149
 msgid "Panels"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:150
+#: src/Frontend/StudioStrings.php:151
 msgid "Paste in place"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:151
+#: src/Frontend/StudioStrings.php:152
 msgid "Click for corners, drag for curves, Enter to finish."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:152
+#: src/Frontend/StudioStrings.php:153
 msgid "Path"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:153
+#: src/Frontend/StudioStrings.php:154
 msgid "Upload image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:154
+#: src/Frontend/StudioStrings.php:155
 msgid "Horizontal position"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:155
+#: src/Frontend/StudioStrings.php:156
 msgid "Vertical position"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:157
+#: src/Frontend/StudioStrings.php:158
 msgctxt "default name of a new text layer"
 msgid "Text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:158
+#: src/Frontend/StudioStrings.php:159
 msgctxt "default name of a new image layer"
 msgid "Image"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:159
+#: src/Frontend/StudioStrings.php:160
 msgctxt "default name of a new QR code layer"
 msgid "QR code"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:160
+#: src/Frontend/StudioStrings.php:161
 msgctxt "default name of a new barcode layer"
 msgid "Barcode"
 msgstr ""
 
 #. translators: shown after the number 1 in the layers panel, as in "1 layer"
-#: src/Frontend/StudioStrings.php:162
+#: src/Frontend/StudioStrings.php:163
 msgid "layer"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:165
+#: src/Frontend/StudioStrings.php:166
 msgid "Print guides (bleed and safe zone)"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:166
+#: src/Frontend/StudioStrings.php:167
 msgid "Print ready"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:167
+#: src/Frontend/StudioStrings.php:168
 msgid "Quick start"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:168
+#: src/Frontend/StudioStrings.php:169
 msgid "R"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:169
+#: src/Frontend/StudioStrings.php:170
 msgid "Recent"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:170
+#: src/Frontend/StudioStrings.php:171
 msgid "Recently used"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:173
+#: src/Frontend/StudioStrings.php:174
 msgid "Reset rotation"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:174
+#: src/Frontend/StudioStrings.php:175
 msgid "Reset workspace"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:175
+#: src/Frontend/StudioStrings.php:176
 msgid "Resize panels"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:176
+#: src/Frontend/StudioStrings.php:177
 msgid "Resolution"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:177
+#: src/Frontend/StudioStrings.php:178
 msgid "right click to remove"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:178
+#: src/Frontend/StudioStrings.php:179
 msgid "Rotate 90° left"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:179
+#: src/Frontend/StudioStrings.php:180
 msgid "Rotate 90° right"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:180
+#: src/Frontend/StudioStrings.php:181
 msgid "Rulers"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:182
+#: src/Frontend/StudioStrings.php:183
 msgid "Save as copy"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:183
+#: src/Frontend/StudioStrings.php:184
 msgid "Save swatch"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:184
+#: src/Frontend/StudioStrings.php:185
 msgid "Saved swatches"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:185
+#: src/Frontend/StudioStrings.php:186
 msgid "Search fonts"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:186
+#: src/Frontend/StudioStrings.php:187
 #: templates/admin/clipart.php:159
 #: templates/admin/production-queue.php:43
 msgid "Select all"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:187
+#: src/Frontend/StudioStrings.php:188
 msgid "Select next layer"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:188
+#: src/Frontend/StudioStrings.php:189
 msgid "Select previous layer"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:189
+#: src/Frontend/StudioStrings.php:190
 msgid "Selection"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:190
+#: src/Frontend/StudioStrings.php:191
 msgid "Send to back"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:191
+#: src/Frontend/StudioStrings.php:192
 msgid "Drag on the canvas to draw."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:192
+#: src/Frontend/StudioStrings.php:193
 msgid "Arrow"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:194
+#: src/Frontend/StudioStrings.php:195
 msgid "Heart"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:195
+#: src/Frontend/StudioStrings.php:196
 msgid "Line"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:198
+#: src/Frontend/StudioStrings.php:199
 msgid "Star"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:199
+#: src/Frontend/StudioStrings.php:200
 msgid "Triangle"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:200
+#: src/Frontend/StudioStrings.php:201
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:201
+#: src/Frontend/StudioStrings.php:202
 msgid "Show guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:202
+#: src/Frontend/StudioStrings.php:203
 msgid "Show product"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:204
+#: src/Frontend/StudioStrings.php:205
 msgid "Smoothing"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:205
+#: src/Frontend/StudioStrings.php:206
 msgid "Snap"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:206
+#: src/Frontend/StudioStrings.php:207
 msgid "Tip: drop or paste images anywhere on the canvas."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:207
+#: src/Frontend/StudioStrings.php:208
 msgid "Shapes, lines and icons"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:208
+#: src/Frontend/StudioStrings.php:209
 msgid "Editable ready made layouts"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:209
+#: src/Frontend/StudioStrings.php:210
 msgid "Pick a starting point. Everything stays editable."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:210
+#: src/Frontend/StudioStrings.php:211
 msgid "Headlines, names and quotes"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:211
+#: src/Frontend/StudioStrings.php:212
 msgid "Start your design"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:212
+#: src/Frontend/StudioStrings.php:213
 msgid "Photos, logos and SVG"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:213
+#: src/Frontend/StudioStrings.php:214
 msgid "Club badge"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:214
+#: src/Frontend/StudioStrings.php:215
 msgid "Made with love"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:215
+#: src/Frontend/StudioStrings.php:216
 msgid "Stacked words"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:216
+#: src/Frontend/StudioStrings.php:217
 msgid "Bold statement"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:217
+#: src/Frontend/StudioStrings.php:218
 msgid "Retro sunset"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:218
+#: src/Frontend/StudioStrings.php:219
 msgid "Team name and number"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:220
+#: src/Frontend/StudioStrings.php:221
 msgid "Add a layout, then double click any text inside to make it yours."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:221
+#: src/Frontend/StudioStrings.php:222
 msgid "Stroke width"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:222
+#: src/Frontend/StudioStrings.php:223
 msgid "Swap colours"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:223
+#: src/Frontend/StudioStrings.php:224
 msgid "Swatches"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:224
+#: src/Frontend/StudioStrings.php:225
 msgid "Centre text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:225
+#: src/Frontend/StudioStrings.php:226
 msgid "Justify text"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:226
+#: src/Frontend/StudioStrings.php:227
 msgid "Align text left"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:227
+#: src/Frontend/StudioStrings.php:228
 msgid "Align text right"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:228
+#: src/Frontend/StudioStrings.php:229
 msgid "Match system"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:231
+#: src/Frontend/StudioStrings.php:232
 msgid "Pick a colour in the Colour panel or with the eyedropper (I). It applies to the fill or stroke of the selection."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:232
+#: src/Frontend/StudioStrings.php:233
 msgid "Colour anything"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:233
+#: src/Frontend/StudioStrings.php:234
 msgid "Drag from a ruler to add a guide. Objects snap to guides, the print area and each other. Drag a guide back to the ruler to remove it."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:234
+#: src/Frontend/StudioStrings.php:235
 msgid "Rulers and guides"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:235
+#: src/Frontend/StudioStrings.php:236
 msgid "Double click a layer name to rename it. Select several layers and press Ctrl or Cmd plus G to group them."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:236
+#: src/Frontend/StudioStrings.php:237
 msgid "Organise layers"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:237
+#: src/Frontend/StudioStrings.php:238
 msgid "With the pen (P), click to place corners and drag to pull smooth curves. Click the first point to close the shape."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:238
+#: src/Frontend/StudioStrings.php:239
 msgid "Draw your own shapes"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:239
+#: src/Frontend/StudioStrings.php:240
 msgid "The print check watches resolution, safe zones and text size as you work, and fixes most issues in one click."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:240
+#: src/Frontend/StudioStrings.php:241
 msgid "Print ready every time"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:241
+#: src/Frontend/StudioStrings.php:242
 msgid "Hold Shift to add to the selection, Alt drag to duplicate, and use the arrow keys to nudge."
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:242
+#: src/Frontend/StudioStrings.php:243
 msgid "Select and move"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:243
+#: src/Frontend/StudioStrings.php:244
 msgid "Tips"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:244
+#: src/Frontend/StudioStrings.php:245
 msgid "Show panels"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:245
+#: src/Frontend/StudioStrings.php:246
 msgid "Brush"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:246
+#: src/Frontend/StudioStrings.php:247
 msgid "Eyedropper"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:247
+#: src/Frontend/StudioStrings.php:248
 msgid "Hand"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:248
+#: src/Frontend/StudioStrings.php:249
 msgid "Pen"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:252
-#: src/Frontend/StudioStrings.php:258
+#: src/Frontend/StudioStrings.php:253
+#: src/Frontend/StudioStrings.php:259
 msgid "Zoom"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:253
+#: src/Frontend/StudioStrings.php:254
 #: templates/admin/status.php:38
 msgid "Tools"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:255
+#: src/Frontend/StudioStrings.php:256
 #: templates/myaccount/saved-designs.php:26
 msgid "Untitled design"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:256
+#: src/Frontend/StudioStrings.php:257
 msgid "Uploads"
 msgstr ""
 
-#: src/Frontend/StudioStrings.php:259
+#: src/Frontend/StudioStrings.php:260
 msgid "Zoom to selection"
 msgstr ""
 

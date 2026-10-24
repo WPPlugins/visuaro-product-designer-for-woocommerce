@@ -30,6 +30,8 @@ final class Settings {
 			'editor_mode'                   => 'modal',
 			'theme'                         => 'dark',
 			'measurement_unit'              => 'mm',
+			'editor_start'                  => 'start',
+			'starter_layouts'               => true,
 			'primary_color'                 => '#2563eb',
 			'show_branding'                 => false,
 			'default_dpi'                   => 300,

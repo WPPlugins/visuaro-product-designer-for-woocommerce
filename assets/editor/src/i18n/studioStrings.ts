@@ -15,6 +15,7 @@ export const STUDIO_STRINGS: Record<string, string> = {
   "clearGuides": "Clear guides",
   "collapse": "Collapse",
   "confirmNew": "Start a new design? Everything on every view will be removed. You can undo this.",
+  "startersEmpty": "No templates for this product yet.",
   "confirmClose": "Close the designer? Changes that are not saved yet will be lost.",
   "copied": "Copied",
   "copy": "Copy",

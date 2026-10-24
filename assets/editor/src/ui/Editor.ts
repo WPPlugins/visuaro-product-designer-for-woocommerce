@@ -39,6 +39,7 @@ import { toolAllowed, productPalette, productFonts } from './ProductRules';
 import { checkChange, setAuthoring, isAuthoring, type ConstraintIssue } from '../core/state/LayerConstraints';
 import { gridMm, setUnit } from '../core/units';
 import { setLayerLabels } from '../core/state/LayerFactory';
+import { startersAvailable } from './library/StartersPanel';
 
 export interface EditorOptions {
   root: HTMLElement;
@@ -169,6 +170,8 @@ export class Editor implements EditorContext, RouterHost {
     this.persist.runPreflightLocal();
     this.persist.scheduleQuote(0);
     if (this.bootstrap.designUuid && this.persist.designUuid) this.bus.emit('design:loaded', { id: this.persist.designUuid });
+    // Settings, General, Designer opens with: Templates shows the Templates panel on a blank design.
+    if (this.config.settings.editor_start === 'templates' && startersAvailable(this) && !this.store.view()?.layers.length) this.openPanel('starters');
     this.api.event('editor_open', this.bootstrap.productId);
     this.bus.emit('editor:ready', { productId: this.bootstrap.productId, total: this.config.product.price, currency: this.bootstrap.currency ?? '' });
     if (this.config.config.print_areas.length === 0 || !this.store.view()) this.announce(this.t('error'));

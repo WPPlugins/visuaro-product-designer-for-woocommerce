@@ -16,7 +16,7 @@
     ]
   },
   "assets/editor/src/main.ts": {
-    "file": "js/editor-BM7VmSMt.js",
+    "file": "js/editor-CAhkUwwQ.js",
     "name": "editor",
     "src": "assets/editor/src/main.ts",
     "isEntry": true,
@@ -24,7 +24,7 @@
       "_ServerFormat-yfrkq3xz.js"
     ],
     "css": [
-      "assets/editor-CX9hfLTB.css"
+      "assets/editor-BIMtElGK.css"
     ]
   }
 }

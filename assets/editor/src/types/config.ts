@@ -136,6 +136,10 @@ export interface ConfigResponse {
     theme: string;
     primary_color: string;
     show_branding: boolean;
+    /** What the designer shows first on a blank design (Settings, General). */
+    editor_start?: 'start' | 'templates';
+    /** Built-in example layouts in the Templates panel (Settings, General). */
+    starter_layouts?: boolean;
     /** Raster mime types the server decodes; uploads in other formats are converted to PNG in the browser. */
     image_formats?: string[];
   };
