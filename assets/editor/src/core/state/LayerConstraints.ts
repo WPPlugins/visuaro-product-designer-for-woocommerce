@@ -48,7 +48,7 @@ export function isRemovable(l: Layer): boolean {
 const TRANSFORM_KEYS = ['x', 'y', 'width', 'height', 'rotation', 'scaleX', 'scaleY', 'flipX', 'flipY'];
 const STYLE_KEYS = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'align', 'lineHeight', 'letterSpacing', 'underline', 'uppercase', 'curve', 'fill', 'stroke', 'strokeWidth', 'gradient', 'shadow', 'opacity', 'blendMode', 'color', 'background', 'tint', 'shape', 'mask', 'filters'];
 const CONTENT_KEYS = ['text', 'value', 'data', 'assetId', 'd', 'symbology', 'visible', 'crop'];
-const FLAG_KEYS = ['editable', 'removable', 'lockTransform', 'styleLocked', 'maxChars', 'label'];
+const FLAG_KEYS = ['editable', 'removable', 'lockTransform', 'styleLocked', 'maxChars', 'label', 'frame'];
 
 function index(doc: DesignDocument): Map<string, Layer> {
   const out = new Map<string, Layer>();

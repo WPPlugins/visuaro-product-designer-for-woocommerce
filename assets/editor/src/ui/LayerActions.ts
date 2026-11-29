@@ -10,6 +10,7 @@ import type { Command } from '../core/history/Command';
 import { layerAllowed, maxLayers, productFonts } from './ProductRules';
 import { adaptLayer, isRemovable, isTransformFixed, withoutConstraints } from '../core/state/LayerConstraints';
 import { cropFraction } from '../engine/preflight/PreflightRunner';
+import { isFrame, refitPatch, zoomFrame } from '../core/state/PhotoFrame';
 
 const MM_TO_PT = 72 / 25.4;
 
@@ -56,6 +57,7 @@ export class LayerActions {
       const needed = requiredTextHeight(next);
       if (!('height' in patch) || (patch.height ?? 0) < needed) patch = { ...patch, height: Math.max(needed, 'height' in patch ? (patch.height ?? 0) : 0) };
     }
+    if (isFrame(current)) patch = refitPatch(current, patch, this.e.assets.get(current.assetId));
     this.e.store.execute(new UpdateLayerCommand(viewId, id, patch, label), mergeKey);
     if (!mergeKey) this.e.store.seal();
   }
@@ -135,6 +137,13 @@ export class LayerActions {
         if (layer.type !== 'image') continue;
         const asset = this.e.assets.get(layer.assetId);
         if (!asset) continue;
+        // A photo frame keeps its size: show more of the photo instead (zoom out, same centre).
+        if (layer.frame) {
+          // Already showing the whole photo: only a sharper photo helps.
+          if (this.e.frames.zoomOf(layer) <= 1.01) this.e.announce(this.e.t('frameNeedsSharperPhoto'));
+          else this.updateLayer(layer.id, { crop: zoomFrame(layer, asset, 1) } as Partial<Layer>, null, 'Fix DPI');
+          continue;
+        }
         // Only the cropped part of the source fills the box, so size it from the cropped pixels.
         const crop = cropFraction(layer);
         const maxW = ((asset.width * crop.w) / fix.dpi) * 72;

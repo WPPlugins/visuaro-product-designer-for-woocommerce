@@ -78,7 +78,8 @@ export class ToolPalette {
     }
     this.el.appendChild(lib);
     const sheets = h('div', { class: 'dsgn-tools__group dsgn-mobile-only' });
-    for (const [name, iconName, label] of [['layers', 'layers', t('layers')], ['properties', 'sliders', t('properties')], ['color', 'palette', t('color')]] as const) {
+    const sheetList: [string, string, string][] = e.simple ? [['personalise', 'wand', t('personalise')], ['properties', 'sliders', t('properties')]] : [['layers', 'layers', t('layers')], ['properties', 'sliders', t('properties')], ['color', 'palette', t('color')]];
+    for (const [name, iconName, label] of sheetList) {
       const btn = h('button', { type: 'button', class: 'dsgn-tool dsgn-tool--lib', 'aria-label': label, 'aria-pressed': 'false', onClick: () => e.openPanel(name) }, icon(iconName, 20), h('span', { class: 'dsgn-tool__label' }, label));
       this.sheetButtons.set(name, btn);
       sheets.appendChild(btn);

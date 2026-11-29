@@ -15,6 +15,11 @@ export interface PaintContext {
   proxy: boolean;
   /** Layer to leave out (the text being edited in place). */
   skipId?: string | null;
+  /**
+   * Text in empty photo frames ("Add your photo"), live designer only. Without
+   * it (thumbnails, downloads) an empty frame paints nothing, like the print file.
+   */
+  frameHint?: string | null;
 }
 
 const pathCache = new Map<string, Path2D>();
@@ -123,6 +128,10 @@ function paintPath(ctx: CanvasRenderingContext2D, layer: PathLayer): void {
 function paintImage(ctx: CanvasRenderingContext2D, layer: ImageLayer | PlaceholderLayer, paint: PaintContext): void {
   const url = layer.assetId ? paint.assetUrl(layer.assetId) : null;
   const image = url ? paint.images.get(url) : null;
+  if (!image && layer.type === 'image' && layer.frame && !layer.assetId) {
+    if (paint.frameHint) paintEmptyFrame(ctx, layer, paint.frameHint);
+    return;
+  }
   if (!image) {
     ctx.fillStyle = 'rgba(148,163,184,0.18)';
     ctx.fillRect(0, 0, layer.width, layer.height);
@@ -177,6 +186,51 @@ function paintImage(ctx: CanvasRenderingContext2D, layer: ImageLayer | Placehold
     if (clip) ctx.stroke(clip);
     else ctx.strokeRect(0, 0, layer.width, layer.height);
   }
+}
+
+/** An empty photo frame in the designer: a soft box in the frame's shape with a picture icon and its label. */
+function paintEmptyFrame(ctx: CanvasRenderingContext2D, layer: ImageLayer, hint: string): void {
+  const w = layer.width;
+  const hh = layer.height;
+  const clip = imageClipPath(layer);
+  const outline = clip ?? new Path2D(`M0 0H${w}V${hh}H0Z`);
+  ctx.fillStyle = 'rgba(148,163,184,0.22)';
+  ctx.fill(outline);
+  ctx.save();
+  ctx.clip(outline);
+  const unit = Math.max(6, Math.min(w, hh) / 6);
+  const cx = w / 2;
+  const cy = hh / 2 - (layer.label || hint ? unit * 0.45 : 0);
+  // Picture icon: a frame with a mountain and a sun.
+  ctx.strokeStyle = '#64748b';
+  ctx.fillStyle = '#64748b';
+  ctx.lineWidth = Math.max(1, unit / 12);
+  ctx.lineJoin = 'round';
+  ctx.strokeRect(cx - unit * 0.6, cy - unit * 0.45, unit * 1.2, unit * 0.9);
+  ctx.beginPath();
+  ctx.moveTo(cx - unit * 0.5, cy + unit * 0.35);
+  ctx.lineTo(cx - unit * 0.15, cy - unit * 0.05);
+  ctx.lineTo(cx + unit * 0.1, cy + unit * 0.2);
+  ctx.lineTo(cx + unit * 0.25, cy + unit * 0.08);
+  ctx.lineTo(cx + unit * 0.5, cy + unit * 0.35);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx + unit * 0.28, cy - unit * 0.2, unit * 0.1, 0, Math.PI * 2);
+  ctx.fill();
+  const text = layer.label || hint;
+  if (text) {
+    ctx.font = `600 ${Math.max(6, Math.min(unit * 0.42, (w * 0.9) / Math.max(4, text.length * 0.55)))}px Inter, system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(text, cx, cy + unit * 0.65, w * 0.9);
+  }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(100,116,139,0.75)';
+  ctx.setLineDash([6, 4]);
+  ctx.lineWidth = 1.5;
+  ctx.stroke(outline);
+  ctx.setLineDash([]);
 }
 
 /** Mask shape or rounded corners as a path in layer space; null when the image is a plain rectangle. */

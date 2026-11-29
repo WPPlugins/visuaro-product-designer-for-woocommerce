@@ -162,6 +162,7 @@ async function open(options: OpenOptions = {}): Promise<Editor> {
     variationId,
     onAddToCart: (design) => (options.onAddToCart ? options.onAddToCart(design) : mount ? submitToCart(mount, design, boot) : undefined),
     onClose: mode === 'product' ? () => close() : mode === 'fullpage' ? backToProduct(boot.productUrl) : undefined,
+    currentVariation: () => selectedVariation(productForm(mount)).id,
   });
   current = editor;
   await editor.boot();

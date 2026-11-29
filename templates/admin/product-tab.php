@@ -108,6 +108,20 @@ $field = static function ( string $key, $default = '' ) use ( $settings ): strin
 			</p>
 		<?php endforeach; ?>
 		<p class="form-field">
+			<label for="visuaro_editor_layout"><?php esc_html_e( 'Customer layout', 'visuaro-product-designer-for-woocommerce' ); ?></label>
+			<select id="visuaro_editor_layout" name="visuaro[editor_layout]">
+				<?php
+				foreach ( array(
+					''       => __( 'Store default (Settings, General)', 'visuaro-product-designer-for-woocommerce' ),
+					'studio' => __( 'Full studio', 'visuaro-product-designer-for-woocommerce' ),
+					'simple' => __( 'Simple', 'visuaro-product-designer-for-woocommerce' ),
+				) as $value => $label ) :
+					?>
+					<option value="<?php echo esc_attr( $value ); ?>" <?php selected( (string) $field( 'editor_layout', '' ), $value ); ?>><?php echo esc_html( $label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</p>
+		<p class="form-field">
 			<label for="visuaro_max_layers"><?php esc_html_e( 'Max objects', 'visuaro-product-designer-for-woocommerce' ); ?></label>
 			<input type="number" id="visuaro_max_layers" min="1" max="2000" name="visuaro[max_layers]" value="<?php echo esc_attr( $field( 'max_layers', '200' ) ); ?>" style="width:90px" />
 		</p>

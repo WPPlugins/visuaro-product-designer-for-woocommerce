@@ -47,13 +47,17 @@ export function runPreflight(doc: DesignDocument, areas: Record<string, PrintAre
         if (layer.text.trim() === '') findings.push({ code: 'empty_text', severity: 'info', message: t('pfEmptyText'), viewId: view.id, layerIds: [layer.id], autoFix: { type: 'remove_layer' } });
         else if (layer.fontSize * layer.scaleY < profile.minTextPt) findings.push({ code: 'text_too_small', severity: 'warning', message: t('pfTextSmall'), viewId: view.id, layerIds: [layer.id], autoFix: { type: 'set', key: 'fontSize', value: profile.minTextPt } });
       }
-      if (layer.type === 'image' || layer.type === 'placeholder') {
+      if (layer.type === 'image' && layer.frame && !layer.assetId) {
+        findings.push({ code: 'frame_empty', severity: 'warning', message: t('pfFrameEmpty'), viewId: view.id, layerIds: [layer.id], autoFix: null });
+      } else if (layer.type === 'image' || layer.type === 'placeholder') {
         const asset = assets.get(layer.assetId);
         if (!asset) {
           if (layer.type === 'image') findings.push({ code: 'missing_asset', severity: 'blocker', message: t('pfMissingAsset'), viewId: view.id, layerIds: [layer.id], autoFix: null });
         } else if (asset.format === 'raster' && profile.minDpi > 0) {
           const dpi = effectiveDpi(layer, asset);
-          if (dpi < profile.minDpi) findings.push({ code: 'low_dpi', severity: dpi < profile.minDpi / 2 ? 'blocker' : 'warning', message: `${t('pfLowDpi')} ${Math.round(dpi)} DPI`, viewId: view.id, layerIds: [layer.id], autoFix: { type: 'scale_to_dpi', dpi: profile.minDpi } });
+          // A photo frame keeps its size, so the fix can only zoom the photo out; at full view it needs a sharper photo.
+          const fixable = !(layer.type === 'image' && layer.frame) || (layer.crop ? Math.max(layer.crop.w, layer.crop.h) < 0.99 : false);
+          if (dpi < profile.minDpi) findings.push({ code: 'low_dpi', severity: dpi < profile.minDpi / 2 ? 'blocker' : 'warning', message: `${t('pfLowDpi')} ${Math.round(dpi)} DPI${fixable ? '' : `. ${t('frameNeedsSharperPhoto')}`}`, viewId: view.id, layerIds: [layer.id], autoFix: fixable ? { type: 'scale_to_dpi', dpi: profile.minDpi } : null });
         } else if (asset.format === 'raster' && !profile.allowRaster) {
           findings.push({ code: 'raster_not_allowed', severity: 'blocker', message: t('pfRasterNotAllowed'), viewId: view.id, layerIds: [layer.id], autoFix: null });
         }

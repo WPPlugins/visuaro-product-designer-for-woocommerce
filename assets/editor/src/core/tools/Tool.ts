@@ -23,6 +23,13 @@ export interface ToolHost {
   defaultFont(): string;
   setTool(id: ToolId): void;
   viewportChanged(): void;
+  /** Pixel size of an uploaded or library image. */
+  assetSize(assetId: string): { width: number; height: number } | undefined;
+  /** The customer may put a photo in this photo frame and move it inside. */
+  canFillFrame(layer: Layer): boolean;
+  /** Opens the file picker for a photo frame. */
+  pickFramePhoto(id: string): void;
+  announce(text: string): void;
 }
 
 export interface ToolPointer {

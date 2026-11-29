@@ -19,7 +19,10 @@ const CORE_GROUPS: Group[] = [
   { id: 'paint', tabs: ['color', 'navigator'] },
 ];
 
-const CORE_ICONS: Record<string, string> = { properties: 'sliders', preflight: 'check', layers: 'layers', history: 'history', color: 'palette', navigator: 'compass' };
+/** Simple layout: one group with the customer's fields first. */
+const SIMPLE_GROUPS: Group[] = [{ id: 'inspect', tabs: ['personalise', 'properties', 'preflight'] }];
+
+const CORE_ICONS: Record<string, string> = { personalise: 'wand', properties: 'sliders', preflight: 'check', layers: 'layers', history: 'history', color: 'palette', navigator: 'compass' };
 
 /**
  * Right hand panel dock with three tabbed, collapsible groups and a drag
@@ -34,8 +37,8 @@ export class Dock {
   private icons: Record<string, string> = { ...CORE_ICONS };
 
   constructor(private e: Editor, private panels: Partial<Record<DockPanelName, DockPanel>>) {
-    this.groups = CORE_GROUPS.map((g) => ({ id: g.id, tabs: [...g.tabs] }));
-    for (const tab of collect((x) => x.dockTabs)) {
+    this.groups = (e.simple ? SIMPLE_GROUPS : CORE_GROUPS).map((g) => ({ id: g.id, tabs: [...g.tabs] }));
+    for (const tab of e.simple ? [] : collect((x) => x.dockTabs)) {
       this.groups.find((g) => g.id === tab.group)?.tabs.push(tab.name);
       this.icons[tab.name] = tab.icon;
     }

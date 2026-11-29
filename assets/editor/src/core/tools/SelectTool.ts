@@ -7,6 +7,7 @@ import { layerMatrix, layerBounds, frameOf, translatePatch, scaleChildren, child
 import { UpdateLayerCommand } from '../history/Command';
 import { Snapper } from './Snapper';
 import { isTransformFixed } from '../state/LayerConstraints';
+import { isFrame, panFrame, refitPatch, type Crop } from '../state/PhotoFrame';
 import { fmtPt, unitLabel } from '../units';
 
 type Drag =
@@ -14,7 +15,8 @@ type Drag =
   | { kind: 'resize'; id: string; handle: HandleType; frame: Layer; source: Layer }
   | { kind: 'rotate'; id: string; center: { x: number; y: number }; startAngle: number }
   | { kind: 'marquee'; start: { x: number; y: number }; end: { x: number; y: number }; base: string[] }
-  | { kind: 'guide'; index: number; axis: 'x' | 'y'; remove: boolean };
+  | { kind: 'guide'; index: number; axis: 'x' | 'y'; remove: boolean }
+  | { kind: 'pan'; id: string; start: { x: number; y: number }; crop: Crop; moved: boolean };
 
 const mm = (pt: number): string => fmtPt(pt);
 
@@ -24,6 +26,9 @@ const mm = (pt: number): string => fmtPt(pt);
  * Handles resize (Shift frees the ratio, Alt scales from the centre) and
  * rotate (Shift snaps to 15 degrees). Dragging on empty canvas draws a
  * marquee. User guides can be dragged or pulled off the canvas to delete.
+ * Photo frames: dragging a frame that cannot move (or one in adjust mode,
+ * entered with a double click) moves the photo inside it; double clicking an
+ * empty frame asks for a photo.
  */
 export class SelectTool implements Tool {
   readonly id = 'select' as const;
@@ -31,6 +36,8 @@ export class SelectTool implements Tool {
   private drag: Drag | null = null;
   private snapper: Snapper;
   private label: { text: string; x: number; y: number } | null = null;
+  /** Frame whose photo is being adjusted (double click), so dragging moves the photo instead of the frame. */
+  private adjustId: string | null = null;
 
   constructor(private host: ToolHost) {
     this.snapper = new Snapper(host);
@@ -38,7 +45,7 @@ export class SelectTool implements Tool {
 
   private handleAt(sx: number, sy: number): HandleType | null {
     const layers = this.host.store.selectedLayers();
-    if (layers.length !== 1 || isTransformFixed(layers[0]!)) return null;
+    if (layers.length !== 1 || isTransformFixed(layers[0]!) || layers[0]!.id === this.adjustId) return null;
     for (const handle of selectionHandles(layers[0]!, this.host.viewport)) {
       if (Math.hypot(handle.x - sx, handle.y - sy) <= 10) return handle.type;
     }
@@ -64,7 +71,14 @@ export class SelectTool implements Tool {
     const gi = this.guideAt(p);
     if (gi >= 0) return this.host.workspace.guidesFor(this.host.store.activeViewId)[gi]!.axis === 'x' ? 'col-resize' : 'row-resize';
     const view = this.host.store.view();
-    return view && hitTest(view, p.x, p.y) ? 'move' : 'default';
+    const hit = view ? hitTest(view, p.x, p.y) : null;
+    if (hit && this.pans(hit)) return this.drag?.kind === 'pan' ? 'grabbing' : 'grab';
+    return hit ? 'move' : 'default';
+  }
+
+  /** Dragging this layer moves the photo inside it rather than the layer. */
+  private pans(l: Layer): boolean {
+    return isFrame(l) && !!l.assetId && this.host.canFillFrame(l) && (l.id === this.adjustId || isTransformFixed(l));
   }
 
   down(p: ToolPointer): void {
@@ -92,13 +106,20 @@ export class SelectTool implements Tool {
     if (hit && hit.type === 'group' && !p.shift && hit.children.some((c) => store.selection.includes(c.id))) hit = hitList(hit.children, p.x, p.y) ?? hit;
     const drill = hit && hit.type === 'group' && !p.shift && store.selection.length === 1 && store.selection[0] === hit.id ? hitList(hit.children, p.x, p.y)?.id ?? null : null;
     if (!hit) {
+      this.adjustId = null;
       const base = p.shift ? store.selection : [];
       if (!p.shift) store.select([]);
       this.drag = { kind: 'marquee', start: { x: p.x, y: p.y }, end: { x: p.x, y: p.y }, base };
       return;
     }
     const ids = p.shift ? (store.selection.includes(hit.id) ? store.selection.filter((id) => id !== hit.id) : [...store.selection, hit.id]) : store.selection.includes(hit.id) ? store.selection : [hit.id];
+    if (this.adjustId && hit.id !== this.adjustId) this.adjustId = null;
     store.select(ids);
+    if (!p.shift && ids.length === 1 && ids[0] === hit.id && this.pans(hit) && hit.type === 'image') {
+      this.drag = { kind: 'pan', id: hit.id, start: { x: p.x, y: p.y }, crop: hit.crop ?? { x: 0, y: 0, w: 1, h: 1 }, moved: false };
+      renderer.setProxy(true);
+      return;
+    }
     if (hit.locked || !ids.includes(hit.id) || store.selectedLayers().some(isTransformFixed)) return;
     if (p.alt) this.host.duplicateSelected(0);
     const origin = new Map<string, Layer>();
@@ -121,6 +142,14 @@ export class SelectTool implements Tool {
       return;
     }
     const viewId = store.activeViewId;
+    if (d.kind === 'pan') {
+      const layer = store.layer(d.id);
+      if (!layer || layer.type !== 'image') return;
+      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) * viewport.zoom < 3) return;
+      d.moved = true;
+      store.execute(new UpdateLayerCommand(store.viewIdOf(d.id) ?? viewId, d.id, { crop: panFrame(layer, d.crop, p.x - d.start.x, p.y - d.start.y) } as Partial<Layer>, 'Move photo'), `pan:${d.id}`);
+      return;
+    }
     if (d.kind === 'move') {
       let dx = p.x - d.start.x;
       let dy = p.y - d.start.y;
@@ -179,7 +208,8 @@ export class SelectTool implements Tool {
   private resize(d: Extract<Drag, { kind: 'resize' }>, p: ToolPointer, viewId: string): void {
     const o = d.frame;
     const local = layerMatrix(o).invert().apply(p.x, p.y);
-    const ratioByDefault = o.type === 'image' || o.type === 'qrcode' || o.type === 'text' || o.type === 'placeholder' || o.type === 'group';
+    // Frames reshape freely: the photo refills them instead of stretching.
+    const ratioByDefault = (o.type === 'image' && !o.frame) || o.type === 'qrcode' || o.type === 'text' || o.type === 'placeholder' || o.type === 'group';
     const keepRatio = ratioByDefault ? !p.shift : p.shift;
     const h = d.handle;
     let w = o.width;
@@ -207,6 +237,7 @@ export class SelectTool implements Tool {
     } else {
       patch = { x, y, width: w, height: ht };
       if (d.source.type === 'text' && keepRatio && h.length === 2) (patch as Partial<TextLayer>).fontSize = Math.max(1, Math.round(d.source.fontSize * (w / Math.max(1, o.width)) * 10) / 10);
+      if (isFrame(d.source)) patch = refitPatch(d.source, patch, this.host.assetSize(d.source.assetId));
     }
     this.host.store.execute(new UpdateLayerCommand(viewId, d.id, patch, 'Resize'), `resize:${d.id}`);
     this.label = { text: `${mm(w)} × ${mm(ht)} ${unitLabel()}`, x: p.sx, y: p.sy + 18 };
@@ -242,11 +273,33 @@ export class SelectTool implements Tool {
       this.host.editText(target.id);
       return true;
     }
+    if (isFrame(target) && this.host.canFillFrame(target)) {
+      this.host.store.select([target.id]);
+      if (!target.assetId) {
+        this.host.pickFramePhoto(target.id);
+      } else if (!isTransformFixed(target)) {
+        this.adjustId = this.adjustId === target.id ? null : target.id;
+        this.host.announce(this.host.t(this.adjustId ? 'frameAdjustOn' : 'frameAdjustOff'));
+        this.host.renderer.invalidate();
+      }
+      return true;
+    }
     return hit.type === 'group';
   }
 
   cancel(): void {
     if (this.drag) this.up();
+    this.adjustId = null;
+  }
+
+  key(e: KeyboardEvent): boolean {
+    if (e.key === 'Escape' && this.adjustId) {
+      this.adjustId = null;
+      this.host.announce(this.host.t('frameAdjustOff'));
+      this.host.renderer.invalidate();
+      return true;
+    }
+    return false;
   }
 
   overlay(ctx: CanvasRenderingContext2D): void {

@@ -192,6 +192,8 @@ export class Toolbar {
       for (const asset of this.uploads) grid.appendChild(this.assetTile(asset, 'upload'));
     };
     const handleFiles = async (files: FileList | File[]): Promise<void> => {
+      // Photos chosen together fill empty frames one after another instead of replacing each other.
+      const filled = new Set<string>();
       for (const file of Array.from(files)) {
         if (file.size > max * 1024 * 1024) {
           status.textContent = `${file.name}: ${this.ctx.t('uploadFailed')} (${max} MB)`;
@@ -203,7 +205,7 @@ export class Toolbar {
           this.ctx.registerAsset(asset);
           this.uploads.unshift(asset);
           renderGrid();
-          this.placeAsset(asset, 'upload');
+          this.ctx.placeImage(asset, 'upload', filled);
           status.textContent = '';
         } catch (error) {
           status.textContent = `${this.ctx.t('uploadFailed')}: ${(error as Error).message}`;
@@ -232,12 +234,7 @@ export class Toolbar {
   }
 
   private placeAsset(asset: AssetDto, source: 'upload' | 'clipart'): void {
-    const area = this.ctx.activeArea();
-    const size = Math.min(area?.widthPt ?? 300, area?.heightPt ?? 300) * 0.6;
-    const layer = createImage(asset, size, source);
-    layer.x = ((area?.widthPt ?? 300) - layer.width) / 2;
-    layer.y = ((area?.heightPt ?? 300) - layer.height) / 2;
-    this.ctx.addLayer(layer, true);
+    this.ctx.placeImage(asset, source);
   }
 
   private shapesPanel(body: HTMLElement): void {

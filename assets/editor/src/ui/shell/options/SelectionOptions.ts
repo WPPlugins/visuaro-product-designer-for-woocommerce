@@ -9,6 +9,7 @@ import { colorChip } from '../../controls/ColorField';
 import { childrenBounds, frameOf, layerBounds, scaleChildren, translatePatch } from '../../../core/geometry/Matrix';
 import { BatchCommand, UpdateLayerCommand } from '../../../core/history/Command';
 import { isTransformFixed } from '../../../core/state/LayerConstraints';
+import { MAX_FRAME_ZOOM } from '../../../core/state/PhotoFrame';
 import { mmToUnit, ptToUnit, scrubStep, unitDigits, unitLabel, unitToPt } from '../../../core/units';
 
 const TYPE_ICON: Record<string, string> = { text: 'text', image: 'image', placeholder: 'image', shape: 'shapes', path: 'pen', qrcode: 'qr', barcode: 'qr', group: 'group', field: 'text' };
@@ -77,7 +78,16 @@ export function selectionOptions(e: Editor, b: OptionsBuild): void {
     }
     b.sep();
   }
-  if (!many && (first.type === 'image' || first.type === 'placeholder')) {
+  if (!many && first.type === 'image' && first.frame && e.frames.canFill(first)) {
+    // Photo frame: the photo changes and moves inside; the frame stays put.
+    b.add(h('button', { type: 'button', class: `dsgn-btn dsgn-btn--sm ${first.assetId ? '' : 'dsgn-btn--primary'}`, onClick: () => e.frames.pick(first.id) }, icon('upload', 15), h('span', null, first.assetId ? t('frameReplacePhoto') : t('frameAddPhotoButton'))));
+    if (first.assetId) {
+      const zoom = scrubField(Math.round(e.frames.zoomOf(first) * 100), { icon: 'zoomIn', unit: '%', step: 5, min: 100, max: MAX_FRAME_ZOOM * 100, title: t('frameZoom') }, (v, f) => e.frames.setZoom(first.id, v / 100, f));
+      b.sync(() => { const l = live(); if (l && l.type === 'image') zoom.setValue(Math.round(e.frames.zoomOf(l) * 100)); });
+      b.add(zoom, h('button', { type: 'button', class: 'dsgn-btn dsgn-btn--sm', onClick: () => e.frames.fit(first.id) }, h('span', null, t('frameFit'))));
+    }
+    b.sep();
+  } else if (!many && (first.type === 'image' || first.type === 'placeholder')) {
     b.add(h('button', { type: 'button', class: 'dsgn-btn dsgn-btn--sm', onClick: () => e.commands.run('object.replaceImage') }, icon('image', 15), h('span', null, t('replaceImage'))));
     for (const el of collect((x) => x.imageButtons?.(e))) b.add(el);
     b.sep();

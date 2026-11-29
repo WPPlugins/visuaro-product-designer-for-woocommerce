@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ Everything is explained inside the plugin: every setting has a short description
 
 = For customers =
 
+* A simple layout for personalising: a Personalise panel with the design's text fields and photo frames, for cards, gifts and other products sold with a ready-made design (store wide or per product).
 * Visuaro Studio: a full design workspace with menus, an options bar, select, pen, brush, shape, type and eyedropper tools, rulers and guides, layers with groups, history, a colour panel and keyboard shortcuts.
 * Works on desktops, tablets and phones, with bottom sheets and large touch targets on small screens.
 * Live preview on product mockups, with product colour options.
@@ -70,6 +71,9 @@ The designer and admin scripts are written in TypeScript. The readable sources a
 * AI image tools: background removal, upscaling, vectorizing and colour ideas, with built in tools that need no API key, plus optional OpenAI, Anthropic, Stability and Replicate
 * Live co-editing with comments, review and approval, and share links with view, comment or edit access
 * ICC colour profiles with soft proofing, gamut warnings and CMYK PDF output intents
+* Photo frames and collages: customers drop their photos into frames that stay in place, then drag and zoom each one inside
+* Print size per variation, for products sold in several sizes
+* Products that open straight on a ready-made design, with locked artwork and fixed text fields
 * Rule based pricing on any design measure, for example text count, colours or printed area
 * DTF gang sheets, white underbase, highlight white and screen print colour separations
 * Embroidery files (DST, PES, JEF, EXP) and cutter files (EPS, DXF)
@@ -185,6 +189,13 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.5.0 - 2026-11-29 =
+* New: "Customer layout" setting (Settings, General, and per product in the Designer tab): a simple layout with a Personalise panel listing the design's text fields and photo frames, plus buttons for text, uploads and templates. Menus, rulers, the tool palette and the options bar are hidden. The full studio stays the default.
+* New: When the size chosen on the product page has its own print size (Visuaro Pro), the design is refitted to it at add to cart, and the cart refuses a design made for another size.
+* New: Photo frame support in the designer and print files. A photo dropped on a frame, uploaded while one is selected, or added from the Personalise panel fills the frame without moving or resizing it; customers drag and zoom the photo inside. Several photos chosen at once fill the empty frames in order. An empty frame prints nothing and the print check says so. Store staff create frames and collages with Visuaro Pro.
+* Fix: A ready-made design with the store's own images or text could not be added to the cart when the product turned off image uploads or text for customers. The store's layers are now exempt from those switches; anything a customer adds or swaps in is still checked.
+* Tested with WordPress 7.1.5 and WooCommerce 11.3.1.
+
 = 1.4.0 - 2026-10-24 =
 * New: "Designer opens with" setting (Settings, General): open the designer on the start card or straight on the Templates panel. A design that already has content always opens as it is.
 * New: "Built-in layouts" setting (Settings, General): hide the example layouts included with Visuaro. When there is nothing left to offer, the Templates panel and its buttons are hidden. Your own ready-made designs are available in Visuaro Pro.
@@ -259,6 +270,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+New simple layout for personalising designs, and photo frame support. Nothing changes until you choose the simple layout.
 
 = 1.4.0 =
 New settings to open the designer on the Templates panel and to hide the built-in layouts. Nothing changes until you turn them on.

@@ -166,6 +166,9 @@ final class PreflightEngine {
 
 		if ( 'text' === $type ) {
 			$this->checkText( $report, $layer, $view_id, $id, $profile );
+		} elseif ( 'image' === $type && ! empty( $layer['frame'] ) && '' === (string) ( $layer['assetId'] ?? '' ) ) {
+			// An empty photo frame prints nothing.
+			$report->add( new Finding( 'frame_empty', Severity::Warning(), __( 'A photo frame is still empty. It will print blank.', 'visuaro-product-designer-for-woocommerce' ), $view_id, array( $id ) ) );
 		} elseif ( 'image' === $type ) {
 			$this->checkImage( $report, $layer, $view_id, $id, $bounds, $assets, $profile );
 		}

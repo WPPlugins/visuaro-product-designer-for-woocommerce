@@ -87,6 +87,8 @@ export class EditorPersistence {
   }
 
   async addToCart(): Promise<void> {
+    // The size chosen on the product page may have changed since the designer opened.
+    await this.e.followVariation();
     this.runPreflightLocal();
     if (this.e.config.settings.require_preflight_pass && this.e.preflight && !this.e.preflight.passed) {
       this.e.openPanel('preflight');

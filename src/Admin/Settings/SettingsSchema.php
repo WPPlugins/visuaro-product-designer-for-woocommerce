@@ -104,6 +104,17 @@ final class SettingsSchema {
 						),
 					),
 					array(
+						'key'         => 'editor_layout',
+						'type'        => 'select',
+						'label'       => __( 'Customer layout', 'visuaro-product-designer-for-woocommerce' ),
+						'description' => __( 'The full design studio, or a simple layout for personalising ready-made designs.', 'visuaro-product-designer-for-woocommerce' ),
+						'help'        => __( 'The simple layout shows the design, a Personalise panel with its text fields and photo frames, and buttons for text, uploads and the other tools the product allows. Menus, rulers, the tool palette and the options bar are hidden. It suits cards, gifts and other products sold with a ready-made design. Each product can override this in its Designer tab. Store staff editing a ready-made design always get the full studio.', 'visuaro-product-designer-for-woocommerce' ),
+						'options'     => array(
+							'studio' => __( 'Full studio', 'visuaro-product-designer-for-woocommerce' ),
+							'simple' => __( 'Simple', 'visuaro-product-designer-for-woocommerce' ),
+						),
+					),
+					array(
 						'key'         => 'starter_layouts',
 						'type'        => 'checkbox',
 						'label'       => __( 'Built-in layouts', 'visuaro-product-designer-for-woocommerce' ),

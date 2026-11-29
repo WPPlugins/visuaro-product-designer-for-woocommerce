@@ -80,6 +80,7 @@ final class ConfigController extends AbstractController {
 					'show_branding'          => $settings->bool( 'show_branding' ),
 					'editor_start'           => 'templates' === $settings->string( 'editor_start' ) ? 'templates' : 'start',
 					'starter_layouts'        => $settings->bool( 'starter_layouts' ),
+					'editor_layout'          => 'simple' === $settings->string( 'editor_layout' ) ? 'simple' : 'studio',
 					'image_formats'          => ( new \Visuaro\ProductDesigner\Infrastructure\Image\ImageProcessor() )->decodableMimes(),
 				),
 			)

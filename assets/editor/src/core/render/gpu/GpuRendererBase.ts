@@ -17,6 +17,7 @@ const MM_TO_PT = 72 / 25.4;
 export interface GpuDeps {
   areaFor: (viewId: string) => PrintAreaDto | undefined;
   assetUrl: (assetId: string) => string | null;
+  frameHint?: () => string | null;
 }
 
 /**
@@ -58,7 +59,7 @@ export abstract class GpuRendererBase implements Renderer {
     parent.insertBefore(this.below, canvas);
     parent.appendChild(this.overlay);
     canvas.style.position = 'relative';
-    this.tiles = new LayerTextureCache({ images, assetUrl: deps.assetUrl, proxy: false });
+    this.tiles = new LayerTextureCache({ images, assetUrl: deps.assetUrl, proxy: false, get frameHint() { return deps.frameHint?.() ?? null; } });
     store.subscribe(() => this.invalidate());
     images.onChange(() => { this.tiles.invalidateImages(); this.invalidate(); });
   }

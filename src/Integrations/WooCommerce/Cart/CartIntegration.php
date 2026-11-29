@@ -211,6 +211,11 @@ final class CartIntegration {
 			return false;
 		}
 		$document = $this->design_service->document( (int) $design['id'] );
+		// A design made for another variation with another print size would print at the wrong size.
+		if ( null !== $document && ! $this->fitsVariation( $document, $product_id, $variation_id ) ) {
+			wc_add_notice( __( 'This design was made for a different size. Open the designer again so it fits the size you chose.', 'visuaro-product-designer-for-woocommerce' ), 'error' );
+			return false;
+		}
 		// The product's own restrictions apply even when the print check does not block the cart.
 		$broken = null !== $document ? ProductRules::findings( $document, is_array( $config['settings'] ?? null ) ? $config['settings'] : array() ) : array();
 		if ( array() !== $broken ) {
@@ -234,6 +239,31 @@ final class CartIntegration {
 			}
 		}
 		return $passed;
+	}
+
+	/**
+	 * Whether a design matches the print areas of the chosen variation. A design
+	 * saved for the same variation always does; otherwise every view must have
+	 * the size of that variation's print area (within 1%).
+	 */
+	private function fitsVariation( DesignDocument $document, int $product_id, int $variation_id ): bool {
+		$data = $document->toArray();
+		if ( (int) ( $data['variationId'] ?? 0 ) === $variation_id ) {
+			return true;
+		}
+		$areas = $this->configs->printAreasByView( $product_id, $variation_id );
+		foreach ( $document->views() as $view ) {
+			$area = $areas[ (string) ( $view['id'] ?? '' ) ] ?? null;
+			$w    = (float) ( $view['width'] ?? 0 );
+			$h    = (float) ( $view['height'] ?? 0 );
+			if ( null === $area || $w <= 0 || $h <= 0 ) {
+				continue;
+			}
+			if ( abs( $area->widthPt() - $w ) > $w * 0.01 || abs( $area->heightPt() - $h ) > $h * 0.01 ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

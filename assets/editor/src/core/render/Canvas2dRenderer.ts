@@ -13,6 +13,7 @@ import { layerCorners } from '../geometry/Matrix';
 export interface RendererDeps {
   areaFor: (viewId: string) => PrintAreaDto | undefined;
   assetUrl: (assetId: string) => string | null;
+  frameHint?: () => string | null;
 }
 
 const MM_TO_PT = 72 / 25.4;
@@ -132,7 +133,7 @@ export class Canvas2dRenderer implements Renderer {
       ctx.fillStyle = view.background;
       ctx.fillRect(0, 0, area.widthPt, area.heightPt);
     }
-    const paintCtx = { images: this.images, assetUrl: this.deps.assetUrl, proxy: this.proxy, skipId: this.editingId };
+    const paintCtx = { images: this.images, assetUrl: this.deps.assetUrl, proxy: this.proxy, skipId: this.editingId, frameHint: this.deps.frameHint?.() ?? null };
     const bleed = area.bleedMm * MM_TO_PT;
     const proofing = !!this.pixelFilter && this.pixelFilter.active && !this.proxy;
     this.paintGridAndGuides(ctx, area, 'grid');
@@ -158,7 +159,7 @@ export class Canvas2dRenderer implements Renderer {
   }
 
   /** Renders the artwork to an offscreen buffer at screen resolution, runs the pixel filter over it, then composites it. */
-  private paintProofed(layers: import('../../types/document').Layer[], area: PrintAreaDto, bleed: number, paintCtx: { images: ImageCache; assetUrl: (id: string) => string | null; proxy: boolean; skipId?: string | null }): void {
+  private paintProofed(layers: import('../../types/document').Layer[], area: PrintAreaDto, bleed: number, paintCtx: { images: ImageCache; assetUrl: (id: string) => string | null; proxy: boolean; skipId?: string | null; frameHint?: string | null }): void {
     const { viewport } = this;
     const w = Math.max(1, Math.round((area.widthPt + 2 * bleed) * viewport.zoom * viewport.dpr));
     const h = Math.max(1, Math.round((area.heightPt + 2 * bleed) * viewport.zoom * viewport.dpr));

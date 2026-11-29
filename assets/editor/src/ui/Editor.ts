@@ -40,6 +40,9 @@ import { checkChange, setAuthoring, isAuthoring, type ConstraintIssue } from '..
 import { gridMm, setUnit } from '../core/units';
 import { setLayerLabels } from '../core/state/LayerFactory';
 import { startersAvailable } from './library/StartersPanel';
+import { fitView, placeLayer } from '../core/state/LayerConstraints';
+import { FrameActions } from './FrameActions';
+import type { Layer as AnyLayer } from '../types/document';
 
 export interface EditorOptions {
   root: HTMLElement;
@@ -47,6 +50,8 @@ export interface EditorOptions {
   variationId?: number;
   onAddToCart?: (design: SavedDesign) => void;
   onClose?: () => void;
+  /** The variation selected on the product page right now (0 when none). */
+  currentVariation?: () => number;
 }
 
 /**
@@ -78,6 +83,7 @@ export class Editor implements EditorContext, RouterHost {
   canvas!: HTMLCanvasElement;
   mockup!: MockupCompositor;
   actions = new LayerActions(this);
+  frames = new FrameActions(this);
   persist: EditorPersistence;
   variationId: number;
   areas = new Map<string, PrintAreaDto>();
@@ -110,6 +116,18 @@ export class Editor implements EditorContext, RouterHost {
 
   get rootEl(): HTMLElement {
     return this.root;
+  }
+
+  /**
+   * Simple layout (Settings, General, or the product's Designer tab): the
+   * Personalise panel with the design's text fields and photo frames, the
+   * library launchers and the canvas; no menus, rulers, tool palette or
+   * options bar. Store staff authoring a ready-made design get the full studio.
+   */
+  get simple(): boolean {
+    if (!this.config || this.authoring) return false;
+    const product = this.config.config.settings.editor_layout;
+    return (product === 'simple' || product === 'studio' ? product : this.config.settings.editor_layout) === 'simple';
   }
 
   async boot(): Promise<void> {
@@ -156,6 +174,8 @@ export class Editor implements EditorContext, RouterHost {
     this.canvas = h('canvas', { class: 'dsgn-canvas', tabindex: 0, role: 'img', 'aria-label': this.t('canvasLabel') });
     this.live = h('div', { class: 'dsgn-sr-only', 'aria-live': 'polite' });
     this.menus = new MenuLayer(this.root, { registry: this.commands, t: this.t });
+    this.root.classList.toggle('dsgn-simple', this.simple);
+    if (this.simple) this.workspace.set({ dockTabs: { ...this.workspace.s.dockTabs, inspect: 'personalise' }, panelsHidden: false });
     this.shell = new Studio(this, this.canvas);
     this.palette = new CommandPalette(this);
     this.menu = new ContextMenu(this);
@@ -360,6 +380,27 @@ export class Editor implements EditorContext, RouterHost {
     return this.assets.get(assetId)?.url ?? null;
   }
 
+  assetSize(assetId: string): { width: number; height: number } | undefined {
+    return this.assets.get(assetId);
+  }
+
+  canFillFrame(layer: AnyLayer): boolean {
+    return this.frames.canFill(layer);
+  }
+
+  pickFramePhoto(id: string): void {
+    this.frames.pick(id);
+  }
+
+  /** An uploaded photo fills a photo frame when there is one to fill; otherwise it is added as a new image. */
+  placeImage(asset: AssetDto, source: 'upload' | 'clipart', filled?: Set<string>): void {
+    if (source === 'upload') {
+      const frame = this.frames.place(asset, undefined, filled);
+      if (frame) { filled?.add(frame); return; }
+    }
+    this.studio.placeAsset(asset, source);
+  }
+
   registerAsset(asset: AssetDto): void {
     this.assets.set(asset.id, asset);
     this.persist.runPreflightLocal();
@@ -413,6 +454,42 @@ export class Editor implements EditorContext, RouterHost {
     this.mockup.setColorway(hex);
     this.store.execute(new UpdateDocumentCommand({ colorway: hex ?? '' }, 'Colorway'));
     this.renderer.invalidate();
+  }
+
+  /**
+   * Follows the variation chosen on the product page. When that variation
+   * has other print sizes (Visuaro Pro, print size per variation), each side
+   * of the design is scaled to fit and centred on its new print area, the way
+   * ready-made designs are placed, so it prints at the size being bought.
+   */
+  async followVariation(): Promise<void> {
+    const id = this.options.currentVariation?.() ?? 0;
+    if (!id || id === this.variationId) return;
+    let next: ConfigResponse;
+    try {
+      next = await this.api.config(this.bootstrap.productId, id);
+    } catch {
+      return;
+    }
+    const doc = this.store.doc;
+    let resized = false;
+    const views = doc.views.map((view) => {
+      const area = next.config.print_areas.find((a) => a.viewId === view.id);
+      if (!area || (Math.abs(area.widthPt - view.width) <= view.width * 0.01 && Math.abs(area.heightPt - view.height) <= view.height * 0.01)) return view;
+      resized = true;
+      const placement = fitView(view, { width: area.widthPt, height: area.heightPt });
+      return { ...view, width: area.widthPt, height: area.heightPt, layers: view.layers.map((l) => placeLayer(l, placement)) };
+    });
+    this.variationId = id;
+    this.config = { ...this.config, config: next.config };
+    this.areas.clear();
+    for (const area of next.config.print_areas) this.areas.set(area.viewId, area);
+    this.store.replaceDocument({ ...doc, variationId: id, views }, !resized);
+    if (resized) {
+      this.fitViewport();
+      this.announce(this.t('resizedForVariation'));
+    }
+    this.refreshUi();
   }
 
   /** Whether the shopper can leave the designer from inside it (modal and full page, not inline). */

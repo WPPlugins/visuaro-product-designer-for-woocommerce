@@ -28,27 +28,6 @@ final class ProductRules {
 	 * @return list<Finding> Blockers, one per view and rule.
 	 */
 	public static function findings( DesignDocument $document, array $settings ): array {
-		$findings = array();
-		$max      = max( 1, (int) ( $settings['max_layers'] ?? 200 ) );
-		foreach ( $document->views() as $view ) {
-			$view_id = (string) ( $view['id'] ?? '' );
-			$layers  = is_array( $view['layers'] ?? null ) ? $view['layers'] : array();
-			if ( count( $layers ) > $max ) {
-				/* translators: 1: number of objects, 2: limit */
-				$findings[] = new Finding( 'too_many_objects', Severity::Blocker(), sprintf( __( 'This view has %1$d objects; this product allows %2$d.', 'visuaro-product-designer-for-woocommerce' ), count( $layers ), $max ), $view_id );
-			}
-			$blocked = array();
-			foreach ( DesignDocument::flatten( $layers ) as $layer ) {
-				$rule = self::ruleFor( $layer );
-				if ( null !== $rule && false === ( $settings[ $rule ] ?? true ) ) {
-					$blocked[ $rule ][] = (string) ( $layer['id'] ?? '' );
-				}
-			}
-			foreach ( $blocked as $rule => $ids ) {
-				$findings[] = new Finding( 'not_allowed', Severity::Blocker(), self::message( $rule ), $view_id, $ids );
-			}
-			$findings = array_merge( $findings, self::paletteFindings( $view, self::list( $settings['palette'] ?? array() ) ), self::fontFindings( $view, self::list( $settings['allowed_fonts'] ?? array() ) ) );
-		}
 		/**
 		 * Filter the store authored design a document started from (a ready-made
 		 * design), so its constraints (fixed position and size, not removable,
@@ -61,10 +40,89 @@ final class ProductRules {
 		 * @param array<string, mixed> $settings Resolved product settings.
 		 */
 		$source = apply_filters( 'visuaro/design/constraint_source', null, $document, $settings );
-		if ( $source instanceof DesignDocument ) {
+		return self::check( $document, $settings, $source instanceof DesignDocument ? $source : null );
+	}
+
+	/**
+	 * The checks behind findings(), with the store authored design (if any) given directly.
+	 *
+	 * @param array<string, mixed> $settings Resolved product settings.
+	 * @param DesignDocument|null  $source   Ready-made design the document started from.
+	 * @return list<Finding> Blockers, one per view and rule.
+	 */
+	public static function check( DesignDocument $document, array $settings, ?DesignDocument $source ): array {
+		$findings = array();
+		$max      = max( 1, (int) ( $settings['max_layers'] ?? 200 ) );
+		// The store's own layers follow the store, not the product's customer tools.
+		$store = null !== $source ? self::storeLayers( $source ) : array();
+		foreach ( $document->views() as $view ) {
+			$view_id = (string) ( $view['id'] ?? '' );
+			$layers  = is_array( $view['layers'] ?? null ) ? $view['layers'] : array();
+			if ( count( $layers ) > $max ) {
+				/* translators: 1: number of objects, 2: limit */
+				$findings[] = new Finding( 'too_many_objects', Severity::Blocker(), sprintf( __( 'This view has %1$d objects; this product allows %2$d.', 'visuaro-product-designer-for-woocommerce' ), count( $layers ), $max ), $view_id );
+			}
+			$blocked = array();
+			foreach ( DesignDocument::flatten( $layers ) as $layer ) {
+				$rule = self::ruleFor( $layer );
+				if ( null === $rule || false !== ( $settings[ $rule ] ?? true ) || self::claimStoreLayer( $layer, $store ) ) {
+					continue;
+				}
+				$blocked[ $rule ][] = (string) ( $layer['id'] ?? '' );
+			}
+			foreach ( $blocked as $rule => $ids ) {
+				$findings[] = new Finding( 'not_allowed', Severity::Blocker(), self::message( $rule ), $view_id, $ids );
+			}
+			$findings = array_merge( $findings, self::paletteFindings( $view, self::list( $settings['palette'] ?? array() ) ), self::fontFindings( $view, self::list( $settings['allowed_fonts'] ?? array() ) ) );
+		}
+		if ( null !== $source ) {
 			$findings = array_merge( $findings, self::constraintFindings( $document, $source ) );
 		}
 		return $findings;
+	}
+
+	/**
+	 * The layers of a ready-made design, by id: what a customer layer must
+	 * still match to count as the store's own.
+	 *
+	 * @return array<string, array{type: string, source: string, asset: string}>
+	 */
+	private static function storeLayers( DesignDocument $source ): array {
+		$out = array();
+		foreach ( $source->views() as $view ) {
+			foreach ( DesignDocument::flatten( is_array( $view['layers'] ?? null ) ? $view['layers'] : array() ) as $layer ) {
+				$id = (string) ( $layer['id'] ?? '' );
+				if ( '' !== $id && ! isset( $out[ $id ] ) ) {
+					$out[ $id ] = array(
+						'type'   => (string) ( $layer['type'] ?? '' ),
+						'source' => (string) ( $layer['source'] ?? '' ),
+						'asset'  => (string) ( $layer['assetId'] ?? '' ),
+					);
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether a layer is one the store placed in the ready-made design: same
+	 * id and type, and for images the same picture. Each store layer is claimed
+	 * once, so a copy or a layer given a store layer's id is checked like any
+	 * other. Text the customer reworded is still the store's field.
+	 *
+	 * @param array<string, mixed>                                            $layer Customer layer.
+	 * @param array<string, array{type: string, source: string, asset: string}> $store Unclaimed store layers.
+	 */
+	private static function claimStoreLayer( array $layer, array &$store ): bool {
+		$id = (string) ( $layer['id'] ?? '' );
+		if ( '' === $id || ! isset( $store[ $id ] ) || $store[ $id ]['type'] !== (string) ( $layer['type'] ?? '' ) ) {
+			return false;
+		}
+		if ( 'image' === $store[ $id ]['type'] && ( $store[ $id ]['asset'] !== (string) ( $layer['assetId'] ?? '' ) || $store[ $id ]['source'] !== (string) ( $layer['source'] ?? '' ) ) ) {
+			return false;
+		}
+		unset( $store[ $id ] );
+		return true;
 	}
 
 	/**

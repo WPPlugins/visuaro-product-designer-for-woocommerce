@@ -13,6 +13,8 @@ export type RendererKind = 'auto' | 'webgpu' | 'webgl2' | 'canvas2d';
 export interface RendererDeps {
   areaFor: (viewId: string) => PrintAreaDto | undefined;
   assetUrl: (assetId: string) => string | null;
+  /** Label for empty photo frames in the live view (null hides them, as in print). */
+  frameHint?: () => string | null;
 }
 
 /**

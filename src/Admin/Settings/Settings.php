@@ -31,6 +31,7 @@ final class Settings {
 			'theme'                         => 'dark',
 			'measurement_unit'              => 'mm',
 			'editor_start'                  => 'start',
+			'editor_layout'                 => 'studio',
 			'starter_layouts'               => true,
 			'primary_color'                 => '#2563eb',
 			'show_branding'                 => false,

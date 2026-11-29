@@ -14,6 +14,7 @@ import { LayersPanel } from '../panels/LayersPanel';
 import { HistoryPanel } from '../panels/HistoryPanel';
 import { ColorPanel } from '../panels/ColorPanel';
 import { NavigatorPanel } from '../panels/NavigatorPanel';
+import { PersonalisePanel } from '../panels/PersonalisePanel';
 import { createText } from '../../core/state/LayerFactory';
 import { collect } from '../extensions';
 import { startersAvailable } from '../library/StartersPanel';
@@ -47,7 +48,7 @@ export class Studio {
     this.status = new StatusBar(e);
     this.library = new Toolbar(e);
     this.navigator = new NavigatorPanel(e);
-    this.dock = new Dock(e, { properties: new PropertiesPanel(e), preflight: new PreflightPanel(e), layers: new LayersPanel(e), history: new HistoryPanel(e), color: new ColorPanel(e), navigator: this.navigator, ...Object.assign({}, ...collect((x) => (x.panels ? [x.panels(e)] : []))) });
+    this.dock = new Dock(e, { ...(e.simple ? { personalise: new PersonalisePanel(e) } : {}), properties: new PropertiesPanel(e), preflight: new PreflightPanel(e), layers: new LayersPanel(e), history: new HistoryPanel(e), color: new ColorPanel(e), navigator: this.navigator, ...Object.assign({}, ...collect((x) => (x.panels ? [x.panels(e)] : []))) });
     // Only the starting points the product allows.
     const allow = e.config.config.settings;
     const start = (label: string, hint: string, iconName: string, run: () => void): HTMLElement => h('button', { type: 'button', class: 'dsgn-start__action', onClick: run }, h('span', { class: 'dsgn-start__icon' }, icon(iconName, 22)), h('strong', null, label), h('small', null, hint));

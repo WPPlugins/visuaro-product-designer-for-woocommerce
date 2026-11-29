@@ -1,6 +1,7 @@
 import type { Editor } from './Editor';
 import { IMAGE_ACCEPT } from '../engine/image/ServerFormat';
 import type { GroupLayer, Layer, TextLayer } from '../types/document';
+import type { AssetDto } from '../types/config';
 import { AddLayerCommand, BatchCommand, SetViewLayersCommand, UpdateLayerCommand, type Command } from '../core/history/Command';
 import { cloneLayer, createImage, newId } from '../core/state/LayerFactory';
 import { childrenBounds, layerBounds } from '../core/geometry/Matrix';
@@ -287,13 +288,30 @@ export class StudioActions {
 
   /* Files */
 
+  /** A library image added as a new layer, centred on the print area. */
+  placeAsset(asset: AssetDto, source: 'upload' | 'clipart'): void {
+    const area = this.e.activeArea();
+    const layer = createImage(asset, Math.min(area?.widthPt ?? 300, area?.heightPt ?? 300) * 0.6, source);
+    layer.x = ((area?.widthPt ?? 300) - layer.width) / 2;
+    layer.y = ((area?.heightPt ?? 300) - layer.height) / 2;
+    this.e.addLayer(layer, true);
+  }
+
+  /**
+   * Uploads files. Each photo fills a photo frame when there is one (the frame
+   * under a dropped point, the selected frame, then empty frames in reading
+   * order); the rest are placed as new images.
+   */
   async uploadAndPlace(files: File[], at?: { x: number; y: number }): Promise<void> {
     const area = this.e.activeArea();
+    const filled = new Set<string>();
     for (const [i, file] of files.entries()) {
       this.e.announce(`${this.e.t('uploading')} ${file.name}`);
       try {
         const asset = await this.e.api.upload(file);
         this.e.registerAsset(asset);
+        const frame = this.e.frames.place(asset, i === 0 ? at : undefined, filled);
+        if (frame) { filled.add(frame); continue; }
         const layer = createImage(asset, Math.min(area?.widthPt ?? 300, area?.heightPt ?? 300) * 0.6);
         const cx = (at?.x ?? (area?.widthPt ?? 300) / 2) + i * 12;
         const cy = (at?.y ?? (area?.heightPt ?? 300) / 2) + i * 12;
@@ -318,6 +336,8 @@ export class StudioActions {
   replaceImage(): void {
     const layer = this.e.store.selectedLayers().find((l) => l.type === 'image');
     if (!layer || layer.type !== 'image') return;
+    // A photo frame keeps its place and size; the new photo fills it.
+    if (layer.frame) { this.e.frames.pick(layer.id); return; }
     this.pickFiles(false, async (files) => {
       const file = files[0];
       if (!file) return;

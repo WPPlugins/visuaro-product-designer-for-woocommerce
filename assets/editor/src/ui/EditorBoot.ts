@@ -10,7 +10,7 @@ import { PointerRouter } from '../core/input/PointerRouter';
  * centred when panels open or the window changes size.
  */
 export async function mountRendering(e: Editor): Promise<void> {
-    e.renderer = await createRenderer(e.bootstrap.renderer ?? 'auto', e.canvas, e.store, e.viewport, e.images, e.mockup, { areaFor: (id) => e.areaFor(id), assetUrl: (id) => e.assetUrl(id) });
+    e.renderer = await createRenderer(e.bootstrap.renderer ?? 'auto', e.canvas, e.store, e.viewport, e.images, e.mockup, { areaFor: (id) => e.areaFor(id), assetUrl: (id) => e.assetUrl(id), frameHint: () => e.frames.hint() });
     e.renderer.overlayPainter = (ctx) => {
       e.shell.rulers.paintGuides(ctx);
       e.tool().overlay?.(ctx);

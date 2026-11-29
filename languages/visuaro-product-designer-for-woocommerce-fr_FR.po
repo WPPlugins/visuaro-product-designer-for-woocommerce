@@ -4463,3 +4463,81 @@ msgstr "Afficher les mises en page d’exemple incluses avec Visuaro (comme Good
 #: src/Admin/Settings/SettingsSchema.php
 msgid "Turn this off to offer only your own ready-made designs, which you create with Visuaro Pro. When there is nothing to offer, the Templates panel and its buttons are hidden."
 msgstr "Désactivez cette option pour ne proposer que vos propres créations prêtes à l’emploi, que vous créez avec Visuaro Pro. Lorsqu’il n’y a rien à proposer, le panneau des modèles et ses boutons sont masqués."
+
+msgid "Add your photo"
+msgstr "Ajoutez votre photo"
+
+msgid "Add photo"
+msgstr "Ajouter une photo"
+
+msgid "Replace photo"
+msgstr "Remplacer la photo"
+
+msgid "Photo added. Drag it to reposition it in the frame."
+msgstr "Photo ajoutée. Faites-la glisser pour la repositionner dans le cadre."
+
+msgid "Zoom photo"
+msgstr "Zoom sur la photo"
+
+msgid "Fit photo"
+msgstr "Ajuster la photo"
+
+msgid "Drag the photo on the design to choose what shows in the frame."
+msgstr "Faites glisser la photo sur la création pour choisir ce qui apparaît dans le cadre."
+
+msgid "Adjust the photo: drag it inside the frame. Press Esc when done."
+msgstr "Ajustez la photo : faites-la glisser dans le cadre. Appuyez sur Échap pour terminer."
+
+msgid "Photo adjusted."
+msgstr "Photo ajustée."
+
+msgid "Photos cannot be added on this product."
+msgstr "Les photos ne peuvent pas être ajoutées sur ce produit."
+
+msgid "Photo frame"
+msgstr "Cadre photo"
+
+msgid "A photo frame is still empty. It will print blank."
+msgstr "Un cadre photo est encore vide. Il sera imprimé vide."
+
+msgid "Personalise"
+msgstr "Personnaliser"
+
+msgid "Change the text and photos below, or tap them on the design."
+msgstr "Modifiez les textes et les photos ci-dessous, ou touchez-les sur la création."
+
+msgid "Nothing to fill in yet. Add your own text or photos with the buttons below."
+msgstr "Rien à remplir pour l’instant. Ajoutez vos propres textes ou photos avec les boutons ci-dessous."
+
+msgid "Add more"
+msgstr "Ajouter"
+
+msgid "Font and colour"
+msgstr "Police et couleur"
+
+msgid "Customer layout"
+msgstr "Disposition pour le client"
+
+msgid "The full design studio, or a simple layout for personalising ready-made designs."
+msgstr "Le studio de création complet, ou une disposition simple pour personnaliser des créations prêtes à l’emploi."
+
+msgid "The simple layout shows the design, a Personalise panel with its text fields and photo frames, and buttons for text, uploads and the other tools the product allows. Menus, rulers, the tool palette and the options bar are hidden. It suits cards, gifts and other products sold with a ready-made design. Each product can override this in its Designer tab. Store staff editing a ready-made design always get the full studio."
+msgstr "La disposition simple affiche la création, un panneau Personnaliser avec ses champs de texte et ses cadres photo, et des boutons pour le texte, les envois d’images et les autres outils autorisés par le produit. Les menus, les règles, la palette d’outils et la barre d’options sont masqués. Elle convient aux cartes, aux cadeaux et aux autres produits vendus avec une création prête à l’emploi. Chaque produit peut la modifier dans son onglet Éditeur. Le personnel de la boutique qui modifie une création prête à l’emploi a toujours le studio complet."
+
+msgid "Full studio"
+msgstr "Studio complet"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Store default (Settings, General)"
+msgstr "Réglage de la boutique (Réglages, Général)"
+
+msgid "Your design was fitted to the size you chose."
+msgstr "Votre création a été adaptée à la taille choisie."
+
+msgid "This design was made for a different size. Open the designer again so it fits the size you chose."
+msgstr "Cette création a été faite pour une autre taille. Ouvrez à nouveau l’éditeur pour l’adapter à la taille choisie."
+
+msgid "Use a larger, sharper photo for this frame."
+msgstr "Utilisez une photo plus grande et plus nette pour ce cadre."

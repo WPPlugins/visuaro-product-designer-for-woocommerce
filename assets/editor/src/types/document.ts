@@ -85,6 +85,8 @@ export interface ImageLayer extends BaseLayer {
   /** Clip the image to a shape (circle, heart...) or none. */
   mask?: ShapeKind | 'none';
   cornerRadius?: number;
+  /** Set by the store: a photo frame. The customer's photo fills it and moves or zooms inside it (crop only); empty when assetId is ''. */
+  frame?: boolean;
 }
 
 export interface PlaceholderLayer extends Omit<ImageLayer, 'type'> {

@@ -37,6 +37,8 @@ export interface EditorContext {
   activeArea(): PrintAreaDto | undefined;
   assetUrl(assetId: string): string | null;
   registerAsset(asset: AssetDto): void;
+  /** Places an image from the library: an upload fills a photo frame when there is one to fill. */
+  placeImage(asset: AssetDto, source: 'upload' | 'clipart', filled?: Set<string>): void;
   addLayer(layer: Layer, select?: boolean): void;
   updateLayer(id: string, patch: Partial<Layer>, mergeKey?: string | null, label?: string): void;
   updateSelected(patch: Partial<Layer>, mergeKey?: string | null, label?: string): void;

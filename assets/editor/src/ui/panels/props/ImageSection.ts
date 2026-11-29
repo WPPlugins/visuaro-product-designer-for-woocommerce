@@ -2,6 +2,28 @@ import { h, button, field, slider, colorInput, SWATCHES } from '../../dom';
 import type { EditorContext } from '../../EditorContext';
 import type { ImageLayer, Layer, ShapeKind } from '../../../types/document';
 import { effectiveDpi } from '../../../engine/preflight/PreflightRunner';
+import { isAuthoring } from '../../../core/state/LayerConstraints';
+import { MAX_FRAME_ZOOM } from '../../../core/state/PhotoFrame';
+import type { Editor } from '../../Editor';
+
+/** Photo frame controls: add or replace the photo, zoom, back to fit. The photo is dragged on the canvas. */
+export function frameSection(ctx: EditorContext, layer: ImageLayer, body: HTMLElement): void {
+  const t = ctx.t;
+  const frames = (ctx as unknown as Editor).frames;
+  const probe: Layer = layer;
+  if (!frames.canFill(probe)) {
+    if (!layer.assetId) body.appendChild(h('p', { class: 'dsgn-hint dsgn-hint--small' }, t('frameNoUploads')));
+    return;
+  }
+  const wrap = h('div', { class: 'dsgn-effect dsgn-frame' }, h('div', { class: 'dsgn-effect__head' }, h('span', null, layer.label || t('photoFrame'))));
+  wrap.appendChild(button(layer.assetId ? t('frameReplacePhoto') : t('frameAddPhotoButton'), { icon: 'upload', class: `dsgn-btn--block ${layer.assetId ? '' : 'dsgn-btn--primary'}`, onClick: () => frames.pick(layer.id) }));
+  if (layer.assetId && frames.photoOf(layer)) {
+    wrap.appendChild(field(t('frameZoom'), slider(Math.round(frames.zoomOf(layer) * 100), 100, MAX_FRAME_ZOOM * 100, 5, (v, final) => frames.setZoom(layer.id, v / 100, final))));
+    wrap.appendChild(h('div', { class: 'dsgn-actions' }, button(t('frameFit'), { class: 'dsgn-btn--xs', onClick: () => frames.fit(layer.id) })));
+    wrap.appendChild(h('p', { class: 'dsgn-hint dsgn-hint--small' }, t('frameDragHint')));
+  }
+  body.appendChild(wrap);
+}
 
 /** Mask shapes with the string key of their label. */
 const MASKS: { kind: ShapeKind | 'none'; label: string }[] = [
@@ -19,6 +41,20 @@ export function imageSection(ctx: EditorContext, layer: ImageLayer, body: HTMLEl
     body.appendChild(h('div', { class: `dsgn-dpi ${cls}`, role: 'status' }, h('strong', null, `${dpi} ${t('dpi')}`), h('span', null, dpi >= 300 ? t('dpiGood') : dpi >= min ? t('dpiWarn') : t('dpiBad'))));
   }
   const current = (): ImageLayer => ctx.store.layer(layer.id) as ImageLayer;
+  if (layer.frame) {
+    frameSection(ctx, layer, body);
+  } else {
+    cropControls(ctx, layer, body, current);
+  }
+  // A frame's shape is part of the store's design; staff set it while authoring.
+  if (!layer.frame || isAuthoring()) maskControls(ctx, layer, body);
+  else body.appendChild(field(t('border'), h('div', { class: 'dsgn-inline' }, colorInput(layer.stroke ?? '#ffffff', (hex, final) => ctx.updateSelected({ stroke: hex, strokeWidth: layer.strokeWidth || 4 }, final ? null : `stroke:${layer.id}`, 'Border'), SWATCHES), slider(layer.strokeWidth, 0, 40, 0.5, (v, final) => ctx.updateSelected({ strokeWidth: v }, final ? null : `sw:${layer.id}`, 'Border')))));
+  if (!layer.assetId) return;
+  adjustControls(ctx, layer, body, current, asset?.format === 'svg');
+}
+
+function cropControls(ctx: EditorContext, layer: ImageLayer, body: HTMLElement, current: () => ImageLayer): void {
+  const t = ctx.t;
   // Crop: edges as percentages, plus aspect presets that keep the layer centred.
   const crop = layer.crop ?? { x: 0, y: 0, w: 1, h: 1 };
   const cropWrap = h('div', { class: 'dsgn-effect' }, h('div', { class: 'dsgn-effect__head' }, h('span', null, t('crop'))));
@@ -52,12 +88,20 @@ export function imageSection(ctx: EditorContext, layer: ImageLayer, body: HTMLEl
   presets.appendChild(button(t('reset'), { class: 'dsgn-btn--xs', onClick: () => setCrop({ x: 0, y: 0, w: 1, h: 1 }, null) }));
   cropWrap.appendChild(presets);
   body.appendChild(cropWrap);
+}
+
+function maskControls(ctx: EditorContext, layer: ImageLayer, body: HTMLElement): void {
+  const t = ctx.t;
   // Mask and corners
   const masks = h('div', { class: 'dsgn-actions' });
   for (const m of MASKS) masks.appendChild(button(t(m.label), { class: 'dsgn-btn--xs', pressed: (layer.mask ?? 'none') === m.kind, onClick: () => ctx.updateSelected({ mask: m.kind } as Partial<Layer>, null, 'Mask') }));
   body.appendChild(field(t('mask'), masks));
   if (!layer.mask || layer.mask === 'none') body.appendChild(field(t('corners'), slider(layer.cornerRadius ?? 0, 0, Math.min(layer.width, layer.height) / 2, 1, (v, final) => ctx.updateSelected({ cornerRadius: v } as Partial<Layer>, final ? null : `cr:${layer.id}`, 'Corners'))));
   body.appendChild(field(t('border'), h('div', { class: 'dsgn-inline' }, colorInput(layer.stroke ?? '#ffffff', (hex, final) => ctx.updateSelected({ stroke: hex, strokeWidth: layer.strokeWidth || 4 }, final ? null : `stroke:${layer.id}`, 'Border'), SWATCHES), slider(layer.strokeWidth, 0, 40, 0.5, (v, final) => ctx.updateSelected({ strokeWidth: v }, final ? null : `sw:${layer.id}`, 'Border')))));
+}
+
+function adjustControls(ctx: EditorContext, layer: ImageLayer, body: HTMLElement, current: () => ImageLayer, svg: boolean): void {
+  const t = ctx.t;
   // Adjustments
   const filters = layer.filters ?? {};
   const adj = h('div', { class: 'dsgn-effect' }, h('div', { class: 'dsgn-effect__head' }, h('span', null, t('adjust')), button(t('reset'), { class: 'dsgn-btn--xs', onClick: () => ctx.updateSelected({ filters: {} } as Partial<Layer>, null, 'Reset') })));
@@ -70,5 +114,5 @@ export function imageSection(ctx: EditorContext, layer: ImageLayer, body: HTMLEl
   }
   adj.appendChild(looks);
   body.appendChild(adj);
-  if (asset?.format === 'svg') body.appendChild(field(t('tint'), colorInput(layer.tint ?? '#000000', (hex, final) => ctx.updateSelected({ tint: hex } as Partial<Layer>, final ? null : `tint:${layer.id}`, 'Tint'), SWATCHES)));
+  if (svg) body.appendChild(field(t('tint'), colorInput(layer.tint ?? '#000000', (hex, final) => ctx.updateSelected({ tint: hex } as Partial<Layer>, final ? null : `tint:${layer.id}`, 'Tint'), SWATCHES)));
 }

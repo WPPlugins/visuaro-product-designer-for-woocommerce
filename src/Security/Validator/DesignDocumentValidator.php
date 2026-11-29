@@ -255,6 +255,10 @@ final class DesignDocumentValidator {
 				$clean['fit']             = $this->enum( $layer['fit'] ?? 'contain', array( 'cover', 'contain' ), 'contain' );
 				$clean['label']           = $this->string( $layer['label'] ?? '', 120 );
 				$clean['allowDistortion'] = (bool) ( $layer['allowDistortion'] ?? false );
+				// Photo frame (store set): the customer's photo fills it and moves inside it through the crop.
+				if ( 'image' === $type && ! empty( $layer['frame'] ) ) {
+					$clean['frame'] = true;
+				}
 				if ( isset( $layer['crop'] ) && is_array( $layer['crop'] ) ) {
 					$clean['crop'] = array(
 						'x' => $this->number( $layer['crop']['x'] ?? 0, 0, 1, 0 ),

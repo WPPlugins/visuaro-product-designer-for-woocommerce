@@ -92,6 +92,10 @@ export interface ProductConfigDto {
     allow_qr?: boolean;
     max_layers?: number;
     require_design?: boolean;
+    /** Customer layout on this product: '' follows the store setting. */
+    editor_layout?: '' | 'studio' | 'simple';
+    /** Ready-made design applied when the designer opens on a new design (Visuaro Pro). */
+    start_design?: string;
   };
 }
 
@@ -140,6 +144,8 @@ export interface ConfigResponse {
     editor_start?: 'start' | 'templates';
     /** Built-in example layouts in the Templates panel (Settings, General). */
     starter_layouts?: boolean;
+    /** Customer layout (Settings, General): the full studio or the simple layout. */
+    editor_layout?: 'studio' | 'simple';
     /** Raster mime types the server decodes; uploads in other formats are converted to PNG in the browser. */
     image_formats?: string[];
   };

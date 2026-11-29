@@ -118,6 +118,8 @@ final class ProductTab {
 			'require_design'  => ! empty( $raw['require_design'] ),
 			'button_text'     => sanitize_text_field( (string) ( $raw['button_text'] ?? '' ) ),
 			'max_layers'      => max( 1, absint( $raw['max_layers'] ?? 200 ) ),
+			// Empty follows Settings, General, Customer layout.
+			'editor_layout'   => in_array( (string) ( $raw['editor_layout'] ?? '' ), array( 'studio', 'simple' ), true ) ? (string) $raw['editor_layout'] : '',
 		);
 		foreach ( array( 'pricing_base', 'pricing_per_print_area', 'pricing_per_text', 'pricing_per_image', 'pricing_per_upload', 'pricing_per_cm2' ) as $key ) {
 			$price            = isset( $raw[ $key ] ) && is_numeric( $raw[ $key ] ) ? (float) $raw[ $key ] : null;
