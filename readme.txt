@@ -2,9 +2,9 @@
 Contributors: propluginslab, heyvicky, codewoogeek
 Tags: product designer, customizer, personalization, print on demand, t-shirt designer
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,12 @@ Pro plugins at [propluginslab.io](https://propluginslab.io/product-category/pro-
 * [Inputo Pro](https://propluginslab.io/shop/plugins/pro-plugins/inputo-name-your-price-for-woocommerce/)
 * [Mercenza Pro](https://propluginslab.io/shop/plugins/pro-plugins/mercenza-b2b-for-woocommerce/)
 * [Visuaro Pro](https://propluginslab.io/shop/plugins/pro-plugins/visuaro-product-designer-for-woocommerce/)
+* [Divisero Pro](https://propluginslab.io/shop/plugins/pro-plugins/divisero-multicurrency-for-woocommerce/)
+* [Fedelto Pro](https://propluginslab.io/shop/plugins/pro-plugins/fedelto-points-and-rewards-for-woocommerce/)
+* [Scontero Pro](https://propluginslab.io/shop/plugins/pro-plugins/scontero-dynamic-pricing-for-woocommerce/)
+* [Gavellero Pro](https://propluginslab.io/shop/plugins/pro-plugins/gavellero-auctions-for-woocommerce/)
+* [Invoicenza Pro](https://propluginslab.io/shop/plugins/pro-plugins/invoicenza-pdf-invoices-for-woocommerce/)
+* [Reservenza Pro](https://propluginslab.io/shop/plugins/pro-plugins/reservenza-booking-for-woocommerce/)
 * [Back In Stock Notifier Add-ons](https://propluginslab.io/product-category/back-in-stock-notifier/) - 26 add-ons incl. Mailchimp, Klaviyo, Twilio SMS, WPML, or all of them in the [Bundle](https://propluginslab.io/shop/add-ons/back-in-stock-notifier/bundle-add-ons/).
 
 == Installation ==
@@ -188,6 +194,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 16. The print check explaining problems in plain language, with one click fixes.
 
 == Changelog ==
+
+= 1.5.1 - 2026-12-09 =
+* Tweak: Tested with WordPress 7.2.
 
 = 1.5.0 - 2026-11-29 =
 * New: "Customer layout" setting (Settings, General, and per product in the Designer tab): a simple layout with a Personalise panel listing the design's text fields and photo frames, plus buttons for text, uploads and templates. Menus, rulers, the tool palette and the options bar are hidden. The full studio stays the default.
@@ -270,6 +279,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Tested with WordPress 7.2. No other changes.
 
 = 1.5.0 =
 New simple layout for personalising designs, and photo frame support. Nothing changes until you choose the simple layout.
