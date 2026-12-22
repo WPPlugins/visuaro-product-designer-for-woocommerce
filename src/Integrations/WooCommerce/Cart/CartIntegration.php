@@ -42,7 +42,7 @@ final class CartIntegration {
 	private array $store_api = array();
 	/** @var array<string, bool> Designs that passed every check in this request. */
 	private array $accepted = array();
-	/** @var array<int, array{base: float, set: float}> Prices set in this request, by product object. */
+	/** @var array<int, array{product: \WC_Product, start: string, charge: float, set: ?float, end: ?float}> Prices of designed items in this request, by product object. The object is kept so its id is not reused. */
 	private array $priced = array();
 	public const FIELD_UUID     = 'visuaro_design';
 	public const FIELD_HASH     = 'visuaro_hash';
@@ -65,7 +65,10 @@ final class CartIntegration {
 		add_filter( 'woocommerce_store_api_add_to_cart_data', array( $this, 'storeApiData' ), 10, 2 );
 		add_filter( 'woocommerce_order_again_cart_item_data', array( $this, 'orderAgainData' ), 10, 3 );
 		add_action( 'woocommerce_add_to_cart', array( $this, 'afterAdd' ), 10, 6 );
+		add_action( 'woocommerce_before_calculate_totals', array( $this, 'startPrices' ), -1000 );
+		add_action( 'woocommerce_before_calculate_totals', array( $this, 'adjustPreorders' ), 19 );
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'adjustPrices' ), 20 );
+		add_action( 'woocommerce_before_calculate_totals', array( $this, 'finishPrices' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_get_item_data', array( $this, 'itemData' ), 10, 2 );
 		add_filter( 'woocommerce_cart_item_thumbnail', array( $this, 'thumbnail' ), 10, 3 );
 		add_filter( 'woocommerce_cart_item_name', array( $this, 'editLink' ), 10, 3 );
@@ -236,7 +239,7 @@ final class CartIntegration {
 		if ( isset( $this->accepted[ $checked ] ) ) {
 			return null;
 		}
-		$document = $this->design_service->document( (int) $design['id'] );
+		$document = $this->design_service->document( (int) $design['id'], (int) $design['current_version_id'] ?: null );
 		if ( null === $document ) {
 			return __( 'The design could not be found. Please open the designer and try again.', 'visuaro-product-designer-for-woocommerce' );
 		}
@@ -335,28 +338,102 @@ final class CartIntegration {
 	}
 
 	/**
-	 * The cart item's price before Visuaro adds its charges. Totals are
-	 * calculated several times per request on the same product objects, so the
-	 * price Visuaro set last time is never taken as the new base; a price set
-	 * by a sale or another pricing plugin in between is.
-	 *
-	 * @param \WC_Product $product Cart item product.
+	 * Puts designed items back to the price they had before the last
+	 * calculation. Totals are calculated several times per request on the same
+	 * product objects, and discount, wholesale and add-on plugins change the
+	 * price as well, before or after Visuaro. Starting over each time keeps
+	 * every charge and discount from being applied twice. A price that was
+	 * changed between two calculations is the new starting price.
 	 */
-	private function basePrice( $product ): float {
-		$current = (float) $product->get_price( 'edit' );
-		$last    = $this->priced[ spl_object_id( $product ) ] ?? null;
-		if ( null !== $last && abs( $current - $last['set'] ) < 0.00001 ) {
-			return $last['base'];
+	public function startPrices( \WC_Cart $cart ): void {
+		foreach ( $this->designedItems( $cart ) as $item ) {
+			$product = $item['data'];
+			$id      = spl_object_id( $product );
+			$current = (string) $product->get_price( 'edit' );
+			$last    = $this->priced[ $id ] ?? null;
+			if ( null !== $last && ( self::samePrice( $current, $last['end'] ) || self::samePrice( $current, $last['set'] ) ) ) {
+				$current = $last['start'];
+				$product->set_price( $current );
+				/**
+				 * Fires when a designed cart item is back at its price before
+				 * the last calculation, so notes kept about the old price can go.
+				 *
+				 * @since 1.6.1
+				 * @param \WC_Product          $product Cart item product.
+				 * @param array<string, mixed> $item    Cart item.
+				 */
+				do_action( 'visuaro/cart/price_restored', $product, $item );
+			}
+			$this->priced[ $id ] = array(
+				'product' => $product,
+				'start'   => $current,
+				'charge'  => 0.0,
+				'set'     => null,
+				'end'     => null,
+			);
 		}
-		return $current;
+	}
+
+	/** Remembers the price every plugin together arrived at. */
+	public function finishPrices( \WC_Cart $cart ): void {
+		foreach ( $this->designedItems( $cart ) as $item ) {
+			$product = $item['data'];
+			$id      = spl_object_id( $product );
+			if ( isset( $this->priced[ $id ] ) ) {
+				$this->priced[ $id ]['end'] = (float) $product->get_price( 'edit' );
+			}
+		}
+	}
+
+	/**
+	 * @return list<array<string, mixed>>
+	 */
+	private function designedItems( \WC_Cart $cart ): array {
+		if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
+			return array();
+		}
+		$items = array();
+		foreach ( $cart->get_cart() as $item ) {
+			if ( ! empty( $item['visuaro']['design_id'] ) && ( $item['data'] ?? null ) instanceof \WC_Product ) {
+				$items[] = $item;
+			}
+		}
+		return $items;
+	}
+
+	/** What the design adds to the unit price of a cart product, in the store currency. */
+	public function chargeOf( \WC_Product $product ): float {
+		$known = $this->priced[ spl_object_id( $product ) ] ?? null;
+		return null !== $known && $known['product'] === $product ? $known['charge'] : 0.0;
+	}
+
+	private static function samePrice( string $price, ?float $other ): bool {
+		return null !== $other && abs( (float) $price - $other ) < 0.00001;
+	}
+
+	/**
+	 * Pre-orders of Anticipo get their charges first, so the deposit and the
+	 * balance are worked out from the whole price, design included.
+	 */
+	public function adjustPreorders( \WC_Cart $cart ): void {
+		$this->applyCharges( $cart, true );
 	}
 
 	public function adjustPrices( \WC_Cart $cart ): void {
+		$this->applyCharges( $cart, false );
+	}
+
+	private function applyCharges( \WC_Cart $cart, bool $preorders ): void {
 		if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
 			return;
 		}
 		foreach ( $cart->get_cart() as $key => $item ) {
 			if ( empty( $item['visuaro']['design_id'] ) || ! isset( $item['data'] ) ) {
+				continue;
+			}
+			// A price the customer names is set later and would replace the charges.
+			$preorder = ! empty( $item['anticipo_po'] ) && empty( $item['inputo_nyp'] );
+			if ( $preorders !== $preorder ) {
 				continue;
 			}
 			$document = $this->design_service->cartDocument( (int) $item['visuaro']['design_id'], (int) $item['visuaro']['version_id'], (string) ( $item['visuaro']['hash'] ?? '' ) );
@@ -370,7 +447,7 @@ final class CartIntegration {
 			}
 			$product_id   = (int) $item['product_id'];
 			$variation_id = (int) ( $item['variation_id'] ?? 0 );
-			$base         = $this->basePrice( $item['data'] );
+			$base         = (float) $item['data']->get_price( 'edit' );
 			$breakdown    = $this->pricing->quote( $document, $product_id, $variation_id, (int) $item['quantity'], $base );
 			/**
 			 * Filter the price breakdown of one designed cart line, for example
@@ -384,11 +461,21 @@ final class CartIntegration {
 			 */
 			$filtered  = apply_filters( 'visuaro/cart/item_breakdown', $breakdown, $item, (string) $key, $document );
 			$breakdown = $filtered instanceof PriceBreakdown ? $filtered : $breakdown;
-			$item['data']->set_price( $breakdown->unitPrice() );
-			$this->priced[ spl_object_id( $item['data'] ) ] = array(
-				'base' => $base,
-				'set'  => $breakdown->unitPrice(),
-			);
+			/**
+			 * Filter the unit price set on a designed cart item.
+			 *
+			 * @since 1.6.1
+			 * @param float                $unit   Unit price with the charges.
+			 * @param float                $charge What the design adds, in the store currency.
+			 * @param array<string, mixed> $item   Cart item.
+			 */
+			$unit = apply_filters( 'visuaro/cart/unit_price', $breakdown->unitPrice(), $breakdown->unitPrice() - $base, $item );
+			$item['data']->set_price( is_numeric( $unit ) ? (float) $unit : $breakdown->unitPrice() );
+			$id = spl_object_id( $item['data'] );
+			if ( isset( $this->priced[ $id ] ) ) {
+				$this->priced[ $id ]['set']    = (float) $item['data']->get_price( 'edit' );
+				$this->priced[ $id ]['charge'] = $breakdown->unitPrice() - $base;
+			}
 			$cart->cart_contents[ $key ]['visuaro']['breakdown'] = $breakdown->toArray();
 			$cart->cart_contents[ $key ]['visuaro']['views']     = $document->usedViewIds();
 		}

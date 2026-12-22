@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,10 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.6.1 - 2026-12-22 =
+* Fix: Design charges are no longer added more than once, or lost, when another plugin also changes the cart price, such as a discount, wholesale, pre-order or add-on plugin.
+* Fix: The designer shows prices in the currency chosen with Divisero.
+
 = 1.6.0 - 2026-12-22 =
 * New: Five realistic product photos in the template library: T-shirt, hoodie, mug, tote bag and baseball cap. Add them under Visuaro, Templates. Your existing templates stay as they are.
 * New: On product photos, folds, light and shade show through the design in the designer and in previews. Print files are not affected. Turn it off with Settings, General, Realistic print.
@@ -295,6 +299,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Fixes design charges in the cart next to discount, wholesale and other pricing plugins. Recommended for every store that uses one.
 
 = 1.6.0 =
 New product photos, more natural colours, and designs that show the folds and shade of the product. Includes security fixes. Recommended for every store.

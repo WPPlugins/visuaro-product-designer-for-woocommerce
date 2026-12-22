@@ -64,7 +64,7 @@ final class QuoteController extends AbstractController {
 		$product_id        = (int) $request['product_id'];
 		$variation_id      = (int) ( $request['variation_id'] ?? 0 );
 		// Shown the way the shop shows prices (including or excluding tax).
-		$shown             = static fn( float $amount ): string => html_entity_decode( wp_strip_all_tags( wc_price( $pricing->display( $amount, $product_id, $variation_id ) ) ), ENT_QUOTES, 'UTF-8' );
+		$shown             = static fn( float $amount ): string => $pricing->format( $pricing->display( $amount, $product_id, $variation_id ) );
 		$data['formatted'] = array(
 			'unit_price' => $shown( $breakdown->unitPrice() ),
 			'total'      => $shown( $breakdown->total() ),

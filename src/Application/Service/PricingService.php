@@ -39,7 +39,22 @@ final class PricingService {
 	 */
 	public function quote( DesignDocument $document, int $product_id, int $variation_id, int $quantity, ?float $base = null ): PriceBreakdown {
 		$product          = wc_get_product( $variation_id > 0 ? $variation_id : $product_id );
-		$base             = null !== $base ? max( 0.0, $base ) : ( $product ? (float) $product->get_price() : 0.0 );
+		if ( null === $base ) {
+			$base = $product ? (float) $product->get_price() : 0.0;
+			if ( $product ) {
+				/**
+				 * Filter the product price a design is priced from outside the
+				 * cart, for example in the designer.
+				 *
+				 * @since 1.6.1
+				 * @param float       $base     Unit price without the design.
+				 * @param \WC_Product $product  Product or variation.
+				 * @param int         $quantity Quantity.
+				 */
+				$base = (float) apply_filters( 'visuaro/pricing/base_price', $base, $product, max( 1, $quantity ) );
+			}
+		}
+		$base             = max( 0.0, $base );
 		$config           = $this->configs->resolve( $product_id, $variation_id );
 		$product_settings = is_array( $config['settings'] ?? null ) ? $config['settings'] : array();
 		$categories       = array_map( 'intval', (array) wc_get_product_term_ids( $product_id, 'product_cat' ) );
@@ -62,6 +77,20 @@ final class PricingService {
 		 */
 		$filtered = apply_filters( 'visuaro/pricing/breakdown', $breakdown, $metrics, $context );
 		return $filtered instanceof PriceBreakdown ? $filtered : $breakdown;
+	}
+
+	/** An amount as plain text for the designer, with its currency. */
+	public function format( float $amount ): string {
+		/**
+		 * Filter an amount shown in the designer, for example to show it in
+		 * the currency the shopper chose.
+		 *
+		 * @since 1.6.1
+		 * @param string $text   Formatted amount.
+		 * @param float  $amount Amount in the store currency.
+		 */
+		$text = apply_filters( 'visuaro/pricing/formatted', wc_price( $amount ), $amount );
+		return html_entity_decode( wp_strip_all_tags( is_string( $text ) ? $text : wc_price( $amount ) ), ENT_QUOTES, 'UTF-8' );
 	}
 
 	/**

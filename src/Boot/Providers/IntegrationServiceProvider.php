@@ -44,6 +44,7 @@ final class IntegrationServiceProvider extends ServiceProvider {
 	public function boot(): void {
 		$c = $this->container;
 		$c->get( CartIntegration::class )->register();
+		( new \Visuaro\ProductDesigner\Integrations\WooCommerce\Cart\PriceBridges( $c->get( CartIntegration::class ) ) )->register();
 		$c->get( OrderIntegration::class )->register();
 		$c->get( SavedDesignsEndpoint::class )->register();
 		$c->get( GuestClaim::class )->register();
