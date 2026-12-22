@@ -185,6 +185,10 @@ final class DesignController extends AbstractController {
 	}
 
 	public function duplicate( WP_REST_Request $request ): WP_REST_Response {
+		$limited = $this->rateLimit( 'design_save', 120, 300 );
+		if ( null !== $limited ) {
+			return $limited;
+		}
 		/** @var DesignService $service */
 		$service = $this->container->get( DesignService::class );
 		return $this->fromResult( $service->duplicate( (string) $request['uuid'] ), 201 );

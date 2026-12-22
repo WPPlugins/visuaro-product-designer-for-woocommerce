@@ -11,6 +11,7 @@ namespace Visuaro\ProductDesigner\Domain\Pricing;
 
 use Visuaro\ProductDesigner\Domain\Design\DesignDocument;
 use Visuaro\ProductDesigner\Domain\Transform\LayerBounds;
+use Visuaro\ProductDesigner\Domain\Transform\PathData;
 use Visuaro\ProductDesigner\Support\Units;
 
 defined( 'ABSPATH' ) || exit;
@@ -51,6 +52,17 @@ final class DesignMetrics {
 		$images  = array();
 		foreach ( $layers as $layer ) {
 			$type = (string) ( $layer['type'] ?? '' );
+			// Fields print as text, and a placeholder with a picture prints that picture.
+			if ( 'field' === $type ) {
+				$type = 'text';
+				$text = (string) ( $layer['value'] ?? '' );
+				$text = '' !== $text ? $text : (string) ( $layer['label'] ?? '' );
+			} else {
+				$text = (string) ( $layer['text'] ?? '' );
+			}
+			if ( 'placeholder' === $type && ! empty( $layer['assetId'] ) ) {
+				$type = 'image';
+			}
 			if ( isset( $counts[ $type ] ) ) {
 				++$counts[ $type ];
 			}
@@ -61,7 +73,7 @@ final class DesignMetrics {
 				$images[] = $layer['assetId'];
 			}
 			if ( 'text' === $type ) {
-				$chars += mb_strlen( (string) ( $layer['text'] ?? '' ) );
+				$chars += mb_strlen( $text );
 				$fonts[ strtolower( (string) ( $layer['fontFamily'] ?? '' ) ) ] = true;
 			}
 			foreach ( array( 'fill', 'stroke', 'color' ) as $key ) {
@@ -70,7 +82,7 @@ final class DesignMetrics {
 				}
 			}
 			$bounds = LayerBounds::of( $layer );
-			$area  += Units::ptToCm2( $bounds['w'], $bounds['h'] );
+			$area  += max( Units::ptToCm2( $bounds['w'], $bounds['h'] ), self::leastArea( $layer, $type, $text ) );
 		}
 		unset( $fonts[''] );
 		return new self(
@@ -93,6 +105,37 @@ final class DesignMetrics {
 				'image_asset_ids'  => $images,
 			)
 		);
+	}
+
+	/**
+	 * The least area a layer covers whatever box it claims, in cm2. Text and
+	 * paths may print outside their box, so a tiny box cannot make a large
+	 * print cheap. Layers made in the designer are always above this.
+	 *
+	 * @param array<string, mixed> $layer Layer.
+	 */
+	private static function leastArea( array $layer, string $type, string $text ): float {
+		$scale = abs( (float) ( $layer['scaleX'] ?? 1 ) * (float) ( $layer['scaleY'] ?? 1 ) );
+		$area  = 0.0;
+		if ( 'text' === $type && empty( $layer['autoFit'] ) ) {
+			$size = (float) ( $layer['fontSize'] ?? 0 );
+			$area = 0.2 * $size * $size * mb_strlen( (string) preg_replace( '/\s+/u', '', $text ) );
+		}
+		if ( 'path' === $type ) {
+			$box  = is_array( $layer['viewBox'] ?? null ) ? array_values( $layer['viewBox'] ) : array();
+			$path = PathData::parse( (string) ( $layer['d'] ?? '' ) )->bounds();
+			if ( null !== $path && 4 === count( $box ) ) {
+				$drawn = ( $path[2] - $path[0] ) * (float) ( $layer['width'] ?? 0 ) / max( 0.0001, (float) $box[2] ) * ( $path[3] - $path[1] ) * (float) ( $layer['height'] ?? 0 ) / max( 0.0001, (float) $box[3] );
+				$own   = (float) ( $layer['width'] ?? 0 ) * (float) ( $layer['height'] ?? 0 );
+				// Curves may reach a little outside their box; only a path much larger than it counts.
+				$area = $drawn > 1.5 * $own ? $drawn : 0.0;
+			}
+		}
+		$stroke = (string) ( $layer['stroke'] ?? '' );
+		if ( '' !== $stroke && 'transparent' !== $stroke ) {
+			$area = max( $area, (float) ( $layer['strokeWidth'] ?? 0 ) ** 2 );
+		}
+		return Units::ptToCm2( $area * $scale, 1.0 );
 	}
 
 	/**

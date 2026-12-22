@@ -53,14 +53,18 @@ final class TemplateService {
 	 * Registers every manifest under library/mockups as a bundled template.
 	 * Runs on activation and from Tools; existing slugs are updated in place.
 	 *
+	 * @param bool $only_new Leave templates that are already in the library as they are.
 	 * @return int Number of templates installed or refreshed.
 	 */
-	public function installBundled(): int {
+	public function installBundled( bool $only_new = false ): int {
 		$count = 0;
 		foreach ( glob( VISUARO_PATH . 'library/mockups/*/manifest.json' ) ?: array() as $file ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			$manifest = Json::decode( (string) file_get_contents( $file ) );
 			if ( null === $manifest || empty( $manifest['id'] ) ) {
+				continue;
+			}
+			if ( $only_new && null !== $this->templates->findBySlugIncludingDeleted( Str::slug( (string) $manifest['id'], 190 ) ) ) {
 				continue;
 			}
 			$dir    = 'library/mockups/' . basename( dirname( $file ) ) . '/';
@@ -78,6 +82,17 @@ final class TemplateService {
 		return $count;
 	}
 
+	/** Bundled templates this store has never installed, for example after a plugin update. */
+	public function countNewBundled(): int {
+		$count = 0;
+		foreach ( glob( VISUARO_PATH . 'library/mockups/*/manifest.json' ) ?: array() as $file ) {
+			if ( null === $this->templates->findBySlugIncludingDeleted( Str::slug( basename( dirname( $file ) ), 190 ) ) ) {
+				++$count;
+			}
+		}
+		return $count;
+	}
+
 	/**
 	 * @param array<string, mixed> $manifest Manifest.
 	 * @return Result<int> Template id.
@@ -88,8 +103,9 @@ final class TemplateService {
 		if ( '' === $slug || '' === $name ) {
 			return Result::fail( 'invalid_manifest', __( 'The manifest needs an id and a name.', 'visuaro-product-designer-for-woocommerce' ) );
 		}
-		$existing = $this->templates->findBySlugIncludingDeleted( $slug );
-		$restored = false;
+		$manifest['layers'] = self::cleanLayers( $manifest['layers'] ?? array() );
+		$existing           = $this->templates->findBySlugIncludingDeleted( $slug );
+		$restored           = false;
 		if ( null !== $existing && ! empty( $existing['deleted_at'] ) ) {
 			if ( 'bundled' === $source ) {
 				// The store deleted this bundled template; installing the library again keeps it removed.
@@ -132,6 +148,37 @@ final class TemplateService {
 		wp_cache_flush_group( 'visuaro' );
 		self::saved( $id );
 		return Result::ok( $id );
+	}
+
+	/**
+	 * Only images a template may use: files of the bundled library, files in
+	 * the public mockup folder and web addresses. Anything else (for example
+	 * the key of a private file) is dropped.
+	 *
+	 * @param mixed $layers Manifest layers.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function cleanLayers( $layers ): array {
+		$out = array();
+		foreach ( is_array( $layers ) ? $layers : array() as $layer ) {
+			if ( ! is_array( $layer ) ) {
+				continue;
+			}
+			$src = is_string( $layer['src'] ?? null ) ? $layer['src'] : '';
+			if ( '' === $src || preg_match( '#^https?://#i', $src ) || self::isLibraryFile( $src ) || self::isMockupFile( $src ) ) {
+				$out[] = $layer;
+			}
+		}
+		return $out;
+	}
+
+	private static function isLibraryFile( string $src ): bool {
+		return 1 === preg_match( '#^library/mockups/[A-Za-z0-9_-]+/[A-Za-z0-9_][A-Za-z0-9_.-]*\z#', $src ) && strpos( $src, '..' ) === false;
+	}
+
+	/** A template image in the public mockup folder. Only these are ever deleted with a template. */
+	public static function isMockupFile( string $src ): bool {
+		return 1 === preg_match( '#^public/mockups/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]{2,5}\z#', $src );
 	}
 
 	/**
@@ -220,6 +267,11 @@ final class TemplateService {
 				continue;
 			}
 			$entry = (string) $layer['src'];
+			if ( self::isLibraryFile( $entry ) || preg_match( '#^https?://#i', $entry ) ) {
+				continue;
+			}
+			// Set again only when the archive really contains the image.
+			unset( $layers[ $index ] );
 			if ( ! isset( $checked[ $entry ] ) ) {
 				continue;
 			}
@@ -249,10 +301,11 @@ final class TemplateService {
 			}
 			$key = $this->storage->newKey( 'public', \Visuaro\ProductDesigner\Security\Sanitizer\FilenameSanitizer::extensionFor( (string) $mime ), 'mockups' );
 			if ( $driver->put( $key, $bytes ) ) {
-				$layers[ $index ]['src'] = $key;
+				$layers[ $index ] = array_merge( $layer, array( 'src' => $key ) );
 			}
 		}
-		$manifest['layers'] = $layers;
+		ksort( $layers );
+		$manifest['layers'] = array_values( $layers );
 		$zip->close();
 		$result = $this->saveManifest( $manifest, 'import' );
 		if ( $result->isOk() ) {

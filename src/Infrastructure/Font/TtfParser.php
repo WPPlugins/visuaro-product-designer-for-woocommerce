@@ -113,6 +113,8 @@ final class TtfParser {
 	}
 
 	private function readCmap(): void {
+		// A real font maps far fewer characters; a broken one must not keep the server busy.
+		$left = 300000;
 		$o    = $this->tables['cmap']['offset'];
 		$n    = $this->u16( $o + 2 );
 		$best = null;
@@ -140,7 +142,7 @@ final class TtfParser {
 				$start = $this->u32( $best + 16 + $g * 12 );
 				$end   = $this->u32( $best + 20 + $g * 12 );
 				$glyph = $this->u32( $best + 24 + $g * 12 );
-				for ( $c = $start; $c <= $end && $c - $start < 65536; $c++ ) {
+				for ( $c = $start; $c <= $end && $c - $start < 65536 && $left-- > 0; $c++ ) {
 					$this->cmap[ $c ] = $glyph + ( $c - $start );
 				}
 			}
@@ -156,7 +158,7 @@ final class TtfParser {
 			$start = $this->u16( $starts + $s * 2 );
 			$delta = $this->u16( $deltas + $s * 2 );
 			$range = $this->u16( $ranges + $s * 2 );
-			for ( $c = $start; $c <= $end && 0xFFFF !== $c; $c++ ) {
+			for ( $c = $start; $c <= $end && 0xFFFF !== $c && $left-- > 0; $c++ ) {
 				if ( 0 === $range ) {
 					$glyph = ( $c + $delta ) & 0xFFFF;
 				} else {

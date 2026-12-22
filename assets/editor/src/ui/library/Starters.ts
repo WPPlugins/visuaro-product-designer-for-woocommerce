@@ -34,7 +34,7 @@ export const STARTERS: Starter[] = [
     const arc = text('ADVENTURE CLUB', font, size / 11, size * 0.9, { curve: 160, fontWeight: 700, fill: ink, letterSpacing: 3 });
     arc.x = (w - arc.width) / 2; arc.y = ring.y + size * 0.12;
     const mid = text('EST. 2026', font, size / 7, size * 0.8, { fontWeight: 800, fill: ink });
-    mid.x = (w - mid.width) / 2; mid.y = hgt / 2 - mid.height / 2;
+    mid.x = (w - mid.width) / 2; mid.y = hgt / 2 - mid.height / 2 + size * 0.09;
     return [ring, arc, mid];
   } },
   { id: 'sunset', labelKey: 'starterSunset', build: (w, hgt, font, ink) => {

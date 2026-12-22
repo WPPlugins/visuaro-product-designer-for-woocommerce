@@ -25,6 +25,14 @@ export interface ExtensionMenuItems {
   items: MenuItem[];
 }
 
+/** A tile on the start card. */
+export interface StartAction {
+  label: string;
+  hint: string;
+  icon: string;
+  run(): void;
+}
+
 /** A status bar toggle backed by a registered command. */
 export interface ExtensionToggle {
   command: string;
@@ -74,6 +82,8 @@ export interface EditorExtension {
   productControls?(e: Editor): HTMLElement[];
   /** Extra sections at the end of the properties panel for one selected layer. */
   layerSections?(e: Editor, layer: Layer): HTMLElement[];
+  /** Extra ways to begin on the start card of a blank design. */
+  startActions?(e: Editor): StartAction[];
   /** Adds content at the top of the ready-made designs (starters) library panel. */
   starters?(e: Editor, body: HTMLElement): void;
   statusToggles?(e: Editor): ExtensionToggle[];

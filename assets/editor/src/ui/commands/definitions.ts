@@ -3,6 +3,7 @@ import type { EditorCommand } from './CommandRegistry';
 import type { ToolId } from '../../core/state/Workspace';
 import type { ShapeKind } from '../../types/document';
 import { first } from '../extensions';
+import { inkFor } from '../../core/ink';
 
 /** Every menu, shortcut and palette action in the studio. */
 export function studioCommands(e: Editor): EditorCommand[] {
@@ -120,7 +121,7 @@ export function studioCommands(e: Editor): EditorCommand[] {
     tool('eyedropper', 'I', t('toolEyedropper'), 'eyedropper'),
     { id: 'tool.cycleShape', group: 'window', label: t('toolShape'), keys: 'Shift+U', hidden: true, run: () => { const i = shapeKinds.indexOf(ws.s.shapeKind); ws.set({ shapeKind: shapeKinds[(i + 1) % shapeKinds.length]! }); e.setTool('shape'); } },
     { id: 'color.swap', group: 'window', label: t('swapColors'), keys: 'X', hidden: true, run: () => ws.swapColors() },
-    { id: 'color.reset', group: 'window', label: t('defaultColors'), keys: 'D', hidden: true, run: () => ws.set({ foreground: '#111827', background: '#ffffff' }) },
+    { id: 'color.reset', group: 'window', label: t('defaultColors'), keys: 'D', hidden: true, run: () => ws.set({ foreground: inkFor(e.colorway), background: '#ffffff' }) },
     { id: 'nudge.left', group: 'object', label: t('gestureNudge'), keys: 'ArrowLeft|Shift+ArrowLeft', hidden: true, run: () => undefined },
   ];
 }

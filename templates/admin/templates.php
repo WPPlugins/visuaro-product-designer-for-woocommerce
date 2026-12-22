@@ -3,6 +3,7 @@
  * Template library.
  *
  * @var list<array<string, mixed>>        $templates
+ * @var int                               $new_count Bundled templates not installed yet.
  * @var string                            $nonce
  * @var array<string, array<string, mixed>> $presets
  * @package Visuaro\ProductDesigner
@@ -34,6 +35,12 @@ $thumb_for = static function ( array $template ): string {
 			</details>
 		</div>
 	</div>
+	<?php if ( $new_count > 0 ) : ?>
+		<div class="notice notice-info inline">
+			<form method="post"><p><?php echo esc_html( sprintf( /* translators: %d: number of templates */ _n( '%d new product template comes with this version.', '%d new product templates come with this version.', $new_count, 'visuaro-product-designer-for-woocommerce' ), $new_count ) ); ?> <?php esc_html_e( 'Adding them leaves your existing templates as they are.', 'visuaro-product-designer-for-woocommerce' ); ?>
+			<input type="hidden" name="_dsgn_nonce" value="<?php echo esc_attr( $nonce ); ?>"><input type="hidden" name="dsgn_action" value="install_new"> <button class="button button-primary"><?php esc_html_e( 'Add new templates', 'visuaro-product-designer-for-woocommerce' ); ?></button></p></form>
+		</div>
+	<?php endif; ?>
 	<dialog class="dsgn-wizard">
 		<form method="dialog" class="dsgn-wizard__form">
 			<h2><?php esc_html_e( 'New template', 'visuaro-product-designer-for-woocommerce' ); ?></h2>

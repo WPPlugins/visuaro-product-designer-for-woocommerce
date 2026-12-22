@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Exports and erases a customer's designs (drafts, saved, abandoned and
- * deleted ones), their versions, uploaded and AI generated images, and the
+ * deleted ones), their versions, uploaded and generated images, and the
  * IP address and browser recorded in the audit log. Designs attached to an
  * order are kept for fulfilment, with the images they use.
  *

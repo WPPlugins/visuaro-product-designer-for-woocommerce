@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Application\Service;
 
+use Visuaro\ProductDesigner\Domain\Design\DesignDocument;
 use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Database\Repositories\PrintAreaRepository;
 use Visuaro\ProductDesigner\Database\Repositories\ProductConfigRepository;
@@ -42,6 +43,34 @@ final class ProductConfigService {
 	public function isEnabled( int $product_id, int $variation_id = 0 ): bool {
 		$config = $this->configs->findForProduct( $product_id, $variation_id );
 		return null !== $config && (int) $config['enabled'] === 1;
+	}
+
+	/**
+	 * Whether a design matches the print areas of a variation. A design saved
+	 * for the same variation always does; otherwise every view it uses must
+	 * have the size of that variation's print area (within 1%).
+	 */
+	public function fits( DesignDocument $document, int $product_id, int $variation_id ): bool {
+		if ( (int) ( $document->toArray()['variationId'] ?? 0 ) === $variation_id ) {
+			return true;
+		}
+		$areas = $this->printAreasByView( $product_id, $variation_id );
+		$used  = $document->usedViewIds();
+		foreach ( $document->views() as $view ) {
+			$id = (string) ( $view['id'] ?? '' );
+			$w  = (float) ( $view['width'] ?? 0 );
+			$h  = (float) ( $view['height'] ?? 0 );
+			if ( ! isset( $areas[ $id ] ) || $w <= 0 || $h <= 0 ) {
+				if ( in_array( $id, $used, true ) ) {
+					return false;
+				}
+				continue;
+			}
+			if ( abs( $areas[ $id ]->widthPt() - $w ) > $w * 0.01 || abs( $areas[ $id ]->heightPt() - $h ) > $h * 0.01 ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -215,6 +244,7 @@ final class ProductConfigService {
 		return array(
 			'id'        => (int) $template['id'],
 			'name'      => (string) $template['name'],
+			'category'  => (string) ( $template['category'] ?? '' ),
 			'physical'  => $manifest['physical'] ?? array(),
 			'layers'    => $layers,
 			'colorways' => array_values( array_filter( $manifest['colorways'] ?? array(), 'is_array' ) ),

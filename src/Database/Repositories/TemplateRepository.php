@@ -46,6 +46,11 @@ final class TemplateRepository extends AbstractRepository {
 		return $query->get();
 	}
 
+	/** Whether any template, also a deleted one that can come back, shows this file. File names are random, so the name is enough. */
+	public function usesFile( string $key ): bool {
+		return null !== $this->query()->where( 'manifest', 'LIKE', '%' . $this->wpdb->esc_like( basename( $key ) ) . '%' )->first();
+	}
+
 	public function countByType( string $type ): int {
 		return $this->query()->where( 'type', '=', $type )->whereNull( 'deleted_at' )->count();
 	}

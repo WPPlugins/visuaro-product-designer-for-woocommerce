@@ -1,0 +1,138 @@
+{
+  "id": "photo-tshirt",
+  "name": "Photo: T-Shirt",
+  "category": "apparel/t-shirts",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 520,
+    "height_mm": 740
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "front.webp",
+      "view": "front"
+    },
+    {
+      "role": "colorable",
+      "src": "front-colour.webp",
+      "view": "front",
+      "tint_mode": "photo"
+    },
+    {
+      "role": "base",
+      "src": "back.webp",
+      "view": "back"
+    },
+    {
+      "role": "colorable",
+      "src": "back-colour.webp",
+      "view": "back",
+      "tint_mode": "photo"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front-chest",
+      "view": "front",
+      "name": "Front",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 305,
+        "h": 406
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.312,
+        "y": 0.245,
+        "w": 0.352,
+        "h": 0.469
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "vinyl",
+        "embroidery"
+      ]
+    },
+    {
+      "id": "full-back",
+      "view": "back",
+      "name": "Back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 305,
+        "h": 406
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.314,
+        "y": 0.165,
+        "w": 0.352,
+        "h": 0.469
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "vinyl",
+        "embroidery"
+      ]
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Black",
+      "hex": "#1c1c1f"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Heather Grey",
+      "hex": "#9ca3af"
+    },
+    {
+      "name": "Forest",
+      "hex": "#166534"
+    },
+    {
+      "name": "Sand",
+      "hex": "#d9c7a3"
+    },
+    {
+      "name": "Light Pink",
+      "hex": "#f4c6d0"
+    }
+  ]
+}

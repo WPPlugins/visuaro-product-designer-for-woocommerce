@@ -109,7 +109,8 @@ final class CoreServiceProvider extends ServiceProvider {
 		$c->singleton( PricingService::class, static fn( Container $c ): PricingService => new PricingService( $c->get( Settings::class ), $c->get( ProductConfigService::class ) ) );
 		$c->singleton( PreflightService::class, static fn( Container $c ): PreflightService => new PreflightService( $c->get( ProductConfigService::class ), $c->get( AssetRepository::class ) ) );
 		$c->singleton( AssetService::class, static fn( Container $c ): AssetService => new AssetService( $c->get( AssetRepository::class ), $c->get( UploadValidator::class ), $c->get( SvgSanitizer::class ), $c->get( MetadataStripper::class ), $c->get( ImageProcessor::class ), $c->get( StorageManager::class ), $c->get( SignedUrlGenerator::class ), $c->get( DesignPolicy::class ), $c->get( Settings::class ) ) );
-		$c->singleton( DesignService::class, static fn( Container $c ): DesignService => new DesignService( $c->get( DesignRepository::class ), $c->get( DesignVersionRepository::class ), $c->get( DesignDocumentValidator::class ), $c->get( DesignPolicy::class ), $c->get( StorageManager::class ), $c->get( AuditLogger::class ), $c->get( Settings::class ) ) );
+		$c->singleton( \Visuaro\ProductDesigner\Application\Service\ImageSources::class, static fn( Container $c ): \Visuaro\ProductDesigner\Application\Service\ImageSources => new \Visuaro\ProductDesigner\Application\Service\ImageSources( $c->get( AssetRepository::class ) ) );
+		$c->singleton( DesignService::class, static fn( Container $c ): DesignService => new DesignService( $c->get( DesignRepository::class ), $c->get( DesignVersionRepository::class ), $c->get( DesignDocumentValidator::class ), $c->get( DesignPolicy::class ), $c->get( StorageManager::class ), $c->get( AuditLogger::class ), $c->get( Settings::class ), $c->get( \Visuaro\ProductDesigner\Application\Service\ImageSources::class ) ) );
 		$c->singleton( TemplateService::class, static fn( Container $c ): TemplateService => new TemplateService( $c->get( TemplateRepository::class ), $c->get( PrintAreaRepository::class ), $c->get( StorageManager::class ), $c->get( ZipInspector::class ), $c->get( MagicByteValidator::class ), $c->get( SvgSanitizer::class ), $c->get( AuditLogger::class ) ) );
 		$c->singleton( TemplateMediaService::class, static fn( Container $c ): TemplateMediaService => new TemplateMediaService( $c->get( TemplateRepository::class ), $c->get( PrintAreaRepository::class ), $c->get( TemplateService::class ), $c->get( StorageManager::class ), $c->get( MagicByteValidator::class ), $c->get( SvgSanitizer::class ), $c->get( AuditLogger::class ) ) );
 		$c->singleton( AnalyticsService::class, static fn( Container $c ): AnalyticsService => new AnalyticsService( $c->get( EventRepository::class ), $c->get( DesignRepository::class ), $c->get( OrderDesignRepository::class ), $c->get( Settings::class ) ) );
@@ -146,7 +147,7 @@ final class CoreServiceProvider extends ServiceProvider {
 				if ( get_option( 'visuaro_version' ) !== VISUARO_VERSION ) {
 					\Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::ensureDirectories();
 					\Visuaro\ProductDesigner\Security\Token\SecretStore::ensureSecret();
-					( new \Visuaro\ProductDesigner\Security\Policy\RoleInstaller() )->install();
+					( new \Visuaro\ProductDesigner\Security\Policy\RoleInstaller() )->install( false );
 					update_option( 'visuaro_version', VISUARO_VERSION, false );
 				}
 				$file = isset( $_GET[ SignedUrlGenerator::QUERY_VAR ] ) ? sanitize_text_field( wp_unslash( (string) $_GET[ SignedUrlGenerator::QUERY_VAR ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended

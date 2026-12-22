@@ -25,6 +25,9 @@ final class RateLimiter {
 
 	private AtomicCounter $counter;
 
+	/** Addresses Cloudflare connects from (cloudflare.com/ips). Only these may name the visitor in CF-Connecting-IP. */
+	private const CLOUDFLARE = array( '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22', '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32' );
+
 	public function __construct( ?AtomicCounter $counter = null ) {
 		$this->counter = $counter ?? new AtomicCounter();
 	}
@@ -60,7 +63,16 @@ final class RateLimiter {
 		if ( $user_id > 0 ) {
 			return 'u:' . $user_id;
 		}
-		return 'ip:' . self::clientIp();
+		return 'ip:' . self::network( self::clientIp() );
+	}
+
+	/** One visitor usually holds a whole IPv6 /64, so it counts as one address. */
+	public static function network( string $ip ): string {
+		$packed = filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? inet_pton( $ip ) : false;
+		if ( ! is_string( $packed ) || 0 === strncmp( $packed, str_repeat( "\0", 10 ) . "\xff\xff", 12 ) ) {
+			return $ip;
+		}
+		return (string) inet_ntop( substr( $packed, 0, 8 ) . str_repeat( "\0", 8 ) ) . '/64';
 	}
 
 	/**
@@ -135,8 +147,10 @@ final class RateLimiter {
 		if ( array() === $trusted || ! IpMatcher::inList( $remote, $trusted ) ) {
 			return $remote;
 		}
+		// Any visitor can send this header; other proxies pass it on unchanged.
 		$cf = trim( (string) ( $server['HTTP_CF_CONNECTING_IP'] ?? '' ) );
-		if ( '' !== $cf && filter_var( $cf, FILTER_VALIDATE_IP ) ) {
+		$cf = filter_var( $cf, FILTER_VALIDATE_IP ) ? $cf : '';
+		if ( '' !== $cf && IpMatcher::inList( $remote, self::CLOUDFLARE ) ) {
 			return $cf;
 		}
 		$forwarded = (string) ( $server['HTTP_X_FORWARDED_FOR'] ?? '' );
@@ -147,6 +161,9 @@ final class RateLimiter {
 				$hop = self::stripPort( $hop );
 				if ( ! filter_var( $hop, FILTER_VALIDATE_IP ) ) {
 					return $remote;
+				}
+				if ( '' !== $cf && IpMatcher::inList( $hop, self::CLOUDFLARE ) ) {
+					return $cf;
 				}
 				if ( ! IpMatcher::inList( $hop, $trusted ) ) {
 					return $hop;

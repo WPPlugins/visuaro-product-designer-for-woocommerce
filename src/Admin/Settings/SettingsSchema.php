@@ -122,6 +122,13 @@ final class SettingsSchema {
 						'help'        => __( 'Turn this off to offer only your own ready-made designs, which you create with Visuaro Pro. When there is nothing to offer, the Templates panel and its buttons are hidden.', 'visuaro-product-designer-for-woocommerce' ),
 					),
 					array(
+						'key'         => 'realistic_print',
+						'type'        => 'checkbox',
+						'label'       => __( 'Realistic print', 'visuaro-product-designer-for-woocommerce' ),
+						'description' => __( 'Let the folds, light and shade of the product photo show through the design in the designer and in previews.', 'visuaro-product-designer-for-woocommerce' ),
+						'help'        => __( 'Works with product photos; drawn mockups look the same either way. Print files are never affected: they always contain the flat design in its exact colours. Turn this off when customers should see flat colours on the photo as well.', 'visuaro-product-designer-for-woocommerce' ),
+					),
+					array(
 						'key'         => 'primary_color',
 						'type'        => 'color',
 						'label'       => __( 'Accent colour', 'visuaro-product-designer-for-woocommerce' ),

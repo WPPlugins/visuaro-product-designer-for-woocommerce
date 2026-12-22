@@ -68,6 +68,13 @@
   .dsgn-editor .dsgn-doctabs__tools .dsgn-colorways{display:none}
   .dsgn-editor .dsgn-doctabs__tabs{flex:1}
 }
+/* Narrow phones: keep the whole top bar on screen. Redo stays in the Edit menu. */
+@media (max-width:480px){
+  .dsgn-editor .dsgn-appbar{gap:2px;padding:0 4px}
+  .dsgn-editor .dsgn-appbar__right{gap:2px}
+  .dsgn-editor .dsgn-appbar .dsgn-btn,.dsgn-editor .dsgn-appbar .dsgn-iconbtn{min-width:36px;width:36px;padding:0;justify-content:center}
+  .dsgn-editor .dsgn-appbar__right>.dsgn-vsep,.dsgn-editor:not(.dsgn-simple) .dsgn-appbar__right>.dsgn-iconbtn:nth-child(2){display:none}
+}
 @media (pointer:coarse){
   .dsgn-editor .dsgn-cp__sv{height:180px}
   .dsgn-editor .dsgn-cp__hue{height:18px}

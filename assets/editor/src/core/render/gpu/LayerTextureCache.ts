@@ -31,14 +31,35 @@ export class LayerTextureCache {
     return JSON.stringify(rest);
   }
 
-  /** Bitmap for a layer at (roughly) the requested device scale. */
-  tile(layer: Layer, targetScale: number): LayerTile | null {
+  /**
+   * Bitmap while something is dragged: the sharp one when it is there already
+   * (moving and rotating never change it), otherwise a quick half size one.
+   */
+  liveTile(layer: Layer, targetScale: number): LayerTile | null {
+    return this.sharp(layer, targetScale) ?? this.tile(layer, targetScale / 2);
+  }
+
+  private sharp(layer: Layer, targetScale: number): LayerTile | null {
+    const { scale, w, h } = this.measure(layer, targetScale);
+    if (w > 2048 || h > 2048) return this.sharp(layer, targetScale / 2);
+    return this.tiles.get(this.keyOf(layer, scale)) ?? null;
+  }
+
+  private keyOf(layer: Layer, scale: number): string {
+    return `${layer.id}:${scale}:${this.contentKey(layer)}`;
+  }
+
+  private measure(layer: Layer, targetScale: number): { scale: number; pad: number; w: number; h: number } {
     const scale = Math.min(8, Math.max(0.05, this.quantize(targetScale)));
     const pad = this.padFor(layer);
-    const w = Math.max(1, Math.ceil((layer.width + pad * 2) * scale));
-    const h = Math.max(1, Math.ceil((layer.height + pad * 2) * scale));
+    return { scale, pad, w: Math.max(1, Math.ceil((layer.width + pad * 2) * scale)), h: Math.max(1, Math.ceil((layer.height + pad * 2) * scale)) };
+  }
+
+  /** Bitmap for a layer at (roughly) the requested device scale. */
+  tile(layer: Layer, targetScale: number): LayerTile | null {
+    const { scale, pad, w, h } = this.measure(layer, targetScale);
     if (w > 2048 || h > 2048) return this.tile(layer, targetScale / 2);
-    const key = `${layer.id}:${scale}:${this.contentKey(layer)}`;
+    const key = this.keyOf(layer, scale);
     const hit = this.tiles.get(key);
     if (hit) {
       hit.version = ++this.version;
@@ -49,7 +70,8 @@ export class LayerTextureCache {
     canvas.height = h;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    ctx.scale(scale, scale);
+    // Fill the bitmap exactly: it is stretched over the layer's box, and a rounded edge would shimmer while resizing.
+    ctx.scale(w / (layer.width + pad * 2), h / (layer.height + pad * 2));
     ctx.translate(pad, pad);
     const flat = { ...layer, x: 0, y: 0, rotation: 0, opacity: 1, blendMode: 'normal', scaleX: 1, scaleY: 1, flipX: false, flipY: false } as Layer;
     paintLayer(ctx, flat, this.paint);

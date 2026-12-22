@@ -48,7 +48,7 @@ export interface PrintAreaDto {
 }
 
 export interface TemplateLayerDto {
-  role: 'base' | 'colorable' | 'shadow' | 'highlight' | 'texture' | 'occlusion' | string;
+  role: 'base' | 'colorable' | 'shadow' | 'highlight' | 'texture' | 'overprint' | 'occlusion' | string;
   view: string;
   url: string | null;
   blend: string;
@@ -58,6 +58,8 @@ export interface TemplateLayerDto {
 export interface TemplateDto {
   id: number;
   name: string;
+  /** Template category, such as apparel/t-shirts. */
+  category?: string;
   physical: { width_mm?: number; height_mm?: number };
   layers: TemplateLayerDto[];
   colorways: { name: string; hex: string }[];
@@ -146,6 +148,8 @@ export interface ConfigResponse {
     starter_layouts?: boolean;
     /** Customer layout (Settings, General): the full studio or the simple layout. */
     editor_layout?: 'studio' | 'simple';
+    /** Light and shade of the product photo falls across the design on screen (Settings, General). */
+    realistic_print?: boolean;
     /** Raster mime types the server decodes; uploads in other formats are converted to PNG in the browser. */
     image_formats?: string[];
   };

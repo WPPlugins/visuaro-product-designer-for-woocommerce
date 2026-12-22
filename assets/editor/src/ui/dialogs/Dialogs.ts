@@ -7,7 +7,8 @@ import { extensions } from '../extensions';
 export class Dialogs {
   constructor(private e: Editor) {}
 
-  private open(title: string, body: HTMLElement, wide = false): () => void {
+  /** Shows a dialog and returns the function that closes it. */
+  open(title: string, body: HTMLElement, wide = false): () => void {
     const prev = document.activeElement as HTMLElement | null;
     const closeBtn = h('button', { type: 'button', class: 'dsgn-iconbtn', 'aria-label': this.e.t('close') }, icon('close', 18));
     const box = h('div', { class: `dsgn-dialog__box ${wide ? 'is-wide' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, h('div', { class: 'dsgn-dialog__head' }, h('h2', null, title), closeBtn), h('div', { class: 'dsgn-dialog__body' }, body));

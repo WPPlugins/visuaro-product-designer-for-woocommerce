@@ -135,7 +135,11 @@ final class LocalDriver implements StorageDriver {
 		if ( '' === $key || strpos( $key, '..' ) !== false || strpos( $key, "\0" ) !== false ) {
 			return null;
 		}
-		if ( ! preg_match( '#^(public|private)/[A-Za-z0-9_./-]+$#', $key ) ) {
+		if ( ! preg_match( '#^(public|private)/[A-Za-z0-9_./-]+\z#', $key ) ) {
+			return null;
+		}
+		// The files that protect the folders (.htaccess, index.php) and anything a server could run are out of reach.
+		if ( strpos( $key, '/.' ) !== false || preg_match( '#\.(?:php\d?|phtml|phar|pht|cgi|pl|py|sh|aspx?|jsp)(?:\.|\z)#i', $key ) ) {
 			return null;
 		}
 		return self::baseDir() . '/' . $key;

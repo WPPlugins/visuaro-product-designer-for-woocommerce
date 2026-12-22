@@ -8,7 +8,8 @@ import { ImageCache } from '../engine/image/ImageCache';
 import { MockupCompositor } from '../engine/mockup/MockupCompositor';
 import { ApiClient } from '../api/ApiClient';
 import { EventBus } from '../events/EventBus';
-import { UpdateDocumentCommand } from '../core/history/Command';
+import { BatchCommand, UpdateDocumentCommand, UpdateLayerCommand } from '../core/history/Command';
+import { DARK_INK, LIGHT_INK, inkFor, inkPatch } from '../core/ink';
 import { makeTranslator } from '../i18n/t';
 import { h, clear, setColorFactory } from './dom';
 import type { EditorContext, PanelName, AlignKind } from './EditorContext';
@@ -163,6 +164,8 @@ export class Editor implements EditorContext, RouterHost {
     this.mockup = new MockupCompositor(this.config.config.template, this.images);
     this.colorway = doc.colorway || (this.config.config.template?.colorways?.[0]?.hex ?? null);
     this.mockup.setColorway(this.colorway);
+    this.mockup.realistic = this.config.settings.realistic_print !== false;
+    this.syncInk();
     for (const x of extensions()) await x.setup?.(this);
     let imageTimer = 0;
     this.images.onChange(() => { window.clearTimeout(imageTimer); imageTimer = window.setTimeout(() => { this.persist.runPreflightLocal(); this.refreshUi(); }, 120); });
@@ -450,10 +453,29 @@ export class Editor implements EditorContext, RouterHost {
   }
 
   setColorway(hex: string | null): void {
+    const before = inkFor(this.colorway);
+    const after = inkFor(hex);
     this.colorway = hex;
     this.mockup.setColorway(hex);
-    this.store.execute(new UpdateDocumentCommand({ colorway: hex ?? '' }, 'Colorway'));
+    this.syncInk();
+    const recolor = before === after ? [] : [...this.autoInk].flatMap((id) => {
+      const layer = this.store.layer(id);
+      const viewId = this.store.viewIdOf(id);
+      const patch = layer && viewId ? inkPatch(layer, before, after) : null;
+      return patch ? [new UpdateLayerCommand(viewId!, id, patch, 'Colorway')] : [];
+    });
+    this.store.execute(new BatchCommand([new UpdateDocumentCommand({ colorway: hex ?? '' }, 'Colorway'), ...recolor], 'Colorway'));
     this.renderer.invalidate();
+  }
+
+  /** Text and outlines whose colour the designer chose, so it can stay readable when the product colour changes. */
+  readonly autoInk = new Set<string>();
+
+  /** Until the customer picks a colour of their own, new text and drawings start light on dark products and dark on light ones. */
+  private syncInk(): void {
+    const { foreground } = this.workspace.s;
+    const ink = inkFor(this.colorway);
+    if (this.colorway && foreground !== ink && (foreground === DARK_INK || foreground === LIGHT_INK)) this.workspace.set({ foreground: ink });
   }
 
   /**

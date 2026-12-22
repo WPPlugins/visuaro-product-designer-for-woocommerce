@@ -26,6 +26,8 @@ final class SvgSanitizer {
 
 	public const MAX_BYTES = 4 * 1024 * 1024;
 	public const MAX_NODES = 20000;
+	/** Elements drawn once every reference (use, pattern, mask, marker) is followed. */
+	public const MAX_DRAWN = 500000;
 
 	/** @var array<string, bool> */
 	private const ELEMENTS = array(
@@ -202,12 +204,88 @@ final class SvgSanitizer {
 		if ( $count > self::MAX_NODES ) {
 			return Result::fail( 'svg_too_complex', 'SVG has too many elements.' );
 		}
+		if ( ! self::drawable( $root ) ) {
+			return Result::fail( 'svg_too_complex', 'SVG repeats its own parts too many times.' );
+		}
 		if ( ! $root->hasAttribute( 'xmlns' ) ) {
 			$root->setAttribute( 'xmlns', 'http://www.w3.org/2000/svg' );
 		}
 		$target->appendChild( $root );
 		$output = $target->saveXML( $root );
 		return false === $output ? Result::fail( 'svg_invalid', 'The SVG could not be serialised.' ) : Result::ok( $output );
+	}
+
+	/**
+	 * Whether the file stays small when it is drawn. A few nested references
+	 * can stand for billions of elements, and a part can refer to itself; both
+	 * would keep a server that rasterises the file busy.
+	 */
+	private static function drawable( DOMElement $root ): bool {
+		$by_id = array();
+		$stack = array( $root );
+		while ( array() !== $stack ) {
+			$element = array_pop( $stack );
+			$id      = $element->getAttribute( 'id' );
+			if ( '' !== $id && ! isset( $by_id[ $id ] ) ) {
+				$by_id[ $id ] = $element;
+			}
+			foreach ( $element->childNodes as $child ) {
+				if ( $child instanceof DOMElement ) {
+					$stack[] = $child;
+				}
+			}
+		}
+		$known = array();
+		return null !== self::drawn( $root, $by_id, $known, 0 );
+	}
+
+	/**
+	 * Elements drawn for one element, or null when there are too many or it contains itself.
+	 *
+	 * @param array<string, DOMElement> $by_id Elements by id.
+	 * @param array<string, int|null>   $known Results by id; null while an id is being counted.
+	 */
+	private static function drawn( DOMElement $element, array $by_id, array &$known, int $depth ): ?int {
+		if ( $depth > 64 ) {
+			return null;
+		}
+		$total = 0;
+		$stack = array( $element );
+		while ( array() !== $stack ) {
+			$node = array_pop( $stack );
+			++$total;
+			$ids = array();
+			foreach ( $node->attributes as $attribute ) {
+				$value = (string) $attribute->nodeValue;
+				if ( 'href' === $attribute->localName && strncmp( $value, '#', 1 ) === 0 ) {
+					$ids[] = substr( $value, 1 );
+				} elseif ( stripos( $value, 'url(' ) !== false && preg_match_all( '/url\(\s*["\']?#([A-Za-z0-9_.:-]+)/i', $value, $m ) ) {
+					$ids = array_merge( $ids, $m[1] );
+				}
+			}
+			foreach ( $ids as $id ) {
+				if ( ! isset( $by_id[ $id ] ) ) {
+					continue;
+				}
+				if ( ! array_key_exists( $id, $known ) ) {
+					$known[ $id ] = null;
+					$known[ $id ] = self::drawn( $by_id[ $id ], $by_id, $known, $depth + 1 );
+				}
+				if ( null === $known[ $id ] ) {
+					return null;
+				}
+				$total += $known[ $id ];
+			}
+			if ( $total > self::MAX_DRAWN ) {
+				return null;
+			}
+			foreach ( $node->childNodes as $child ) {
+				if ( $child instanceof DOMElement ) {
+					$stack[] = $child;
+				}
+			}
+		}
+		return $total;
 	}
 
 	private function copyElement( DOMElement $element, DOMDocument $target, int &$count ): ?DOMElement {

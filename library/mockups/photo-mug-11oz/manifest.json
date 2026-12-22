@@ -1,0 +1,132 @@
+{
+  "id": "photo-mug-11oz",
+  "name": "Photo: Mug 11oz",
+  "category": "drinkware/mugs",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 82,
+    "height_mm": 95
+  },
+  "views": [
+    {
+      "id": "handle-right",
+      "name": "Handle right"
+    },
+    {
+      "id": "handle-left",
+      "name": "Handle left"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "handle-right.webp",
+      "view": "handle-right"
+    },
+    {
+      "role": "colorable",
+      "src": "handle-right-colour.webp",
+      "view": "handle-right",
+      "tint_mode": "photo"
+    },
+    {
+      "role": "base",
+      "src": "handle-left.webp",
+      "view": "handle-left"
+    },
+    {
+      "role": "colorable",
+      "src": "handle-left-colour.webp",
+      "view": "handle-left",
+      "tint_mode": "photo"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "handle-right",
+      "view": "handle-right",
+      "name": "Handle right",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 75,
+        "h": 78
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.1455,
+        "y": 0.252,
+        "w": 0.513,
+        "h": 0.5335
+      },
+      "print_methods": [
+        "sublimation",
+        "uv"
+      ],
+      "params": {
+        "curve": {
+          "arc": 105,
+          "sag": 0.13
+        }
+      }
+    },
+    {
+      "id": "handle-left",
+      "view": "handle-left",
+      "name": "Handle left",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 75,
+        "h": 78
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.3455,
+        "y": 0.252,
+        "w": 0.513,
+        "h": 0.5335
+      },
+      "print_methods": [
+        "sublimation",
+        "uv"
+      ],
+      "params": {
+        "curve": {
+          "arc": 105,
+          "sag": 0.13
+        }
+      }
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Black",
+      "hex": "#1c1c1f"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Light Pink",
+      "hex": "#f4c6d0"
+    }
+  ]
+}

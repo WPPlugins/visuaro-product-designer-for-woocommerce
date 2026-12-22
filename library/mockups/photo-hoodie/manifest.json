@@ -1,0 +1,143 @@
+{
+  "id": "photo-hoodie",
+  "name": "Photo: Hoodie",
+  "category": "apparel/hoodies",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 560,
+    "height_mm": 720
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "front.webp",
+      "view": "front"
+    },
+    {
+      "role": "colorable",
+      "src": "front-colour.webp",
+      "view": "front",
+      "tint_mode": "photo"
+    },
+    {
+      "role": "overprint",
+      "src": "front-front.webp",
+      "view": "front"
+    },
+    {
+      "role": "base",
+      "src": "back.webp",
+      "view": "back"
+    },
+    {
+      "role": "colorable",
+      "src": "back-colour.webp",
+      "view": "back",
+      "tint_mode": "photo"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Front",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 260
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.371,
+        "y": 0.395,
+        "w": 0.258,
+        "h": 0.24
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "vinyl",
+        "embroidery"
+      ]
+    },
+    {
+      "id": "back",
+      "view": "back",
+      "name": "Back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 305,
+        "h": 380
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.356,
+        "y": 0.335,
+        "w": 0.27,
+        "h": 0.336
+      },
+      "print_methods": [
+        "dtg",
+        "dtf",
+        "screen",
+        "vinyl",
+        "embroidery"
+      ]
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Black",
+      "hex": "#1c1c1f"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Heather Grey",
+      "hex": "#9ca3af"
+    },
+    {
+      "name": "Forest",
+      "hex": "#166534"
+    },
+    {
+      "name": "Sand",
+      "hex": "#d9c7a3"
+    },
+    {
+      "name": "Light Pink",
+      "hex": "#f4c6d0"
+    }
+  ]
+}

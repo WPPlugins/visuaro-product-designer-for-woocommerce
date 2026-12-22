@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Everything is explained inside the plugin: every setting has a short description
 * A simple layout for personalising: a Personalise panel with the design's text fields and photo frames, for cards, gifts and other products sold with a ready-made design (store wide or per product).
 * Visuaro Studio: a full design workspace with menus, an options bar, select, pen, brush, shape, type and eyedropper tools, rulers and guides, layers with groups, history, a colour panel and keyboard shortcuts.
 * Works on desktops, tablets and phones, with bottom sheets and large touch targets on small screens.
-* Live preview on product mockups, with product colour options.
+* Live preview on product photos and mockups, with product colour options. On photos, folds, light and shade show through the design, and new text starts in a colour that is readable on the product.
 * Text with fonts, curves, outlines, shadows, glows, gradients and ready made styles.
 * Image uploads (JPEG, PNG, WebP, GIF, SVG and more) with a live print quality (DPI) indicator, crop, shape masks, borders and adjustments.
 * Shapes, a clipart library (with a 30 item starter pack, categories and search), vector stickers, QR codes and barcodes.
@@ -37,6 +37,7 @@ Everything is explained inside the plugin: every setting has a short description
 = For store owners =
 
 * Templates from your own product photos with front, back and any other views, and print areas in real millimetres with bleed, safe zone and any shape (rectangle, ellipse, curved band, free form).
+* Ready to use product photos of a T-shirt, hoodie, mug, tote bag and baseball cap, which customers can recolour.
 * A bundled mockup library covering apparel, headwear, drinkware, home, print, stickers, packaging, tech, bags, signage, gifts, pets, sport and engraving.
 * Vector PDF print files with live text and embedded TrueType fonts, plus SVG and transparent PNG at the target DPI.
 * Print method profiles (DTG, DTF, sublimation, screen print, vinyl, embroidery, UV, laser, CNC, offset, wide format, digital) that drive the print check.
@@ -68,7 +69,9 @@ The designer and admin scripts are written in TypeScript. The readable sources a
 
 [Visuaro Pro](https://propluginslab.io/shop/plugins/pro-plugins/visuaro-product-designer-for-woocommerce/) is a separate plugin from ProPluginsLab for print shops that need more. It includes everything in this free plugin and adds:
 
-* AI image tools: background removal, upscaling, vectorizing and colour ideas, with built in tools that need no API key, plus optional OpenAI, Anthropic, Stability and Replicate
+* AI image tools: background removal, upscaling, vectorizing and colour ideas, with built in tools that need no API key, and artwork from a description with three designs to choose from (with your own OpenAI, Stability AI, Replicate or Cloudflare account)
+* Previews in which the print follows the folds of the fabric and the curve of a mug
+* Team orders: a size table, or names and numbers per item, from one design
 * Live co-editing with comments, review and approval, and share links with view, comment or edit access
 * ICC colour profiles with soft proofing, gamut warnings and CMYK PDF output intents
 * Photo frames and collages: customers drop their photos into frames that stay in place, then drag and zoom each one inside
@@ -195,6 +198,19 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.6.0 - 2026-12-22 =
+* New: Five realistic product photos in the template library: T-shirt, hoodie, mug, tote bag and baseball cap. Add them under Visuaro, Templates. Your existing templates stay as they are.
+* New: On product photos, folds, light and shade show through the design in the designer and in previews. Print files are not affected. Turn it off with Settings, General, Realistic print.
+* New: Text and drawings start in white on dark products and in dark ink on light ones, and text and outlines you have not coloured yourself follow when the product colour changes.
+* Improved: Changing the colour of a photographed product keeps its folds, seams and highlights, also in black and other dark colours.
+* Improved: Previews have smoother edges, and a design stays sharp while it is moved or resized.
+* Fix: Previews are complete for sides of the product that were not opened yet.
+* Fix: Deleting or changing a copied template no longer removes an image the original still uses.
+* Security: The cart runs every design check again when the product is added, whichever way it is added. A design stays with the product it was made for, and print files always use the print area of the ordered product and variation.
+* Security: Prices and product rules use what a picture really is (upload, clipart), and count text fields, photo frames and mirrored or oversized objects correctly.
+* Security: Stricter checks for imported templates, stored files, SVG uploads and fonts, and request limits on more public endpoints.
+* Tested with WordPress 7.2 and WooCommerce 11.4.1.
+
 = 1.5.1 - 2026-12-09 =
 * Tweak: Tested with WordPress 7.2.
 
@@ -279,6 +295,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+New product photos, more natural colours, and designs that show the folds and shade of the product. Includes security fixes. Recommended for every store.
 
 = 1.5.1 =
 Tested with WordPress 7.2. No other changes.

@@ -62,6 +62,7 @@ export class Studio {
             allow.allow_uploads !== false ? start(t('placeImage'), t('startUploadHint'), 'upload', () => e.commands.run('file.place')) : null,
             startersAvailable(e) ? start(t('starters'), t('startStartersHint'), 'wand', () => e.openPanel('starters')) : null,
             allow.allow_shapes !== false ? start(t('shapes'), t('startShapesHint'), 'shapes', () => e.openPanel('shapes')) : null,
+            ...collect((x) => x.startActions?.(e)).map((a) => start(a.label, a.hint, a.icon, a.run)),
           ].filter((el): el is HTMLElement => el !== null),
         ),
         allow.allow_uploads !== false ? h('p', { class: 'dsgn-start__foot' }, t('startDrop')) : null,

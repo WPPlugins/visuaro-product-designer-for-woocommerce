@@ -109,13 +109,13 @@ export class WebGpuRenderer extends GpuRendererBase {
     const pass = encoder.beginRenderPass({ colorAttachments: [{ view: context.getCurrentTexture().createView(), clearValue: { r: 0, g: 0, b: 0, a: 0 }, loadOp: 'clear', storeOp: 'store' }] });
     const clip = this.clipRect(area);
     pass.setScissorRect(Math.max(0, Math.floor(clip.x)), Math.max(0, Math.floor(clip.y)), Math.min(this.canvas.width - Math.max(0, Math.floor(clip.x)), Math.ceil(clip.w)), Math.min(this.canvas.height - Math.max(0, Math.floor(clip.y)), Math.ceil(clip.h)));
-    const scale = this.viewport.zoom * this.viewport.dpr * (this.proxy ? 0.5 : 1);
+    const scale = this.viewport.zoom * this.viewport.dpr;
     let offset = 0;
     const flat = this.flatten(layers);
     const all = new Float32Array(flat.length * 16);
     const draws: { tile: string; canvas: HTMLCanvasElement; layer: Layer; offset: number }[] = [];
     for (const layer of flat) {
-      const tile = this.tiles.tile(layer, scale);
+      const tile = (this.proxy ? this.tiles.liveTile(layer, scale) : this.tiles.tile(layer, scale));
       if (!tile) continue;
       const q = this.quad(layer, tile.pad);
       const uv = [0, 0, 1, 0, 0, 1, 1, 1];

@@ -2,6 +2,7 @@ import type { Layer, TextLayer } from '../types/document';
 import type { PrintAreaDto, PreflightFinding } from '../types/config';
 import { AddLayerCommand, RemoveLayerCommand, UpdateLayerCommand, ReorderLayerCommand, BatchCommand } from '../core/history/Command';
 import { cloneLayer } from '../core/state/LayerFactory';
+import { inkFor, inkPatch } from '../core/ink';
 import { layerBounds } from '../core/geometry/Matrix';
 import { requiredTextHeight } from '../engine/text/TextEngine';
 import type { Editor } from './Editor';
@@ -41,6 +42,13 @@ export class LayerActions {
       else if (l.type === 'group') l.children.forEach(grow);
     };
     grow(layer);
+    // Text and outlines in the standard ink follow the product colour, also inside a ready-made layout.
+    const ink = inkFor(this.e.colorway);
+    const follow = (l: Layer): void => {
+      if (inkPatch(l, ink, ink)) this.e.autoInk.add(l.id);
+      else if (l.type === 'group') l.children.forEach(follow);
+    };
+    follow(layer);
     this.e.store.execute(new AddLayerCommand(this.e.store.activeViewId, layer, null, `Add ${layer.type}`));
     if (select) this.e.store.select([layer.id]);
     this.e.bus.emit('layer:added', { id: layer.id, type: layer.type });
@@ -57,6 +65,7 @@ export class LayerActions {
       const needed = requiredTextHeight(next);
       if (!('height' in patch) || (patch.height ?? 0) < needed) patch = { ...patch, height: Math.max(needed, 'height' in patch ? (patch.height ?? 0) : 0) };
     }
+    if ('fill' in patch || 'stroke' in patch) this.e.autoInk.delete(id);
     if (isFrame(current)) patch = refitPatch(current, patch, this.e.assets.get(current.assetId));
     this.e.store.execute(new UpdateLayerCommand(viewId, id, patch, label), mergeKey);
     if (!mergeKey) this.e.store.seal();

@@ -1,6 +1,7 @@
 import { h, icon, button, clear, colorInput, SWATCHES } from '../dom';
 import { IMAGE_ACCEPT } from '../../engine/image/ServerFormat';
 import type { EditorContext } from '../EditorContext';
+import { inkFor } from '../../core/ink';
 import { createText, createShape, createImage, createQr, createBarcode, createPath } from '../../core/state/LayerFactory';
 import { SHAPE_LIBRARY } from '../../engine/vector/ShapeFactory';
 import type { ShapeKind, TextLayer, Layer } from '../../types/document';
@@ -73,7 +74,7 @@ export class Toolbar {
     const add = (): void => {
       const text = input.value.trim() || this.ctx.t('typeHere');
       const layer = createText(text, select.value || 'Arial', area?.widthPt ?? 300);
-      layer.fill = this.contrastInk();
+      layer.fill = inkFor(this.ctx.colorway);
       layer.x = ((area?.widthPt ?? 300) - layer.width) / 2;
       layer.y = ((area?.heightPt ?? 300) - layer.height) / 2;
       this.ctx.addLayer(layer, true);
@@ -91,7 +92,7 @@ export class Toolbar {
     for (const preset of [{ label: t('presetHeading'), size: 2 }, { label: t('presetSubtitle'), size: 1.3 }, { label: t('presetBody'), size: 1 }]) {
       presets.appendChild(h('button', { type: 'button', class: 'dsgn-preset', onClick: () => {
         const layer = createText(preset.label, select.value || 'Arial', area?.widthPt ?? 300);
-        layer.fill = this.contrastInk();
+        layer.fill = inkFor(this.ctx.colorway);
         layer.fontSize = Math.round(layer.fontSize * preset.size * 0.6);
         layer.height = layer.fontSize * 1.3;
         layer.fontWeight = preset.size > 1.5 ? 700 : 400;
@@ -103,7 +104,7 @@ export class Toolbar {
     body.appendChild(presets);
     body.appendChild(h('h4', null, this.ctx.t('textStyles')));
     const styles = h('div', { class: 'dsgn-presets' });
-    const ink = this.contrastInk();
+    const ink = inkFor(this.ctx.colorway);
     const effects: { label: string; patch: Partial<TextLayer>; css: Record<string, string> }[] = [
       { label: t('styleBold'), patch: { fontWeight: 800, fill: ink }, css: { fontWeight: '800' } },
       { label: t('styleOutline'), patch: { fill: 'transparent', stroke: ink, strokeWidth: 2 }, css: { color: 'transparent', webkitTextStroke: `1px ${ink}`, textShadow: `0 0 1px ${ink}, 0 0 1px ${ink}` } },
@@ -171,16 +172,6 @@ export class Toolbar {
   }
 
   /** Near black on light products, white on dark ones, so new text is always visible. */
-  private contrastInk(): string {
-    const hex = this.ctx.colorway;
-    if (!hex) return '#111827';
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex);
-    if (!m) return '#111827';
-    const v = parseInt(m[1]!, 16);
-    const luma = 0.2126 * ((v >> 16) & 255) + 0.7152 * ((v >> 8) & 255) + 0.0722 * (v & 255);
-    return luma < 110 ? '#ffffff' : '#111827';
-  }
-
   private uploadPanel(body: HTMLElement): void {
     const max = this.ctx.config.settings.max_upload_mb;
     const input = h('input', { type: 'file', accept: IMAGE_ACCEPT, multiple: true, class: 'dsgn-file', 'aria-label': this.ctx.t('upload') }) as HTMLInputElement;

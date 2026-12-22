@@ -16,7 +16,6 @@ export function layerAllowed(layer: Layer, s: ProductSettings): boolean {
       return s.allow_text !== false;
     case 'image':
       if (layer.source === 'clipart') return s.allow_clipart !== false;
-      if (layer.source === 'template') return true;
       return s.allow_uploads !== false;
     case 'shape':
     case 'path':

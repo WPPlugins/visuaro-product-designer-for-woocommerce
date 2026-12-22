@@ -1,0 +1,86 @@
+{
+  "id": "photo-tote-bag",
+  "name": "Photo: Tote Bag",
+  "category": "bags/totes",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 380,
+    "height_mm": 420
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "front.webp",
+      "view": "front"
+    },
+    {
+      "role": "colorable",
+      "src": "front-colour.webp",
+      "view": "front",
+      "tint_mode": "photo"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front",
+      "view": "front",
+      "name": "Front",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 280
+      },
+      "bleed_mm": 0,
+      "safe_mm": 3,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.2905,
+        "y": 0.46,
+        "w": 0.415,
+        "h": 0.415
+      },
+      "print_methods": [
+        "dtg",
+        "screen",
+        "dtf",
+        "vinyl"
+      ]
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Natural",
+      "hex": "#e9dfc8"
+    },
+    {
+      "name": "Black",
+      "hex": "#1c1c1f"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Forest",
+      "hex": "#166534"
+    }
+  ]
+}

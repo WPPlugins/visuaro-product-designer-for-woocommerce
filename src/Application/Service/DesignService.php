@@ -40,7 +40,8 @@ final class DesignService {
 	private StorageManager $storage;
 	private AuditLogger $audit;
 	private Settings $settings;
-	public function __construct( DesignRepository $designs, DesignVersionRepository $versions, DesignDocumentValidator $validator, DesignPolicy $policy, StorageManager $storage, AuditLogger $audit, Settings $settings ) {
+	private ImageSources $sources;
+	public function __construct( DesignRepository $designs, DesignVersionRepository $versions, DesignDocumentValidator $validator, DesignPolicy $policy, StorageManager $storage, AuditLogger $audit, Settings $settings, ImageSources $sources ) {
 		$this->designs   = $designs;
 		$this->versions  = $versions;
 		$this->validator = $validator;
@@ -48,6 +49,7 @@ final class DesignService {
 		$this->storage   = $storage;
 		$this->audit     = $audit;
 		$this->settings  = $settings;
+		$this->sources   = $sources;
 	}
 
 	/**
@@ -72,7 +74,8 @@ final class DesignService {
 			if ( null === $existing || ! $this->policy->canEdit( $existing ) ) {
 				return Result::fail( 'not_found', __( 'Design not found.', 'visuaro-product-designer-for-woocommerce' ), array( 'status' => 404 ) );
 			}
-			if ( 'ordered' === $existing['status'] ) {
+			// An ordered design never changes, and a design stays with its product: its price and print areas belong to it.
+			if ( 'ordered' === $existing['status'] || (int) $existing['product_id'] !== $product_id ) {
 				$existing = null;
 				$uuid     = null;
 			}
@@ -136,6 +139,7 @@ final class DesignService {
 		$update         = array(
 			'content_hash'       => $hash,
 			'current_version_id' => $version_id,
+			'variation_id'       => $variation_id,
 			'updated_at'         => $now,
 			'status'             => $status,
 		);
@@ -210,7 +214,12 @@ final class DesignService {
 			return null;
 		}
 		$data = $this->versions->document( $version_id ?? (int) $row['current_version_id'] );
-		return null === $data ? null : new DesignDocument( $data );
+		return null === $data ? null : $this->sources->trusted( new DesignDocument( $data ) );
+	}
+
+	/** The design with the real origin of every picture (see ImageSources). */
+	public function trusted( DesignDocument $document ): DesignDocument {
+		return $this->sources->trusted( $document );
 	}
 
 	/**
@@ -224,7 +233,7 @@ final class DesignService {
 		if ( null !== $version && (int) $version['design_id'] === $design_id ) {
 			$this->versions->renewPin( $version );
 			$data = Json::decode( Json::unpack( (string) $version['document'] ) );
-			return null === $data ? null : new DesignDocument( $data );
+			return null === $data ? null : $this->sources->trusted( new DesignDocument( $data ) );
 		}
 		$row = $this->designs->find( $design_id );
 		if ( null === $row || '' === $hash || ! hash_equals( (string) $row['content_hash'], $hash ) ) {

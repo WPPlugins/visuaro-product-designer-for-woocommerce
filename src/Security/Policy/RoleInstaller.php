@@ -13,13 +13,22 @@ defined( 'ABSPATH' ) || exit;
 
 final class RoleInstaller {
 
-	public function install(): void {
+	/** Permissions handed out so far. */
+	private const OPTION = 'visuaro_granted_caps';
+
+	/**
+	 * Give the roles their permissions. An update only adds permissions that
+	 * are new in it, so one the store owner took away stays away; activating
+	 * the plugin sets everything up again.
+	 */
+	public function install( bool $restore = true ): void {
+		$granted = $restore ? array() : array_map( 'strval', (array) get_option( self::OPTION, array() ) );
 		foreach ( array( 'administrator', 'shop_manager' ) as $role_name ) {
 			$role = get_role( $role_name );
 			if ( null === $role ) {
 				continue;
 			}
-			foreach ( CapabilityMap::all() as $cap ) {
+			foreach ( array_diff( CapabilityMap::all(), $granted ) as $cap ) {
 				$role->add_cap( $cap );
 			}
 		}
@@ -30,14 +39,16 @@ final class RoleInstaller {
 				add_role( $slug, $definition['name'], $caps );
 			} else {
 				$role = get_role( $slug );
-				foreach ( array_keys( $caps ) as $cap ) {
+				foreach ( array_diff( array_keys( $caps ), $granted ) as $cap ) {
 					( $nullsafeVariable1 = $role ) ? $nullsafeVariable1->add_cap( $cap ) : null;
 				}
 			}
 		}
+		update_option( self::OPTION, array_values( CapabilityMap::all() ), false );
 	}
 
 	public function remove(): void {
+		delete_option( self::OPTION );
 		foreach ( array_keys( CapabilityMap::roles() ) as $slug ) {
 			remove_role( $slug );
 		}

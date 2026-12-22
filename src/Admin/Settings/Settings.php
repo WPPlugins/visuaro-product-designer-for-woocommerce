@@ -33,6 +33,7 @@ final class Settings {
 			'editor_start'                  => 'start',
 			'editor_layout'                 => 'studio',
 			'starter_layouts'               => true,
+			'realistic_print'               => true,
 			'primary_color'                 => '#2563eb',
 			'show_branding'                 => false,
 			'default_dpi'                   => 300,

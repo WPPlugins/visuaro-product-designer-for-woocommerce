@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.5.0\n"
+"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visuaro-product-designer-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T17:26:47+00:00\n"
+"POT-Creation-Date: 2026-12-22T16:21:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visuaro-product-designer-for-woocommerce\n"
@@ -137,7 +137,7 @@ msgid "A template is the product as shoppers see it: one photo per view, the col
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:52
-#: templates/admin/templates.php:42
+#: templates/admin/templates.php:49
 msgid "Product type"
 msgstr ""
 
@@ -181,7 +181,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:57
 #: src/Admin/TemplateEditorStrings.php:32
-#: templates/admin/templates.php:52
+#: templates/admin/templates.php:59
 msgid "Colours customers can choose"
 msgstr ""
 
@@ -191,7 +191,7 @@ msgstr ""
 
 #: src/Admin/Docs/Documentation.php:58
 #: src/Admin/TemplateEditorStrings.php:71
-#: src/Application/Service/ProductConfigService.php:167
+#: src/Application/Service/ProductConfigService.php:196
 #: src/Application/Service/TemplateMediaService.php:112
 msgid "Print area"
 msgstr ""
@@ -406,7 +406,7 @@ msgstr ""
 #. translators: %s: link
 #: src/Admin/Docs/Documentation.php:124
 #: src/Admin/Screens/FontManagerScreen.php:32
-#: src/Admin/Settings/SettingsSchema.php:315
+#: src/Admin/Settings/SettingsSchema.php:322
 #: templates/admin/dashboard.php:36
 msgid "Fonts"
 msgstr ""
@@ -430,7 +430,7 @@ msgid "TTF, OTF and WOFF files work in the designer and in print files; WOFF2 wo
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:130
-#: src/Admin/Settings/SettingsSchema.php:321
+#: src/Admin/Settings/SettingsSchema.php:328
 msgid "System fonts"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgid "Visuaro works without any external service. One optional feature contacts
 msgstr ""
 
 #: src/Admin/Docs/Documentation.php:159
-#: src/Admin/Settings/SettingsSchema.php:328
+#: src/Admin/Settings/SettingsSchema.php:335
 msgid "Google Fonts"
 msgstr ""
 
@@ -737,7 +737,7 @@ msgid "Quantity"
 msgstr ""
 
 #: src/Admin/Screens/ProductionQueueScreen.php:96
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:398
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:411
 msgid "Design"
 msgstr ""
 
@@ -818,25 +818,33 @@ msgstr ""
 msgid "%d bundled templates installed or refreshed."
 msgstr ""
 
-#: src/Admin/Screens/TemplateLibraryScreen.php:63
+#. translators: %d: number of templates
+#: src/Admin/Screens/TemplateLibraryScreen.php:57
+#, php-format
+msgid "%d new product template added."
+msgid_plural "%d new product templates added."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screens/TemplateLibraryScreen.php:68
 msgid "Template imported."
 msgstr ""
 
-#: src/Admin/Settings/Settings.php:131
+#: src/Admin/Settings/Settings.php:132
 #: src/Admin/TemplateEditorStrings.php:88
 #: src/Frontend/StudioStrings.php:164
 msgctxt "centimetres, unit abbreviation"
 msgid "cm"
 msgstr ""
 
-#: src/Admin/Settings/Settings.php:133
+#: src/Admin/Settings/Settings.php:134
 #: src/Admin/TemplateEditorStrings.php:89
 #: src/Frontend/StudioStrings.php:165
 msgctxt "inches, unit abbreviation"
 msgid "in"
 msgstr ""
 
-#: src/Admin/Settings/Settings.php:135
+#: src/Admin/Settings/Settings.php:136
 #: src/Admin/TemplateEditorStrings.php:87
 #: src/Frontend/StudioStrings.php:157
 msgctxt "millimetres, unit abbreviation"
@@ -1009,459 +1017,471 @@ msgid "Turn this off to offer only your own ready-made designs, which you create
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:127
-msgid "Accent colour"
+msgid "Realistic print"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:128
-msgid "Buttons, selection handles and highlights in the designer."
+msgid "Let the folds, light and shade of the product photo show through the design in the designer and in previews."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:129
-msgid "Use your brand colour. The designer keeps text on this colour readable automatically."
+msgid "Works with product photos; drawn mockups look the same either way. Print files are never affected: they always contain the flat design in its exact colours. Turn this off when customers should see flat colours on the photo as well."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:134
-msgid "Guest designs"
+msgid "Accent colour"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:135
-msgid "Let shoppers who are not logged in design and order."
+msgid "Buttons, selection handles and highlights in the designer."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:136
-msgid "Guests get a private, signed cookie that identifies their designs. When they log in or register, their designs move to the account. Turn this off to ask shoppers to log in before they can save."
+msgid "Use your brand colour. The designer keeps text on this colour readable automatically."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:141
-msgid "Autosave"
+msgid "Guest designs"
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:142
-msgid "Seconds of inactivity before the design is saved as a draft (0 turns autosave off)."
+msgid "Let shoppers who are not logged in design and order."
 msgstr ""
 
 #: src/Admin/Settings/SettingsSchema.php:143
+msgid "Guests get a private, signed cookie that identifies their designs. When they log in or register, their designs move to the account. Turn this off to ask shoppers to log in before they can save."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:148
+msgid "Autosave"
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:149
+msgid "Seconds of inactivity before the design is saved as a draft (0 turns autosave off)."
+msgstr ""
+
+#: src/Admin/Settings/SettingsSchema.php:150
 msgid "Autosave protects shoppers from losing work. Drafts appear under My account, Saved designs. Ten seconds is a good balance between safety and server load."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:146
+#: src/Admin/Settings/SettingsSchema.php:153
 msgid "seconds"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:151
+#: src/Admin/Settings/SettingsSchema.php:158
 msgid "Versions per design"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:152
+#: src/Admin/Settings/SettingsSchema.php:159
 msgid "How many saved versions of each design are kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:153
+#: src/Admin/Settings/SettingsSchema.php:160
 msgid "Older versions are removed automatically, except versions that belong to an order, which are never deleted. At least three are always kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:160
+#: src/Admin/Settings/SettingsSchema.php:167
 msgid "Branding"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:161
+#: src/Admin/Settings/SettingsSchema.php:168
 msgid "Show a small \"Powered by Visuaro\" note in the designer footer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:162
+#: src/Admin/Settings/SettingsSchema.php:169
 msgid "Off by default. When you turn it on, the note links to propluginslab.io. It has no effect on any feature."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:167
+#: src/Admin/Settings/SettingsSchema.php:174
 msgid "Designer statistics"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:168
+#: src/Admin/Settings/SettingsSchema.php:175
 msgid "Count designer opens, saves and add to cart events on this site."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:169
+#: src/Admin/Settings/SettingsSchema.php:176
 msgid "Feeds the Dashboard funnel. Events are stored in your own database with a hashed, anonymous session id; nothing is sent anywhere and no personal data is kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:175
+#: src/Admin/Settings/SettingsSchema.php:182
 msgid "Print output"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:176
+#: src/Admin/Settings/SettingsSchema.php:183
 msgid "Which print files are made for each order and when."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:181
+#: src/Admin/Settings/SettingsSchema.php:188
 msgid "Default DPI"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:182
+#: src/Admin/Settings/SettingsSchema.php:189
 msgid "Resolution of new print areas and of products that leave Target DPI empty."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:183
+#: src/Admin/Settings/SettingsSchema.php:190
 msgid "Dots per inch of raster print files and the target used by the print check. 300 suits most printing; large format work often uses 150. Each print area can override it in the template editor."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:186
+#: src/Admin/Settings/SettingsSchema.php:193
 #: src/Frontend/I18n.php:97
 msgid "DPI"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:191
+#: src/Admin/Settings/SettingsSchema.php:198
 msgid "Default print method"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:192
+#: src/Admin/Settings/SettingsSchema.php:199
 msgid "Used by products whose Designer tab is set to \"Store default\"."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:193
+#: src/Admin/Settings/SettingsSchema.php:200
 msgid "The print method sets the print check rules (minimum resolution, smallest readable text, thinnest printable line, colour limits) and whether files are mirrored. Direct to Garment and Direct to Film produce a transparent PNG at the print resolution; Direct to Film is mirrored for transfer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:199
+#: src/Admin/Settings/SettingsSchema.php:206
 msgid "Print file formats"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:200
+#: src/Admin/Settings/SettingsSchema.php:207
 msgid "Files made for every printed view of an order."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:201
+#: src/Admin/Settings/SettingsSchema.php:208
 msgid "PDF keeps vector shapes and live text with the fonts embedded, which printers prefer. SVG is a vector file for cutters, lasers and design tools. PNG is a transparent raster image at the print resolution for DTF, DTG and sublimation. Files appear as download buttons in Visuaro, Production queue and on the order item."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:209
+#: src/Admin/Settings/SettingsSchema.php:216
 msgid "Generate when the order becomes"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:210
+#: src/Admin/Settings/SettingsSchema.php:217
 msgid "Order statuses that start print file generation."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:211
+#: src/Admin/Settings/SettingsSchema.php:218
 msgid "Files are made in the background once an order reaches one of these statuses, normally when it is paid (Processing). On hold orders, such as bank transfers, wait until you mark them paid. You can always generate files by hand with the Generate button in the production queue."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:217
+#: src/Admin/Settings/SettingsSchema.php:224
 #: src/Frontend/I18n.php:85
 msgid "Print check"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:218
+#: src/Admin/Settings/SettingsSchema.php:225
 msgid "Block add to cart while a design has blocking print problems."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:219
+#: src/Admin/Settings/SettingsSchema.php:226
 msgid "The print check flags images too low in resolution, artwork outside the printable area, missing images and text too small to print. Blocking problems stop the order until fixed; warnings only inform. Turn this off to let shoppers order anyway."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:224
+#: src/Admin/Settings/SettingsSchema.php:231
 msgid "Attach files to the \"Print files ready\" email"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:225
+#: src/Admin/Settings/SettingsSchema.php:232
 msgid "Attach the files instead of secure download links."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:226
+#: src/Admin/Settings/SettingsSchema.php:233
 msgid "When print files for an order are ready, the store receives the \"Print files ready\" email (WooCommerce, Settings, Emails). It contains secure download links valid for seven days. Tick this to attach the files as well; large files may exceed your mail server's attachment limit."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:232
+#: src/Admin/Settings/SettingsSchema.php:239
 msgid "Pricing"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:233
+#: src/Admin/Settings/SettingsSchema.php:240
 msgid "Customisation charges added to the product price. A product can set its own values in its Designer tab."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:238
+#: src/Admin/Settings/SettingsSchema.php:245
 msgid "Uploads and privacy"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:239
+#: src/Admin/Settings/SettingsSchema.php:246
 msgid "What shoppers may upload and how long data is kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:244
+#: src/Admin/Settings/SettingsSchema.php:251
 msgid "Maximum upload size"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:245
+#: src/Admin/Settings/SettingsSchema.php:252
 msgid "Largest image a shopper may upload."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:246
+#: src/Admin/Settings/SettingsSchema.php:253
 msgid "The server limit also applies; it is shown on the System status screen. Print quality depends on pixel size, not file size, so 20 MB is plenty for most photos."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:254
+#: src/Admin/Settings/SettingsSchema.php:261
 msgid "Uploads per hour"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:255
+#: src/Admin/Settings/SettingsSchema.php:262
 msgid "Per visitor, to stop abuse."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:256
+#: src/Admin/Settings/SettingsSchema.php:263
 msgid "Counted per logged in user, or per guest session and IP address. Shoppers who reach the limit see a friendly message and can continue an hour later."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:263
+#: src/Admin/Settings/SettingsSchema.php:270
 msgid "Allowed image types"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:264
+#: src/Admin/Settings/SettingsSchema.php:271
 msgid "Types are checked by file content, never by name."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:265
+#: src/Admin/Settings/SettingsSchema.php:272
 msgid "Every file is inspected byte by byte; a renamed file is rejected. SVG files are rebuilt from a strict allow list, so scripts and external links never survive. Formats this server cannot read are converted to PNG in the shopper's browser before upload."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:280
+#: src/Admin/Settings/SettingsSchema.php:287
 msgid "Remove photo metadata"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:281
+#: src/Admin/Settings/SettingsSchema.php:288
 msgid "Strip EXIF, GPS location, XMP and IPTC data from uploads."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:282
+#: src/Admin/Settings/SettingsSchema.php:289
 msgid "Phone photos often carry the location where they were taken. Removing it protects shoppers and never changes the image itself."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:287
+#: src/Admin/Settings/SettingsSchema.php:294
 msgid "Keep colour profiles"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:288
+#: src/Admin/Settings/SettingsSchema.php:295
 msgid "Keep the embedded ICC colour profile when metadata is removed."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:289
+#: src/Admin/Settings/SettingsSchema.php:296
 msgid "The colour profile tells printers how the colours were meant to look. Keep it on unless your print shop asks otherwise."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:294
+#: src/Admin/Settings/SettingsSchema.php:301
 msgid "Abandoned drafts"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:295
+#: src/Admin/Settings/SettingsSchema.php:302
 msgid "Days after which unsaved drafts are cleaned up."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:296
+#: src/Admin/Settings/SettingsSchema.php:303
 msgid "Drafts that were never saved by name, added to the cart or ordered are removed with their uploads after this many days. Ordered designs are never removed."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:299
-#: src/Admin/Settings/SettingsSchema.php:309
+#: src/Admin/Settings/SettingsSchema.php:306
+#: src/Admin/Settings/SettingsSchema.php:316
 msgid "days"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:304
+#: src/Admin/Settings/SettingsSchema.php:311
 #: templates/admin/status.php:63
 msgid "Audit log"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:305
+#: src/Admin/Settings/SettingsSchema.php:312
 msgid "Days to keep the audit log of admin changes."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:306
+#: src/Admin/Settings/SettingsSchema.php:313
 msgid "The audit log records who changed settings, templates and production statuses, shown on the System status screen."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:316
+#: src/Admin/Settings/SettingsSchema.php:323
 msgid "Fonts offered in the designer. Upload or add Google Fonts under Visuaro, Fonts."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:322
+#: src/Admin/Settings/SettingsSchema.php:329
 msgid "Comma separated. Shown using the shopper's device fonts."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:323
+#: src/Admin/Settings/SettingsSchema.php:330
 msgid "System fonts cost nothing to load but can look slightly different on each device, and print files use a fallback unless you upload the same font as a TrueType file under Visuaro, Fonts."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:329
+#: src/Admin/Settings/SettingsSchema.php:336
 msgid "Comma separated families, downloaded to your site when you save."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:330
+#: src/Admin/Settings/SettingsSchema.php:337
 msgid "Each family is downloaded once from Google Fonts and then served from your own site, so visitors never contact Google and print files embed the exact typeface. Google Fonts are open source (SIL Open Font License) and may be used on printed products."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:337
+#: src/Admin/Settings/SettingsSchema.php:344
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:338
+#: src/Admin/Settings/SettingsSchema.php:345
 msgid "Performance, caching, access and removal."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:343
+#: src/Admin/Settings/SettingsSchema.php:350
 msgid "Canvas renderer"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:344
+#: src/Admin/Settings/SettingsSchema.php:351
 msgid "Drawing engine used by the designer."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:345
+#: src/Admin/Settings/SettingsSchema.php:352
 msgid "Automatic picks WebGPU or WebGL2 where the browser supports them and falls back to Canvas 2D. Choose Canvas 2D only if a shopper's graphics driver shows glitches. Print files are never affected."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:347
+#: src/Admin/Settings/SettingsSchema.php:354
 msgid "Automatic"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:350
+#: src/Admin/Settings/SettingsSchema.php:357
 msgid "Canvas 2D only"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:356
+#: src/Admin/Settings/SettingsSchema.php:363
 msgid "Page cache exclusions"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:357
+#: src/Admin/Settings/SettingsSchema.php:364
 msgid "Keep personal designer pages out of page caches."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:358
+#: src/Admin/Settings/SettingsSchema.php:365
 msgid "Registers exclusions with WP Rocket, LiteSpeed Cache, W3 Total Cache and WP Super Cache, and sends \"do not cache\" signals to other caches, so one shopper never sees another shopper's design."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:363
+#: src/Admin/Settings/SettingsSchema.php:370
 msgid "Admin IP allow list"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:364
+#: src/Admin/Settings/SettingsSchema.php:371
 msgid "Comma separated IP addresses or ranges allowed to open Visuaro admin screens. Empty allows all."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:365
+#: src/Admin/Settings/SettingsSchema.php:372
 msgid "An extra lock for stores with a fixed office address. Accepts single addresses (203.0.113.5) and CIDR ranges (198.51.100.0/24). Make sure your own address is included before saving."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:371
+#: src/Admin/Settings/SettingsSchema.php:378
 msgid "Remove data on uninstall"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:372
+#: src/Admin/Settings/SettingsSchema.php:379
 msgid "Delete all Visuaro tables, settings and files when the plugin is deleted."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:373
+#: src/Admin/Settings/SettingsSchema.php:380
 msgid "Off by default so a reinstall keeps everything. When ticked, deleting the plugin from the Plugins screen removes designs, templates, uploads and print files permanently. Data is always kept while the other Visuaro edition is still installed."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:417
+#: src/Admin/Settings/SettingsSchema.php:424
 msgid "PDF: vector, live text, embedded fonts"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:418
+#: src/Admin/Settings/SettingsSchema.php:425
 msgid "SVG: vector, for cutters and lasers"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:419
+#: src/Admin/Settings/SettingsSchema.php:426
 msgid "PNG: transparent raster at the print resolution"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:447
+#: src/Admin/Settings/SettingsSchema.php:454
 msgid "Customisation fee"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:448
+#: src/Admin/Settings/SettingsSchema.php:455
 msgid "Added once per unit to every customised product."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:449
+#: src/Admin/Settings/SettingsSchema.php:456
 msgid "A flat charge for personalisation, for example to cover setup. Leave at 0 to charge only for what the design uses."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:453
+#: src/Admin/Settings/SettingsSchema.php:460
 msgid "Per print area"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:453
+#: src/Admin/Settings/SettingsSchema.php:460
 msgid "For each print area that has artwork, for example front and back."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:453
+#: src/Admin/Settings/SettingsSchema.php:460
 msgid "Charge for the second side by keeping one area free."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:454
+#: src/Admin/Settings/SettingsSchema.php:461
 msgid "Per text"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:454
+#: src/Admin/Settings/SettingsSchema.php:461
 msgid "For each text element in the design."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:454
+#: src/Admin/Settings/SettingsSchema.php:461
 msgid "Useful for engraving or embroidery, where each line costs time."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:455
+#: src/Admin/Settings/SettingsSchema.php:462
 #: templates/admin/product-tab.php:145
 msgid "Per image"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:455
+#: src/Admin/Settings/SettingsSchema.php:462
 msgid "For each image, sticker or clipart element."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:455
+#: src/Admin/Settings/SettingsSchema.php:462
 msgid "Counts every picture on the design."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:456
+#: src/Admin/Settings/SettingsSchema.php:463
 #: templates/admin/product-tab.php:146
 msgid "Per uploaded file"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:456
+#: src/Admin/Settings/SettingsSchema.php:463
 msgid "For each image the shopper uploaded."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:456
+#: src/Admin/Settings/SettingsSchema.php:463
 msgid "Stickers and clipart are not counted as uploads."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:464
+#: src/Admin/Settings/SettingsSchema.php:471
 msgid "Set the free allowance below to include some at no charge."
 msgstr ""
 
 #. translators: %s: charge name
-#: src/Admin/Settings/SettingsSchema.php:469
+#: src/Admin/Settings/SettingsSchema.php:476
 #, php-format
 msgid "%s: free allowance"
 msgstr ""
 
 #. translators: %s: charge name
-#: src/Admin/Settings/SettingsSchema.php:470
+#: src/Admin/Settings/SettingsSchema.php:477
 msgid "How many are included before the charge applies."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:471
+#: src/Admin/Settings/SettingsSchema.php:478
 msgid "For example a free allowance of 1 on print areas charges only for the second and further areas."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:479
+#: src/Admin/Settings/SettingsSchema.php:486
 msgid "Per square centimetre"
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:480
+#: src/Admin/Settings/SettingsSchema.php:487
 msgid "By the area the artwork covers."
 msgstr ""
 
-#: src/Admin/Settings/SettingsSchema.php:481
+#: src/Admin/Settings/SettingsSchema.php:488
 msgid "Measured from the bounding box of all artwork in each print area. Suits DTF and large format, where ink and film use grow with size."
 msgstr ""
 
@@ -1478,7 +1498,7 @@ msgid "Overlay in front (optional)"
 msgstr ""
 
 #: src/Admin/TemplateEditorStrings.php:29
-#: templates/admin/templates.php:47
+#: templates/admin/templates.php:54
 msgid "Template name"
 msgstr ""
 
@@ -1753,7 +1773,7 @@ msgstr ""
 #: src/Admin/TemplateEditorStrings.php:103
 #: src/Frontend/I18n.php:57
 #: src/Frontend/StudioStrings.php:93
-#: templates/admin/templates.php:88
+#: templates/admin/templates.php:95
 #: templates/myaccount/saved-designs.php:37
 msgid "Duplicate"
 msgstr ""
@@ -1855,7 +1875,7 @@ msgstr ""
 
 #: src/Application/Service/AssetService.php:130
 #: src/Application/Service/AssetService.php:147
-#: src/Application/Service/TemplateMediaService.php:365
+#: src/Application/Service/TemplateMediaService.php:376
 msgid "The image file is corrupt or contains unexpected data."
 msgstr ""
 
@@ -1898,33 +1918,33 @@ msgstr ""
 msgid "Nature"
 msgstr ""
 
-#: src/Application/Service/DesignService.php:73
-#: src/Application/Service/DesignService.php:195
-#: src/Application/Service/DesignService.php:261
+#: src/Application/Service/DesignService.php:75
+#: src/Application/Service/DesignService.php:199
+#: src/Application/Service/DesignService.php:270
 msgid "Design not found."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:82
+#: src/Application/Service/DesignService.php:85
 msgid "Please log in to save your design."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:104
+#: src/Application/Service/DesignService.php:107
 msgid "The design could not be saved."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:199
+#: src/Application/Service/DesignService.php:203
 msgid "Design version not found."
 msgstr ""
 
 #. translators: %s: design name
 #. translators: %s: template name
-#: src/Application/Service/DesignService.php:252
-#: src/Application/Service/TemplateMediaService.php:308
+#: src/Application/Service/DesignService.php:261
+#: src/Application/Service/TemplateMediaService.php:319
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: src/Application/Service/DesignService.php:264
+#: src/Application/Service/DesignService.php:273
 msgid "Ordered designs cannot be deleted."
 msgstr ""
 
@@ -1932,7 +1952,7 @@ msgstr ""
 msgid "Nothing to print: none of the design's views has a print area on this product."
 msgstr ""
 
-#: src/Application/Service/PrintFileService.php:222
+#: src/Application/Service/PrintFileService.php:258
 msgid "The file could not be saved. Check that the uploads folder (wp-content/uploads/visuaro-product-designer-for-woocommerce) is writable by the web server."
 msgstr ""
 
@@ -1945,42 +1965,42 @@ msgid "Give the template a name."
 msgstr ""
 
 #: src/Application/Service/TemplateMediaService.php:157
-#: src/Application/Service/TemplateMediaService.php:215
-#: src/Application/Service/TemplateMediaService.php:248
-#: src/Application/Service/TemplateMediaService.php:304
+#: src/Application/Service/TemplateMediaService.php:222
+#: src/Application/Service/TemplateMediaService.php:257
+#: src/Application/Service/TemplateMediaService.php:315
 #: src/Rest/Controllers/TemplateController.php:121
 #: src/Rest/Controllers/TemplateController.php:227
 msgid "Template not found."
 msgstr ""
 
 #: src/Application/Service/TemplateMediaService.php:161
-#: src/Application/Service/TemplateMediaService.php:372
+#: src/Application/Service/TemplateMediaService.php:383
 msgid "The image could not be stored."
 msgstr ""
 
-#: src/Application/Service/TemplateMediaService.php:342
+#: src/Application/Service/TemplateMediaService.php:353
 msgid "The file content does not match an image type."
 msgstr ""
 
 #. translators: %s: file format such as TIFF
-#: src/Application/Service/TemplateMediaService.php:356
+#: src/Application/Service/TemplateMediaService.php:367
 #, php-format
 msgid "Browsers cannot show %s product photos and this server cannot convert them. Save the photo as JPEG, PNG or WebP and upload it again."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:89
+#: src/Application/Service/TemplateService.php:104
 msgid "The manifest needs an id and a name."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:127
+#: src/Application/Service/TemplateService.php:143
 msgid "The template could not be saved."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:206
+#: src/Application/Service/TemplateService.php:253
 msgid "The archive has no manifest.json at its root."
 msgstr ""
 
-#: src/Application/Service/TemplateService.php:211
+#: src/Application/Service/TemplateService.php:258
 msgid "manifest.json is not valid JSON."
 msgstr ""
 
@@ -2228,23 +2248,23 @@ msgstr ""
 msgid "A text is longer than the store allows."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:431
+#: src/Domain/Preflight/ProductRules.php:432
 msgid "This product does not allow text."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:433
+#: src/Domain/Preflight/ProductRules.php:434
 msgid "This product does not allow your own images."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:435
+#: src/Domain/Preflight/ProductRules.php:436
 msgid "This product does not allow shapes or drawings."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:437
+#: src/Domain/Preflight/ProductRules.php:438
 msgid "This product does not allow clipart or stickers."
 msgstr ""
 
-#: src/Domain/Preflight/ProductRules.php:439
+#: src/Domain/Preflight/ProductRules.php:440
 msgid "This product does not allow QR codes or barcodes."
 msgstr ""
 
@@ -2350,7 +2370,7 @@ msgstr ""
 #: src/Frontend/I18n.php:56
 #: src/Frontend/StudioStrings.php:91
 #: templates/admin/clipart.php:114
-#: templates/admin/templates.php:89
+#: templates/admin/templates.php:96
 #: templates/myaccount/saved-designs.php:39
 msgid "Delete"
 msgstr ""
@@ -3169,7 +3189,7 @@ msgstr ""
 
 #: src/Frontend/StudioStrings.php:94
 #: src/Frontend/StudioStrings.php:129
-#: templates/admin/templates.php:87
+#: templates/admin/templates.php:94
 msgid "Edit"
 msgstr ""
 
@@ -3831,44 +3851,45 @@ msgstr ""
 msgid "Designer"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:93
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:94
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:419
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:96
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:97
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:432
 #: src/Integrations/WooCommerce/Order/OrderIntegration.php:274
 #: templates/editor/mount.php:32
 msgid "Your design"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:199
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:210
 msgid "Please customize this product before adding it to the cart."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:206
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:230
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:241
 msgid "The design could not be found. Please open the designer and try again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:210
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:233
 msgid "The design changed since it was last saved. Please save it again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:216
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:245
 msgid "This design was made for a different size. Open the designer again so it fits the size you chose."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:237
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:265
 msgid "The design has problems that must be fixed before ordering. Open the designer to review them."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:385
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:398
 msgid "A designed item was removed from your cart because its design is no longer available. Please open the designer and add it again."
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:404
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:417
 #: src/Integrations/WooCommerce/Order/OrderIntegration.php:209
 msgid "(one time)"
 msgstr ""
 
-#: src/Integrations/WooCommerce/Cart/CartIntegration.php:440
+#: src/Integrations/WooCommerce/Cart/CartIntegration.php:453
 msgid "Edit design"
 msgstr ""
 
@@ -4029,12 +4050,12 @@ msgstr ""
 
 #: src/Rest/Controllers/ConfigController.php:48
 #: src/Rest/Controllers/DesignController.php:168
-#: src/Rest/Controllers/QuoteController.php:117
+#: src/Rest/Controllers/QuoteController.php:125
 msgid "This product cannot be customized."
 msgstr ""
 
 #: src/Rest/Controllers/DesignController.php:161
-#: src/Rest/Controllers/QuoteController.php:112
+#: src/Rest/Controllers/QuoteController.php:120
 msgid "The design document is missing."
 msgstr ""
 
@@ -4121,7 +4142,7 @@ msgstr ""
 #: templates/admin/clipart.php:72
 #: templates/admin/clipart.php:165
 #: templates/admin/clipart.php:183
-#: templates/admin/templates.php:48
+#: templates/admin/templates.php:55
 msgid "Category"
 msgstr ""
 
@@ -4547,7 +4568,7 @@ msgid "Stored. Type a new value to replace it."
 msgstr ""
 
 #: templates/admin/settings.php:100
-#: templates/admin/templates.php:33
+#: templates/admin/templates.php:34
 msgid "Learn more"
 msgstr ""
 
@@ -4654,68 +4675,86 @@ msgstr ""
 msgid "JavaScript is required for the template editor."
 msgstr ""
 
-#: templates/admin/templates.php:26
+#: templates/admin/templates.php:27
 msgid "Product templates"
 msgstr ""
 
-#: templates/admin/templates.php:27
+#: templates/admin/templates.php:28
 msgid "A template is the product photo customers design on, the colours they can pick and the printable areas at their real size. Use your own photos, install the bundled mockups, or import a ZIP."
 msgstr ""
 
-#: templates/admin/templates.php:30
+#: templates/admin/templates.php:31
 msgid "New template from my photos"
 msgstr ""
 
-#: templates/admin/templates.php:31
+#: templates/admin/templates.php:32
 msgid "Install bundled mockups"
 msgstr ""
 
-#: templates/admin/templates.php:32
+#: templates/admin/templates.php:33
 msgid "Import ZIP"
 msgstr ""
 
-#: templates/admin/templates.php:33
+#: templates/admin/templates.php:34
 msgid "Import"
 msgstr ""
 
-#: templates/admin/templates.php:33
+#: templates/admin/templates.php:34
 msgid "manifest.json plus PNG or SVG layers."
 msgstr ""
 
-#: templates/admin/templates.php:39
+#. translators: %d: number of templates
+#: templates/admin/templates.php:40
+#, php-format
+msgid "%d new product template comes with this version."
+msgid_plural "%d new product templates come with this version."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of templates
+#: templates/admin/templates.php:40
+msgid "Adding them leaves your existing templates as they are."
+msgstr ""
+
+#. translators: %d: number of templates
+#: templates/admin/templates.php:41
+msgid "Add new templates"
+msgstr ""
+
+#: templates/admin/templates.php:46
 msgid "New template"
 msgstr ""
 
-#: templates/admin/templates.php:40
+#: templates/admin/templates.php:47
 msgid "Pick the product type, upload one photo per view (front, back, ...), and adjust the print areas on the next screen. Photos can be plain JPEGs; the editor recolours the product automatically when customers pick another colour."
 msgstr ""
 
-#: templates/admin/templates.php:47
+#: templates/admin/templates.php:54
 msgid "Premium Cotton Tee"
 msgstr ""
 
-#: templates/admin/templates.php:50
+#: templates/admin/templates.php:57
 msgid "Views and photos"
 msgstr ""
 
-#: templates/admin/templates.php:56
+#: templates/admin/templates.php:63
 msgid "Cancel"
 msgstr ""
 
-#: templates/admin/templates.php:57
+#: templates/admin/templates.php:64
 msgid "Create and edit print areas"
 msgstr ""
 
-#: templates/admin/templates.php:62
+#: templates/admin/templates.php:69
 msgid "No templates yet. Create one from your product photos or install the bundled mockups."
 msgstr ""
 
-#: templates/admin/templates.php:81
+#: templates/admin/templates.php:88
 msgid "No photo yet"
 msgstr ""
 
 #. translators: %d: number of views
-#: templates/admin/templates.php:84
+#: templates/admin/templates.php:91
 #, php-format
 msgid "%d view"
 msgid_plural "%d views"

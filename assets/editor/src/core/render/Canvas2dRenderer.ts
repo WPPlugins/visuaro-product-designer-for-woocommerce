@@ -1,3 +1,4 @@
+import { previewDetail, shrink } from './Paint';
 import { areaPath2D, areaSafePath2D } from '../geometry/AreaShape';
 import type { PixelFilter, Renderer, SnapGuide } from './Renderer';
 import type { DocumentStore } from '../state/DocumentStore';
@@ -5,6 +6,7 @@ import type { Viewport } from './Viewport';
 import type { ImageCache } from '../../engine/image/ImageCache';
 import type { MockupCompositor } from '../../engine/mockup/MockupCompositor';
 import type { PrintAreaDto } from '../../types/config';
+import type { Layer } from '../../types/document';
 import { paintLayer } from './LayerPainter';
 import { selectionHandles } from './SelectionHandles';
 import { isTransformFixed } from '../state/LayerConstraints';
@@ -17,6 +19,8 @@ export interface RendererDeps {
 }
 
 const MM_TO_PT = 72 / 25.4;
+
+type LayerPaintContext = Parameters<typeof paintLayer>[2];
 
 /**
  * Single requestAnimationFrame loop. Anything that changes calls invalidate();
@@ -48,6 +52,7 @@ export class Canvas2dRenderer implements Renderer {
   private raf = 0;
   private running = false;
   public proxy = false;
+  private shadeMs = 0;
   public hoverId: string | null = null;
   public showGuides = true;
   public accent = '#2563eb';
@@ -145,6 +150,13 @@ export class Canvas2dRenderer implements Renderer {
       for (const layer of view.layers) paintLayer(ctx, layer, paintCtx);
       ctx.restore();
     }
+    // Skipped while dragging: it needs the artwork on its own, so it paints twice.
+    // The shade stays while something is dragged, unless this device is too slow for it.
+    if ((!this.proxy || this.shadeMs < 10) && this.mockup.shades(area)) {
+      const started = performance.now();
+      this.paintShade(view.layers, area, bleed, paintCtx, proofing);
+      this.shadeMs = performance.now() - started;
+    }
     this.mockup.drawAbove(ctx, view.id, area);
     if (this.showGuides) this.paintGuides(area);
     this.paintGridAndGuides(ctx, area, 'guides');
@@ -158,8 +170,18 @@ export class Canvas2dRenderer implements Renderer {
     }
   }
 
-  /** Renders the artwork to an offscreen buffer at screen resolution, runs the pixel filter over it, then composites it. */
-  private paintProofed(layers: import('../../types/document').Layer[], area: PrintAreaDto, bleed: number, paintCtx: { images: ImageCache; assetUrl: (id: string) => string | null; proxy: boolean; skipId?: string | null; frameHint?: string | null }): void {
+  /** The product photo's light and shade over the design. */
+  private paintShade(layers: Layer[], area: PrintAreaDto, bleed: number, paintCtx: LayerPaintContext, painted: boolean): void {
+    if (!painted && !this.paintArtwork(layers, area, bleed, paintCtx)) return;
+    const art = this.artwork!;
+    this.ctx.save();
+    this.ctx.clip(areaPath2D(area, bleed));
+    this.mockup.shadeOver(this.ctx, area, art, { x: 0, y: 0, w: art.width, h: art.height }, { x: -bleed, y: -bleed, w: area.widthPt + 2 * bleed, h: area.heightPt + 2 * bleed });
+    this.ctx.restore();
+  }
+
+  /** Paints the layers alone into the offscreen buffer at screen resolution. */
+  private paintArtwork(layers: Layer[], area: PrintAreaDto, bleed: number, paintCtx: LayerPaintContext): CanvasRenderingContext2D | null {
     const { viewport } = this;
     const w = Math.max(1, Math.round((area.widthPt + 2 * bleed) * viewport.zoom * viewport.dpr));
     const h = Math.max(1, Math.round((area.heightPt + 2 * bleed) * viewport.zoom * viewport.dpr));
@@ -169,12 +191,20 @@ export class Canvas2dRenderer implements Renderer {
       this.artwork.height = h;
     }
     const octx = this.artwork.getContext('2d', { willReadFrequently: true });
-    if (!octx) return;
+    if (!octx) return null;
     octx.setTransform(1, 0, 0, 1, 0, 0);
     octx.clearRect(0, 0, w, h);
     octx.scale(viewport.zoom * viewport.dpr, viewport.zoom * viewport.dpr);
     octx.translate(bleed, bleed);
     for (const layer of layers) paintLayer(octx, layer, paintCtx);
+    return octx;
+  }
+
+  /** Renders the artwork to an offscreen buffer at screen resolution, runs the pixel filter over it, then composites it. */
+  private paintProofed(layers: Layer[], area: PrintAreaDto, bleed: number, paintCtx: LayerPaintContext): void {
+    const octx = this.paintArtwork(layers, area, bleed, paintCtx);
+    if (!octx || !this.artwork) return;
+    const { width: w, height: h } = this.artwork;
     if (w * h <= 4_000_000) {
       const data = octx.getImageData(0, 0, w, h);
       this.pixelFilter!.apply(data);
@@ -287,9 +317,11 @@ export class Canvas2dRenderer implements Renderer {
     const view = this.store.view(viewId);
     const area = view ? this.deps.areaFor(view.id) : undefined;
     if (!view || !area) return null;
+    if (withMockup) await this.mockup.ready(view.id);
     const rect = withMockup ? this.mockup.imageRect(area) : null;
     const box = rect && this.mockup.hasMockup(view.id, true) ? rect : { x: 0, y: 0, w: area.widthPt, h: area.heightPt };
-    const scale = maxSize / Math.max(box.w, box.h);
+    const fine = previewDetail(maxSize);
+    const scale = (maxSize / Math.max(box.w, box.h)) * fine;
     const off = document.createElement('canvas');
     off.width = Math.max(1, Math.round(box.w * scale));
     off.height = Math.max(1, Math.round(box.h * scale));
@@ -302,13 +334,17 @@ export class Canvas2dRenderer implements Renderer {
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, area.widthPt, area.heightPt);
     }
-    ctx.save();
-    ctx.clip(areaPath2D(area, 0));
-    for (const layer of view.layers) paintLayer(ctx, layer, { images: this.images, assetUrl: this.deps.assetUrl, proxy: false });
-    ctx.restore();
+    const paint = (c: CanvasRenderingContext2D): void => {
+      c.save();
+      c.clip(areaPath2D(area, 0));
+      for (const layer of view.layers) paintLayer(c, layer, { images: this.images, assetUrl: this.deps.assetUrl, proxy: false });
+      c.restore();
+    };
+    if (withMockup) this.mockup.drawArtwork(ctx, area, scale, view.layers.some((l) => l.visible && l.blendMode !== 'normal'), paint);
+    else paint(ctx);
     if (withMockup) this.mockup.drawAbove(ctx, view.id, area, true);
     try {
-      return off.toDataURL('image/png');
+      return shrink(off, fine).toDataURL('image/png');
     } catch {
       return null;
     }

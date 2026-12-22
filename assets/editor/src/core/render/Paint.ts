@@ -17,3 +17,22 @@ export function fillStyleFor(ctx: CanvasRenderingContext2D, layer: Layer): strin
   for (const stop of g.stops) gradient.addColorStop(Math.max(0, Math.min(1, stop.offset)), stop.color);
   return gradient;
 }
+
+/** Previews up to this size are drawn at twice the size and scaled down, so thin lines and curves get smooth edges. */
+export function previewDetail(maxSize: number): number {
+  return maxSize <= 1500 ? 2 : 1;
+}
+
+/** Scales a finished preview down to its own size. */
+export function shrink(source: HTMLCanvasElement, factor: number): HTMLCanvasElement {
+  if (factor === 1) return source;
+  const out = document.createElement('canvas');
+  out.width = Math.max(1, Math.round(source.width / factor));
+  out.height = Math.max(1, Math.round(source.height / factor));
+  const ctx = out.getContext('2d');
+  if (!ctx) return source;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(source, 0, 0, out.width, out.height);
+  return out;
+}

@@ -1,8 +1,28 @@
 import type { PrintAreaDto, TemplateDto, TemplateLayerDto } from '../../types/config';
 import type { ImageCache } from '../image/ImageCache';
 import { detectGarment } from './GarmentMask';
+import { keepsPhoto, measureRelief, recolorPixels, shadePixels, soften, type Relief } from './Fabric';
 
 type Bitmap = ImageBitmap | HTMLImageElement;
+
+/** Room around the print area, as a share of its longer side, for artwork that is moved to follow the product. */
+const MARGIN = 0.05;
+const SHADE_SIDE = 900;
+
+/** Brightness of the photo behind a print area, with a margin around it. */
+export interface AreaRelief {
+  luma: Float32Array;
+  width: number;
+  height: number;
+  /** Margin on every side in document points. */
+  margin: number;
+}
+
+/**
+ * Reshapes finished artwork for previews (an extension point). The canvas
+ * covers the print area plus the relief's margin; `scale` is pixels per point.
+ */
+export type ArtworkFilter = (artwork: HTMLCanvasElement, area: PrintAreaDto, relief: AreaRelief | null, scale: number, category: string) => HTMLCanvasElement;
 
 /**
  * Draws the product mockup behind (and occlusion in front of) the design.
@@ -17,11 +37,22 @@ type Bitmap = ImageBitmap | HTMLImageElement;
  *     and backgrounds keep their colours.
  *  2. Transparent product art with a "colorable" mask (white silhouette) is
  *     tinted with multiply; without a mask its alpha shape is recolored.
+ *
+ * Realistic print: on product photos the light and shade of the photo also
+ * falls across the design, in the editor and in previews. Print files are made
+ * from the design alone and never contain it.
  */
 export class MockupCompositor {
   private colorway: string | null = null;
   /** Workspace toggle: hide the product photo to see the artwork alone. */
   visible = true;
+  /** Settings, General, Realistic print. */
+  realistic = true;
+  /** Set by an extension to reshape artwork in previews. */
+  artworkFilter: ArtworkFilter | null = null;
+  private reliefCache = new Map<string, AreaRelief | null>();
+  private shadeCache = new Map<string, HTMLCanvasElement | null>();
+  private photoCache = new Map<string, boolean>();
   private recolorCache = new Map<string, HTMLCanvasElement>();
   private lumaCache = new Map<string, Analysis>();
 
@@ -69,7 +100,144 @@ export class MockupCompositor {
   }
 
   drawAbove(ctx: CanvasRenderingContext2D, viewId: string, area: PrintAreaDto, force = false): void {
-    if (force || this.visible) this.draw(ctx, viewId, area, ['occlusion']);
+    if (force || this.visible) this.draw(ctx, viewId, area, ['overprint', 'occlusion']);
+  }
+
+  /** Loads every image of a view, so a preview of a side that was never opened is complete. */
+  async ready(viewId: string): Promise<void> {
+    await Promise.all((this.template?.layers ?? []).filter((l) => l.url && (l.view === viewId || l.view === '*')).map((l) => this.images.load(l.url!)));
+  }
+
+  private baseOf(viewId: string): TemplateLayerDto | undefined {
+    return this.template?.layers.find((l) => l.role === 'base' && (l.view === viewId || l.view === '*') && l.url);
+  }
+
+  /** A photo has no transparent pixels; drawn product art does. */
+  private isPhoto(url: string, image: Bitmap): boolean {
+    let photo = this.photoCache.get(url);
+    if (photo === undefined) {
+      const px = pixelsOf(image, 64, 64);
+      photo = true;
+      for (let p = 3; p < px.length; p += 4) if (px[p]! < 250) { photo = false; break; }
+      this.photoCache.set(url, photo);
+    }
+    return photo;
+  }
+
+  /** Brightness behind the print area, or null for drawn mockups, missing photos and photos the browser may not read. */
+  private relief(area: PrintAreaDto): AreaRelief | null {
+    const base = this.baseOf(area.viewId);
+    const image = base ? this.images.get(base.url!) : null;
+    const rect = image ? this.imageRect(area) : null;
+    if (!image || !rect) return null;
+    const key = `${base!.url}|${area.key}|${rect.x.toFixed(2)},${rect.y.toFixed(2)},${rect.w.toFixed(2)}`;
+    const hit = this.reliefCache.get(key);
+    if (hit !== undefined) return hit;
+    let result: AreaRelief | null = null;
+    try {
+      if (this.isPhoto(base!.url!, image)) {
+        const margin = Math.max(area.widthPt, area.heightPt) * MARGIN;
+        const w = area.widthPt + 2 * margin;
+        const h = area.heightPt + 2 * margin;
+        const scale = Math.min(SHADE_SIDE / Math.max(w, h), (image.width / rect.w) * 1.5);
+        const width = Math.max(2, Math.round(w * scale));
+        const height = Math.max(2, Math.round(h * scale));
+        const off = document.createElement('canvas');
+        off.width = width;
+        off.height = height;
+        const octx = off.getContext('2d', { willReadFrequently: true })!;
+        octx.setTransform(width / w, 0, 0, height / h, 0, 0);
+        octx.drawImage(image, rect.x + margin, rect.y + margin, rect.w, rect.h);
+        const px = octx.getImageData(0, 0, width, height).data;
+        const luma = new Float32Array(width * height);
+        for (let i = 0, p = 0; i < luma.length; i++, p += 4) luma[i] = 0.2126 * px[p]! + 0.7152 * px[p + 1]! + 0.0722 * px[p + 2]!;
+        result = { luma, width, height, margin };
+      }
+    } catch {
+      result = null;
+    }
+    this.reliefCache.set(key, result);
+    return result;
+  }
+
+  private shade(area: PrintAreaDto): { image: HTMLCanvasElement; margin: number } | null {
+    const relief = this.realistic ? this.relief(area) : null;
+    if (!relief) return null;
+    const key = `${this.baseOf(area.viewId)!.url}|${area.key}|${relief.width}x${relief.height}`;
+    let image = this.shadeCache.get(key);
+    if (image === undefined) {
+      image = document.createElement('canvas');
+      image.width = relief.width;
+      image.height = relief.height;
+      const luma = soften(relief.luma.slice(), relief.width, relief.height, 1);
+      const data = image.getContext('2d')!.createImageData(relief.width, relief.height);
+      data.data.set(shadePixels(luma, measureRelief(luma)));
+      image.getContext('2d')!.putImageData(data, 0, 0);
+      this.shadeCache.set(key, image);
+    }
+    return image ? { image, margin: relief.margin } : null;
+  }
+
+  /** True when the photo's light and shade should fall across the design. */
+  shades(area: PrintAreaDto, force = false): boolean {
+    return (force || this.visible) && !!this.shade(area);
+  }
+
+  /**
+   * Lays the photo's light and shade over artwork that is already painted.
+   * `art` holds the artwork alone; `from` is the part of it to use in pixels
+   * and `to` where that part sits in document points. Only pixels the artwork
+   * covers are touched.
+   */
+  shadeOver(ctx: CanvasRenderingContext2D, area: PrintAreaDto, art: CanvasImageSource, from: Box, to: Box, force = false): void {
+    const shade = force || this.visible ? this.shade(area) : null;
+    const width = Math.round(from.w);
+    const height = Math.round(from.h);
+    if (!shade || width < 1 || height < 1) return;
+    if (!this.scratch) this.scratch = document.createElement('canvas');
+    const off = this.scratch;
+    if (off.width !== width || off.height !== height) {
+      off.width = width;
+      off.height = height;
+    }
+    const octx = off.getContext('2d')!;
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.globalCompositeOperation = 'copy';
+    octx.drawImage(art, from.x, from.y, from.w, from.h, 0, 0, width, height);
+    octx.globalCompositeOperation = 'source-in';
+    const sx = width / to.w;
+    const sy = height / to.h;
+    octx.drawImage(shade.image, (-shade.margin - to.x) * sx, (-shade.margin - to.y) * sy, (area.widthPt + 2 * shade.margin) * sx, (area.heightPt + 2 * shade.margin) * sy);
+    octx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(off, 0, 0, width, height, to.x, to.y, to.w, to.h);
+  }
+  private scratch: HTMLCanvasElement | null = null;
+
+  /**
+   * Draws the design for a preview: painted once, reshaped by the extension
+   * when there is one, then shaded. `scale` is pixels per document point.
+   * Layers that blend with the product keep doing so, which rules out reshaping.
+   */
+  drawArtwork(ctx: CanvasRenderingContext2D, area: PrintAreaDto, scale: number, blends: boolean, paint: (ctx: CanvasRenderingContext2D) => void): void {
+    const shaded = this.shades(area, true);
+    const filter = blends || !this.realistic ? null : this.artworkFilter;
+    if (!shaded && !filter) { paint(ctx); return; }
+    const margin = Math.max(area.widthPt, area.heightPt) * MARGIN;
+    const to = { x: -margin, y: -margin, w: area.widthPt + 2 * margin, h: area.heightPt + 2 * margin };
+    let art = document.createElement('canvas');
+    art.width = Math.max(1, Math.round(to.w * scale));
+    art.height = Math.max(1, Math.round(to.h * scale));
+    const actx = art.getContext('2d')!;
+    actx.setTransform(art.width / to.w, 0, 0, art.height / to.h, 0, 0);
+    actx.translate(margin, margin);
+    paint(actx);
+    if (filter) {
+      art = filter(art, area, this.relief(area), scale, this.template?.category ?? '');
+      ctx.drawImage(art, to.x, to.y, to.w, to.h);
+    } else {
+      paint(ctx);
+    }
+    this.shadeOver(ctx, area, art, { x: 0, y: 0, w: art.width, h: art.height }, to, true);
   }
 
   private draw(ctx: CanvasRenderingContext2D, viewId: string, area: PrintAreaDto, roles: string[]): void {
@@ -96,6 +264,9 @@ export class MockupCompositor {
           ctx.globalCompositeOperation = 'multiply';
           ctx.drawImage(this.tintedMask(layer, image, this.colorway), rect.x, rect.y, rect.w, rect.h);
         }
+      } else if (layer.role === 'overprint') {
+        // Parts of the photo that lie on top of the print, such as drawstrings. The layer marks them; the pixels come from the photo in its current colour.
+        if (base && baseImage) ctx.drawImage(this.cutFromPhoto(layer, image, base, baseImage, photoMode ? this.recolored(base, baseImage, this.colorway!, area, maskLayer && maskImage ? { url: maskLayer.url!, image: maskImage } : null) : null), rect.x, rect.y, rect.w, rect.h);
       } else if (layer.role === 'base' && photoMode) {
         ctx.drawImage(this.recolored(layer, image, this.colorway!, area, maskLayer && maskImage ? { url: maskLayer.url!, image: maskImage } : null), rect.x, rect.y, rect.w, rect.h);
       } else if (layer.role === 'base' && useRecolor) {
@@ -105,6 +276,21 @@ export class MockupCompositor {
       }
       ctx.restore();
     }
+  }
+
+  private cutFromPhoto(layer: TemplateLayerDto, shape: Bitmap, base: TemplateLayerDto, photo: Bitmap, recolored: HTMLCanvasElement | null): HTMLCanvasElement {
+    const key = `cut:${layer.url}:${base.url}:${recolored ? this.colorway : ''}`;
+    const hit = this.recolorCache.get(key);
+    if (hit) return hit;
+    const off = document.createElement('canvas');
+    off.width = Math.max(1, Math.round(shape.width));
+    off.height = Math.max(1, Math.round(shape.height));
+    const octx = off.getContext('2d')!;
+    octx.drawImage(shape, 0, 0);
+    octx.globalCompositeOperation = 'source-in';
+    octx.drawImage(recolored ?? photo, 0, 0, off.width, off.height);
+    this.remember(key, off);
+    return off;
   }
 
   private tintedMask(layer: TemplateLayerDto, image: Bitmap, hex: string): HTMLCanvasElement {
@@ -135,48 +321,18 @@ export class MockupCompositor {
     const octx = off.getContext('2d')!;
     octx.drawImage(image, 0, 0, analysis.width, analysis.height);
     const target = hexToRgb(hex);
-    const data = octx.getImageData(0, 0, analysis.width, analysis.height);
-    const px = data.data;
-    const { luma, mask } = analysis;
-    // Target luminance so mid tones of the photo map to the chosen color, highlights stay lighter, shadows darker.
-    const targetLuma = 0.2126 * target.r + 0.7152 * target.g + 0.0722 * target.b;
-    for (let i = 0, p = 0; i < luma.length; i++, p += 4) {
-      if (!mask[i]) continue;
-      const l = luma[i]!;
-      // Shade factor around the garment's own mid luminance, clamped so white and black targets still show folds.
-      const shade = l / Math.max(0.05, analysis.mid);
-      let r: number;
-      let g: number;
-      let b: number;
-      if (shade <= 1) {
-        r = target.r * shade;
-        g = target.g * shade;
-        b = target.b * shade;
-      } else {
-        const t = Math.min(1, (shade - 1) / 1.2);
-        r = target.r + (255 - target.r) * t * 0.9;
-        g = target.g + (255 - target.g) * t * 0.9;
-        b = target.b + (255 - target.b) * t * 0.9;
-      }
-      if (targetLuma < 40) {
-        const lift = (l - analysis.mid) * 0.35;
-        r = Math.max(0, r + lift);
-        g = Math.max(0, g + lift);
-        b = Math.max(0, b + lift);
-      }
-      const a = mask[i]! / 255;
-      px[p] = Math.round(px[p]! * (1 - a) + Math.min(255, r) * a);
-      px[p + 1] = Math.round(px[p + 1]! * (1 - a) + Math.min(255, g) * a);
-      px[p + 2] = Math.round(px[p + 2]! * (1 - a) + Math.min(255, b) * a);
+    if (!analysis.photo || !keepsPhoto(target, analysis.relief)) {
+      const data = octx.getImageData(0, 0, analysis.width, analysis.height);
+      recolorPixels(data.data, analysis.luma, analysis.mask, analysis.relief, target);
+      octx.putImageData(data, 0, 0);
     }
-    octx.putImageData(data, 0, 0);
     this.remember(key, off);
     return off;
   }
 
   /**
    * One time analysis of a base image: per pixel luminance, a soft garment
-   * mask and the garment's mid luminance. Transparent art uses its alpha;
+   * mask and how strongly its folds show. Transparent art uses its alpha;
    * photos use the uploaded mask, else the garment detected from the print
    * area, else (nothing plausible found) distance from the corner background.
    */
@@ -218,15 +374,7 @@ export class MockupCompositor {
         }
       }
     }
-    let sum = 0;
-    let count = 0;
-    for (let i = 0; i < n; i++) {
-      if (mask[i]! > 128) {
-        sum += luma[i]!;
-        count++;
-      }
-    }
-    const result: Analysis = { key, luma, mask, width, height, mid: count ? sum / count : 128, photo: !alphaBased };
+    const result: Analysis = { key, luma, mask, width, height, relief: measureRelief(luma, mask), photo: !alphaBased };
     if (this.lumaCache.size > 8) {
       const first = this.lumaCache.keys().next().value;
       if (first) this.lumaCache.delete(first);
@@ -246,7 +394,9 @@ export class MockupCompositor {
 
 interface MaskSource { url: string; image: Bitmap }
 
-interface Analysis { key: string; luma: Float32Array; mask: Uint8Array; width: number; height: number; mid: number; photo: boolean }
+interface Box { x: number; y: number; w: number; h: number }
+
+interface Analysis { key: string; luma: Float32Array; mask: Uint8Array; width: number; height: number; relief: Relief; photo: boolean }
 
 function pixelsOf(image: Bitmap, width: number, height: number): Uint8ClampedArray {
   const off = document.createElement('canvas');

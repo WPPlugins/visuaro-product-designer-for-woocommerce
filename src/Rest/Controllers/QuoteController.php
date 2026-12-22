@@ -81,6 +81,10 @@ final class QuoteController extends AbstractController {
 	}
 
 	public function preflight( WP_REST_Request $request ): WP_REST_Response {
+		$limited = $this->rateLimit( 'preflight', 240, 300 );
+		if ( null !== $limited ) {
+			return $limited;
+		}
 		$document = $this->validated( $request );
 		if ( $document instanceof WP_REST_Response ) {
 			return $document;
@@ -97,6 +101,10 @@ final class QuoteController extends AbstractController {
 	}
 
 	public function event( WP_REST_Request $request ): WP_REST_Response {
+		$limited = $this->rateLimit( 'events', 120, 300 );
+		if ( null !== $limited ) {
+			return $limited;
+		}
 		/** @var AnalyticsService $analytics */
 		$analytics = $this->container->get( AnalyticsService::class );
 		$analytics->record( (string) $request['event'], (int) ( $request['product_id'] ?? 0 ) );
@@ -122,6 +130,6 @@ final class QuoteController extends AbstractController {
 		if ( $result->isFail() ) {
 			return $this->fromResult( $result );
 		}
-		return new DesignDocument( (array) $result->value() );
+		return $this->container->get( \Visuaro\ProductDesigner\Application\Service\ImageSources::class )->trusted( new DesignDocument( (array) $result->value() ) );
 	}
 }

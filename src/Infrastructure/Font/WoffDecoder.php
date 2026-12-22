@@ -26,6 +26,9 @@ final class WoffDecoder {
 		return 'wOF2' === substr( $data, 0, 4 );
 	}
 
+	/** Largest unpacked font. */
+	private const MAX_BYTES = 67108864;
+
 	/** @return string|null sfnt bytes, or null for anything that is not a valid WOFF 1.0 file. */
 	public static function decode( string $data ): ?string {
 		if ( ! self::isWoff( $data ) || strlen( $data ) < 44 || ! function_exists( 'gzuncompress' ) ) {
@@ -40,14 +43,19 @@ final class WoffDecoder {
 			return null;
 		}
 		$tables = array();
+		$total  = 0;
 		for ( $i = 0; $i < $count; $i++ ) {
 			$entry = unpack( 'a4tag/Noffset/NcompLength/NorigLength/NorigChecksum', substr( $data, 44 + 20 * $i, 20 ) );
 			if ( false === $entry || (int) $entry['offset'] + (int) $entry['compLength'] > strlen( $data ) ) {
 				return null;
 			}
+			$total += max( (int) $entry['origLength'], (int) $entry['compLength'] );
+			if ( $total > self::MAX_BYTES ) {
+				return null;
+			}
 			$raw = substr( $data, (int) $entry['offset'], (int) $entry['compLength'] );
 			if ( (int) $entry['compLength'] < (int) $entry['origLength'] ) {
-				$raw = @gzuncompress( $raw ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A corrupt table simply fails the decode.
+				$raw = @gzuncompress( $raw, (int) $entry['origLength'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A corrupt table simply fails the decode.
 				if ( false === $raw ) {
 					return null;
 				}

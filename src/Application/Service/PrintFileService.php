@@ -66,7 +66,7 @@ final class PrintFileService {
 			return Result::fail( 'not_found', 'Design version not found.' );
 		}
 		$this->cleanupPrevious( $order_design );
-		$outcome = $this->renderDocument( $document, (int) $order_design['order_id'], array() );
+		$outcome = $this->renderDocument( self::asOrdered( $document, $order_design ), (int) $order_design['order_id'], array() );
 		$files   = $outcome['files'];
 		$errors  = $outcome['errors'];
 		if ( array() === $files && array() === $errors ) {
@@ -95,6 +95,42 @@ final class PrintFileService {
 		 */
 		do_action( 'visuaro/render/print_files_generated', $order_design_id, $files, (int) $order_design['order_id'], $status, $order_design );
 		return array() === $files ? Result::fail( 'render_failed', implode( '; ', $errors ) ) : Result::ok( $files );
+	}
+
+	/**
+	 * Remove the print files of an ordered design whose design changed, so the
+	 * earlier version cannot be printed by mistake.
+	 */
+	public function discard( int $order_design_id ): void {
+		$row = $this->order_designs->find( $order_design_id );
+		if ( null === $row ) {
+			return;
+		}
+		$this->cleanupPrevious( $row );
+		$this->order_designs->update(
+			$order_design_id,
+			array(
+				'print_files' => Json::encode( array() ),
+				'updated_at'  => $this->order_designs->now(),
+			)
+		);
+	}
+
+	/**
+	 * The design with the product and variation of its order item, so the print
+	 * areas are always those of the product that was paid for.
+	 *
+	 * @param array<string, mixed> $order_design Order design row.
+	 */
+	public static function asOrdered( DesignDocument $document, array $order_design ): DesignDocument {
+		$item = (int) ( $order_design['order_item_id'] ?? 0 ) > 0 ? \WC_Order_Factory::get_order_item( (int) $order_design['order_item_id'] ) : false;
+		if ( ! $item instanceof \WC_Order_Item_Product || (int) $item->get_product_id() <= 0 ) {
+			return $document;
+		}
+		$data                = $document->toArray();
+		$data['productId']   = (int) $item->get_product_id();
+		$data['variationId'] = (int) $item->get_variation_id();
+		return new DesignDocument( $data );
 	}
 
 	/**

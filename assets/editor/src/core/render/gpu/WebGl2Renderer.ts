@@ -120,10 +120,10 @@ export class WebGl2Renderer extends GpuRendererBase {
     gl.enableVertexAttribArray(aUv);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
     gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
-    const scale = this.viewport.zoom * this.viewport.dpr * (this.proxy ? 0.5 : 1);
+    const scale = this.viewport.zoom * this.viewport.dpr;
     const data = new Float32Array(16);
     for (const layer of this.flatten(layers)) {
-      const tile = this.tiles.tile(layer, scale);
+      const tile = (this.proxy ? this.tiles.liveTile(layer, scale) : this.tiles.tile(layer, scale));
       if (!tile) continue;
       const q = this.quad(layer, tile.pad);
       const uv = [0, 0, 1, 0, 0, 1, 1, 1];

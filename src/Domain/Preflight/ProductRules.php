@@ -85,7 +85,7 @@ final class ProductRules {
 	 * The layers of a ready-made design, by id: what a customer layer must
 	 * still match to count as the store's own.
 	 *
-	 * @return array<string, array{type: string, source: string, asset: string}>
+	 * @return array<string, array{type: string, asset: string}>
 	 */
 	private static function storeLayers( DesignDocument $source ): array {
 		$out = array();
@@ -94,9 +94,8 @@ final class ProductRules {
 				$id = (string) ( $layer['id'] ?? '' );
 				if ( '' !== $id && ! isset( $out[ $id ] ) ) {
 					$out[ $id ] = array(
-						'type'   => (string) ( $layer['type'] ?? '' ),
-						'source' => (string) ( $layer['source'] ?? '' ),
-						'asset'  => (string) ( $layer['assetId'] ?? '' ),
+						'type'  => (string) ( $layer['type'] ?? '' ),
+						'asset' => (string) ( $layer['assetId'] ?? '' ),
 					);
 				}
 			}
@@ -108,17 +107,18 @@ final class ProductRules {
 	 * Whether a layer is one the store placed in the ready-made design: same
 	 * id and type, and for images the same picture. Each store layer is claimed
 	 * once, so a copy or a layer given a store layer's id is checked like any
-	 * other. Text the customer reworded is still the store's field.
+	 * other. Text the customer reworded is still the store's field, and so is a
+	 * placeholder the customer put a photo in.
 	 *
-	 * @param array<string, mixed>                                            $layer Customer layer.
-	 * @param array<string, array{type: string, source: string, asset: string}> $store Unclaimed store layers.
+	 * @param array<string, mixed>                              $layer Customer layer.
+	 * @param array<string, array{type: string, asset: string}> $store Unclaimed store layers.
 	 */
 	private static function claimStoreLayer( array $layer, array &$store ): bool {
 		$id = (string) ( $layer['id'] ?? '' );
 		if ( '' === $id || ! isset( $store[ $id ] ) || $store[ $id ]['type'] !== (string) ( $layer['type'] ?? '' ) ) {
 			return false;
 		}
-		if ( 'image' === $store[ $id ]['type'] && ( $store[ $id ]['asset'] !== (string) ( $layer['assetId'] ?? '' ) || $store[ $id ]['source'] !== (string) ( $layer['source'] ?? '' ) ) ) {
+		if ( 'image' === $store[ $id ]['type'] && $store[ $id ]['asset'] !== (string) ( $layer['assetId'] ?? '' ) ) {
 			return false;
 		}
 		unset( $store[ $id ] );
@@ -408,12 +408,13 @@ final class ProductRules {
 			case 'text':
 			case 'field':
 				return 'allow_text';
-			case 'image':
-				$source = (string) ( $layer['source'] ?? 'upload' );
-				if ( 'template' === $source ) {
+			case 'placeholder':
+				if ( empty( $layer['assetId'] ) ) {
 					return null;
 				}
-				return 'clipart' === $source ? 'allow_clipart' : 'allow_uploads';
+				// A placeholder with a picture prints it like any image.
+			case 'image':
+				return 'clipart' === (string) ( $layer['source'] ?? 'upload' ) ? 'allow_clipart' : 'allow_uploads';
 			case 'shape':
 			case 'path':
 				return 'allow_shapes';

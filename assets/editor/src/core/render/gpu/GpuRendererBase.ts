@@ -1,3 +1,4 @@
+import { previewDetail, shrink } from '../Paint';
 import type { PixelFilter, Renderer, SnapGuide } from '../Renderer';
 import type { DocumentStore } from '../../state/DocumentStore';
 import type { Viewport } from '../Viewport';
@@ -156,12 +157,31 @@ export abstract class GpuRendererBase implements Renderer {
     o.save();
     o.translate(viewport.panX, viewport.panY);
     o.scale(viewport.zoom, viewport.zoom);
+    this.paintShade(o, area);
     this.mockup.drawAbove(o, view.id, area);
     if (this.showGuides) this.paintGuides(o, area);
     this.paintGridAndGuides(o, area, 'guides');
     o.restore();
     this.paintSelection(o);
     if (this.overlayPainter) this.overlayPainter(o);
+  }
+
+  /** The product photo's light and shade over the design. Reads the GPU canvas in the same task it was drawn, while its pixels are still there. */
+  private paintShade(o: CanvasRenderingContext2D, area: PrintAreaDto): void {
+    if (!this.mockup.shades(area)) return;
+    const { viewport } = this;
+    const clip = this.clipRect(area);
+    const x = Math.max(0, Math.floor(clip.x));
+    const y = Math.max(0, Math.floor(clip.y));
+    const w = Math.min(this.canvas.width, Math.ceil(clip.x + clip.w)) - x;
+    const h = Math.min(this.canvas.height, Math.ceil(clip.y + clip.h)) - y;
+    if (w < 1 || h < 1) return;
+    const at = viewport.screenToDoc(x / viewport.dpr, y / viewport.dpr);
+    const unit = viewport.zoom * viewport.dpr;
+    o.save();
+    o.clip(areaPath2D(area, area.bleedMm * MM_TO_PT));
+    this.mockup.shadeOver(o, area, this.canvas, { x, y, w, h }, { x: at.x, y: at.y, w: w / unit, h: h / unit });
+    o.restore();
   }
 
   /** Document space clip rectangle for a layer draw (print area plus bleed), in screen pixels. */
@@ -305,9 +325,11 @@ export abstract class GpuRendererBase implements Renderer {
     const view = this.store.view(viewId);
     const area = view ? this.deps.areaFor(view.id) : undefined;
     if (!view || !area) return null;
+    if (withMockup) await this.mockup.ready(view.id);
     const rect = withMockup ? this.mockup.imageRect(area) : null;
     const box = rect && this.mockup.hasMockup(view.id, true) ? rect : { x: 0, y: 0, w: area.widthPt, h: area.heightPt };
-    const scale = maxSize / Math.max(box.w, box.h);
+    const fine = previewDetail(maxSize);
+    const scale = (maxSize / Math.max(box.w, box.h)) * fine;
     const off = document.createElement('canvas');
     off.width = Math.max(1, Math.round(box.w * scale));
     off.height = Math.max(1, Math.round(box.h * scale));
@@ -320,13 +342,17 @@ export abstract class GpuRendererBase implements Renderer {
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, area.widthPt, area.heightPt);
     }
-    ctx.save();
-    ctx.clip(areaPath2D(area, 0));
-    for (const layer of view.layers) paintLayer(ctx, layer, { images: this.images, assetUrl: this.deps.assetUrl, proxy: false });
-    ctx.restore();
+    const paint = (c: CanvasRenderingContext2D): void => {
+      c.save();
+      c.clip(areaPath2D(area, 0));
+      for (const layer of view.layers) paintLayer(c, layer, { images: this.images, assetUrl: this.deps.assetUrl, proxy: false });
+      c.restore();
+    };
+    if (withMockup) this.mockup.drawArtwork(ctx, area, scale, view.layers.some((l) => l.visible && l.blendMode !== 'normal'), paint);
+    else paint(ctx);
     if (withMockup) this.mockup.drawAbove(ctx, view.id, area, true);
     try {
-      return off.toDataURL('image/png');
+      return shrink(off, fine).toDataURL('image/png');
     } catch {
       return null;
     }

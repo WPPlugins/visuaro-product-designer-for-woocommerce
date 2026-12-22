@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Visuaro\ProductDesigner\Integrations\WooCommerce\Cart;
 
+use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
 use Visuaro\ProductDesigner\Application\Service\AnalyticsService;
 use Visuaro\ProductDesigner\Application\Service\DesignService;
 use Visuaro\ProductDesigner\Domain\Preflight\ProductRules;
@@ -39,6 +40,8 @@ final class CartIntegration {
 	private Settings $settings;
 	/** @var array<string, string> Design fields of the current Store API add to cart request. */
 	private array $store_api = array();
+	/** @var array<string, bool> Designs that passed every check in this request. */
+	private array $accepted = array();
 	/** @var array<int, array{base: float, set: float}> Prices set in this request, by product object. */
 	private array $priced = array();
 	public const FIELD_UUID     = 'visuaro_design';
@@ -184,6 +187,14 @@ final class CartIntegration {
 	 * @param array<string, mixed> $cart_item_data Cart item data (set by Order again).
 	 */
 	public function validate( bool $passed, int $product_id, int $quantity, int $variation_id = 0, $variations = array(), $cart_item_data = array() ): bool {
+		if ( 0 === $variation_id ) {
+			// WooCommerce's AJAX add to cart validates a variation by its own id.
+			$variation = wc_get_product( $product_id );
+			if ( $variation instanceof \WC_Product_Variation ) {
+				$variation_id = $product_id;
+				$product_id   = (int) $variation->get_parent_id();
+			}
+		}
 		if ( ! $this->configs->isEnabled( $product_id, $variation_id ) ) {
 			return $passed;
 		}
@@ -201,30 +212,47 @@ final class CartIntegration {
 			}
 			return $passed;
 		}
-		$design = $this->designs->findByUuid( $uuid );
-		if ( null === $design || ! $this->policy->canView( $design ) || (int) $design['product_id'] !== $product_id ) {
-			wc_add_notice( __( 'The design could not be found. Please open the designer and try again.', 'visuaro-product-designer-for-woocommerce' ), 'error' );
+		$problem = $this->problem( $this->designs->findByUuid( $uuid ), $hash, $product_id, $variation_id );
+		if ( null !== $problem ) {
+			wc_add_notice( $problem, 'error' );
 			return false;
+		}
+		return $passed;
+	}
+
+	/**
+	 * Why a design may not be ordered with this product, or null when it may.
+	 *
+	 * @param array<string, mixed>|null $design Design row.
+	 */
+	private function problem( ?array $design, string $hash, int $product_id, int $variation_id ): ?string {
+		if ( null === $design || ! $this->policy->canView( $design ) || (int) $design['product_id'] !== $product_id ) {
+			return __( 'The design could not be found. Please open the designer and try again.', 'visuaro-product-designer-for-woocommerce' );
 		}
 		if ( '' !== $hash && ! hash_equals( (string) $design['content_hash'], $hash ) ) {
-			wc_add_notice( __( 'The design changed since it was last saved. Please save it again.', 'visuaro-product-designer-for-woocommerce' ), 'error' );
-			return false;
+			return __( 'The design changed since it was last saved. Please save it again.', 'visuaro-product-designer-for-woocommerce' );
+		}
+		$checked = $design['id'] . '|' . $design['current_version_id'] . '|' . $product_id . '|' . $variation_id;
+		if ( isset( $this->accepted[ $checked ] ) ) {
+			return null;
 		}
 		$document = $this->design_service->document( (int) $design['id'] );
+		if ( null === $document ) {
+			return __( 'The design could not be found. Please open the designer and try again.', 'visuaro-product-designer-for-woocommerce' );
+		}
 		// A design made for another variation with another print size would print at the wrong size.
-		if ( null !== $document && ! $this->fitsVariation( $document, $product_id, $variation_id ) ) {
-			wc_add_notice( __( 'This design was made for a different size. Open the designer again so it fits the size you chose.', 'visuaro-product-designer-for-woocommerce' ), 'error' );
-			return false;
+		if ( ! $this->configs->fits( $document, $product_id, $variation_id ) ) {
+			return __( 'This design was made for a different size. Open the designer again so it fits the size you chose.', 'visuaro-product-designer-for-woocommerce' );
 		}
 		// The product's own restrictions apply even when the print check does not block the cart.
-		$broken = null !== $document ? ProductRules::findings( $document, is_array( $config['settings'] ?? null ) ? $config['settings'] : array() ) : array();
+		$config = $this->configs->resolve( $product_id, $variation_id );
+		$broken = ProductRules::findings( $document, is_array( $config['settings'] ?? null ) ? $config['settings'] : array() );
 		if ( array() !== $broken ) {
-			wc_add_notice( $broken[0]->message, 'error' );
-			return false;
+			return $broken[0]->message;
 		}
 		if ( $this->settings->bool( 'require_preflight_pass' ) ) {
-			$report = null !== $document ? $this->preflight->run( $document, $product_id, $variation_id ) : null;
-			if ( null !== $report && $report->hasBlockers() ) {
+			$report = $this->preflight->run( $document, $product_id, $variation_id );
+			if ( $report->hasBlockers() ) {
 				/**
 				 * Fires when a design is kept out of the cart because the print check found blockers.
 				 *
@@ -234,41 +262,17 @@ final class CartIntegration {
 				 * @param int                                                       $product_id Product.
 				 */
 				do_action( 'visuaro/cart/preflight_blocked', $design, $report, $product_id );
-				wc_add_notice( __( 'The design has problems that must be fixed before ordering. Open the designer to review them.', 'visuaro-product-designer-for-woocommerce' ), 'error' );
-				return false;
+				return __( 'The design has problems that must be fixed before ordering. Open the designer to review them.', 'visuaro-product-designer-for-woocommerce' );
 			}
 		}
-		return $passed;
-	}
-
-	/**
-	 * Whether a design matches the print areas of the chosen variation. A design
-	 * saved for the same variation always does; otherwise every view must have
-	 * the size of that variation's print area (within 1%).
-	 */
-	private function fitsVariation( DesignDocument $document, int $product_id, int $variation_id ): bool {
-		$data = $document->toArray();
-		if ( (int) ( $data['variationId'] ?? 0 ) === $variation_id ) {
-			return true;
-		}
-		$areas = $this->configs->printAreasByView( $product_id, $variation_id );
-		foreach ( $document->views() as $view ) {
-			$area = $areas[ (string) ( $view['id'] ?? '' ) ] ?? null;
-			$w    = (float) ( $view['width'] ?? 0 );
-			$h    = (float) ( $view['height'] ?? 0 );
-			if ( null === $area || $w <= 0 || $h <= 0 ) {
-				continue;
-			}
-			if ( abs( $area->widthPt() - $w ) > $w * 0.01 || abs( $area->heightPt() - $h ) > $h * 0.01 ) {
-				return false;
-			}
-		}
-		return true;
+		$this->accepted[ $checked ] = true;
+		return null;
 	}
 
 	/**
 	 * @param array<string, mixed> $cart_item_data Data.
 	 * @return array<string, mixed>
+	 * @throws \Exception When the design may not be ordered with this product.
 	 */
 	public function addItemData( array $cart_item_data, int $product_id, int $variation_id ): array {
 		if ( ! empty( $cart_item_data['visuaro']['design_id'] ) ) {
@@ -279,9 +283,18 @@ final class CartIntegration {
 		if ( '' === $uuid ) {
 			return $cart_item_data;
 		}
-		$design = $this->designs->findByUuid( $uuid );
-		if ( null === $design || ! $this->policy->canView( $design ) ) {
+		if ( ! $this->configs->isEnabled( $product_id, $variation_id ) ) {
 			return $cart_item_data;
+		}
+		// The same checks as validate(): not every way into the cart runs that filter with the ids used here.
+		$design  = $this->designs->findByUuid( $uuid );
+		$problem = $this->problem( $design, $this->requestField( self::FIELD_HASH ), $product_id, $variation_id );
+		if ( null !== $problem ) {
+			if ( array() !== $this->store_api && class_exists( RouteException::class ) ) {
+				throw new RouteException( 'visuaro_design', esc_html( $problem ), 400 );
+			}
+			// WooCommerce shows the message as a notice and adds nothing.
+			throw new \Exception( esc_html( $problem ) );
 		}
 		$cart_item_data['visuaro'] = array(
 			'uuid'       => (string) $design['uuid'],

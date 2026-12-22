@@ -34,7 +34,7 @@ final class MagicByteValidator {
 		$finfo = function_exists( 'finfo_open' ) ? finfo_open( FILEINFO_MIME_TYPE ) : false;
 		if ( false !== $finfo ) {
 			$reported = (string) finfo_file( $finfo, $path );
-			finfo_close( $finfo );
+			unset( $finfo );
 			if ( ! $this->agrees( $signature, $reported ) ) {
 				return null;
 			}

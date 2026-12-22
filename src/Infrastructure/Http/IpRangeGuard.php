@@ -57,11 +57,24 @@ final class IpRangeGuard {
 		if ( strncmp( $hex, '00000000000000000000ffff', strlen( '00000000000000000000ffff' ) ) === 0 ) {
 			return self::isPublic( long2ip( (int) hexdec( (string) substr( $hex, 24 ) ) ) );
 		}
+		// Addresses that carry an IPv4 address (NAT64 and 6to4) are as public as that address.
+		if ( strncmp( $hex, '0064ff9b0000000000000000', 24 ) === 0 ) {
+			return self::isPublic( long2ip( (int) hexdec( substr( $hex, 24 ) ) ) );
+		}
+		if ( strncmp( $hex, '2002', 4 ) === 0 ) {
+			return self::isPublic( long2ip( (int) hexdec( substr( $hex, 4, 8 ) ) ) );
+		}
+		// Local NAT64, Teredo and documentation ranges.
+		foreach ( array( '0064ff9b0001', '20010000', '20010db8' ) as $prefix ) {
+			if ( strncmp( $hex, $prefix, strlen( $prefix ) ) === 0 ) {
+				return false;
+			}
+		}
 		$first = hexdec( substr( $hex, 0, 2 ) );
 		if ( 0xfc === ( $first & 0xfe ) || 0xff === $first ) {
 			return false;
 		}
-		if ( 'fe' === substr( $hex, 0, 2 ) && in_array( substr( $hex, 2, 1 ), array( '8', '9', 'a', 'b' ), true ) ) {
+		if ( 'fe' === substr( $hex, 0, 2 ) && in_array( substr( $hex, 2, 1 ), array( '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' ), true ) ) {
 			return false;
 		}
 		if ( '0000000000000000000000000000000' === substr( $hex, 0, 31 ) ) {

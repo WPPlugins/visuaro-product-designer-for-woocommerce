@@ -51,6 +51,11 @@ final class TemplateLibraryScreen extends AbstractScreen {
 			/* translators: %d: number of templates */
 			$this->redirect( sprintf( __( '%d bundled templates installed or refreshed.', 'visuaro-product-designer-for-woocommerce' ), $count ) );
 		}
+		if ( 'install_new' === $action ) {
+			$count = $service->installBundled( true );
+			/* translators: %d: number of templates */
+			$this->redirect( sprintf( _n( '%d new product template added.', '%d new product templates added.', $count, 'visuaro-product-designer-for-woocommerce' ), $count ) );
+		}
 		$upload = UploadedFile::read( 'template_zip' );
 		if ( 'import_zip' === $action && null !== $upload ) {
 			/** @var UploadValidator $validator */
@@ -120,10 +125,14 @@ final class TemplateLibraryScreen extends AbstractScreen {
 				return;
 			}
 		}
+		$installed = $templates->listByType( 'mockup', null, 500 );
+		/** @var TemplateService $service */
+		$service = $this->container->get( TemplateService::class );
 		$this->view(
 			'templates.php',
 			array(
-				'templates' => $templates->listByType( 'mockup', null, 500 ),
+				'templates' => $installed,
+				'new_count' => array() === $installed ? 0 : $service->countNewBundled(),
 				'nonce'     => wp_create_nonce( 'visuaro_templates' ),
 				'presets'   => TemplatePresets::all(),
 			)

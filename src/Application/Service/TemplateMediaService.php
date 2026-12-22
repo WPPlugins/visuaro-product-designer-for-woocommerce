@@ -162,9 +162,15 @@ final class TemplateMediaService {
 		}
 		$manifest = $this->templates->manifest( $row );
 		$layers   = array();
+		$unused   = array();
 		foreach ( $manifest['layers'] ?? array() as $layer ) {
 			if ( is_array( $layer ) && ( $layer['role'] ?? '' ) === $role && ( $layer['view'] ?? '*' ) === $view ) {
-				$this->forget( (string) ( $layer['src'] ?? '' ) );
+				$unused[] = (string) ( $layer['src'] ?? '' );
+				continue;
+			}
+			if ( 'base' === $role && is_array( $layer ) && 'overprint' === ( $layer['role'] ?? '' ) && ( $layer['view'] ?? '*' ) === $view ) {
+				// Marks parts of the old photo (such as drawstrings), so it cannot fit the new one.
+				$unused[] = (string) ( $layer['src'] ?? '' );
 				continue;
 			}
 			$layers[] = $layer;
@@ -189,6 +195,7 @@ final class TemplateMediaService {
 				'updated_at' => $this->templates->now(),
 			)
 		);
+		$this->forget( $unused );
 		wp_cache_flush_group( 'visuaro' );
 		$this->audit->record(
 			'template.image_set',
@@ -216,9 +223,10 @@ final class TemplateMediaService {
 		}
 		$manifest = $this->templates->manifest( $row );
 		$layers   = array();
+		$unused   = array();
 		foreach ( $manifest['layers'] ?? array() as $layer ) {
 			if ( is_array( $layer ) && ( $layer['role'] ?? '' ) === $role && ( $layer['view'] ?? '*' ) === $view ) {
-				$this->forget( (string) ( $layer['src'] ?? '' ) );
+				$unused[] = (string) ( $layer['src'] ?? '' );
 				continue;
 			}
 			$layers[] = $layer;
@@ -231,6 +239,7 @@ final class TemplateMediaService {
 				'updated_at' => $this->templates->now(),
 			)
 		);
+		$this->forget( $unused );
 		wp_cache_flush_group( 'visuaro' );
 		return Result::ok( true );
 	}
@@ -249,6 +258,7 @@ final class TemplateMediaService {
 		}
 		$manifest = $this->templates->manifest( $row );
 		$data     = array( 'updated_at' => $this->templates->now() );
+		$unused   = array();
 		if ( isset( $meta['name'] ) && '' !== sanitize_text_field( (string) $meta['name'] ) ) {
 			$manifest['name'] = sanitize_text_field( (string) $meta['name'] );
 			$data['name']     = $manifest['name'];
@@ -276,7 +286,7 @@ final class TemplateMediaService {
 					if ( '*' === $view || in_array( $view, $keep, true ) ) {
 						$layers[] = $layer;
 					} else {
-						$this->forget( (string) ( $layer['src'] ?? '' ) );
+						$unused[] = (string) ( $layer['src'] ?? '' );
 					}
 				}
 				$manifest['layers'] = $layers;
@@ -290,6 +300,7 @@ final class TemplateMediaService {
 		}
 		$data['manifest'] = Json::encode( $manifest );
 		$this->templates->update( $template_id, $data );
+		$this->forget( $unused );
 		wp_cache_flush_group( 'visuaro' );
 		$this->audit->record( 'template.updated', 'template', $template_id );
 		return Result::ok( $manifest );
@@ -375,9 +386,17 @@ final class TemplateMediaService {
 		return $key;
 	}
 
-	private function forget( string $key ): void {
-		if ( '' !== $key && strncmp( $key, 'library/', strlen( 'library/' ) ) !== 0 && strncmp( $key, 'http', strlen( 'http' ) ) !== 0 ) {
-			$this->storage->driver()->delete( $key );
+	/**
+	 * Delete images a template no longer uses. Files outside the mockup folder
+	 * are never touched, and an image a copy of the template still shows stays.
+	 *
+	 * @param list<string> $keys Storage keys.
+	 */
+	private function forget( array $keys ): void {
+		foreach ( array_unique( $keys ) as $key ) {
+			if ( TemplateService::isMockupFile( $key ) && ! $this->templates->usesFile( $key ) ) {
+				$this->storage->driver()->delete( $key );
+			}
 		}
 	}
 

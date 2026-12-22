@@ -1,0 +1,140 @@
+{
+  "id": "photo-cap",
+  "name": "Photo: Baseball Cap",
+  "category": "headwear",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "author": "ProPluginsLab",
+  "physical": {
+    "width_mm": 180,
+    "height_mm": 160
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    }
+  ],
+  "layers": [
+    {
+      "role": "base",
+      "src": "front.webp",
+      "view": "front"
+    },
+    {
+      "role": "colorable",
+      "src": "front-colour.webp",
+      "view": "front",
+      "tint_mode": "photo"
+    },
+    {
+      "role": "base",
+      "src": "back.webp",
+      "view": "back"
+    },
+    {
+      "role": "colorable",
+      "src": "back-colour.webp",
+      "view": "back",
+      "tint_mode": "photo"
+    }
+  ],
+  "print_areas": [
+    {
+      "id": "front-panel",
+      "view": "front",
+      "name": "Front panel",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 110,
+        "h": 58
+      },
+      "bleed_mm": 0,
+      "safe_mm": 2,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.29,
+        "y": 0.275,
+        "w": 0.42,
+        "h": 0.2215
+      },
+      "print_methods": [
+        "embroidery",
+        "dtf",
+        "vinyl"
+      ],
+      "params": {
+        "curve": {
+          "arc": 62,
+          "sag": 0
+        }
+      }
+    },
+    {
+      "id": "back-arch",
+      "view": "back",
+      "name": "Back",
+      "shape": "rect",
+      "bounds_mm": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 22
+      },
+      "bleed_mm": 0,
+      "safe_mm": 1,
+      "target_dpi": 300,
+      "mockup": {
+        "x": 0.366,
+        "y": 0.395,
+        "w": 0.268,
+        "h": 0.0842
+      },
+      "print_methods": [
+        "embroidery",
+        "dtf",
+        "vinyl"
+      ]
+    }
+  ],
+  "colorways": [
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Black",
+      "hex": "#1c1c1f"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1e3a8a"
+    },
+    {
+      "name": "Red",
+      "hex": "#b91c1c"
+    },
+    {
+      "name": "Heather Grey",
+      "hex": "#9ca3af"
+    },
+    {
+      "name": "Forest",
+      "hex": "#166534"
+    },
+    {
+      "name": "Sand",
+      "hex": "#d9c7a3"
+    },
+    {
+      "name": "Light Pink",
+      "hex": "#f4c6d0"
+    }
+  ]
+}

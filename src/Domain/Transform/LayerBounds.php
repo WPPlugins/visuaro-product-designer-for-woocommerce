@@ -25,8 +25,9 @@ final class LayerBounds {
 	public static function of( array $layer ): array {
 		$x        = (float) ( $layer['x'] ?? 0 );
 		$y        = (float) ( $layer['y'] ?? 0 );
-		$w        = (float) ( $layer['width'] ?? 0 ) * (float) ( $layer['scaleX'] ?? 1 );
-		$h        = (float) ( $layer['height'] ?? 0 ) * (float) ( $layer['scaleY'] ?? 1 );
+		// A negative scale mirrors the layer; its size stays positive.
+		$w        = (float) ( $layer['width'] ?? 0 ) * abs( (float) ( $layer['scaleX'] ?? 1 ) );
+		$h        = (float) ( $layer['height'] ?? 0 ) * abs( (float) ( $layer['scaleY'] ?? 1 ) );
 		$rotation = deg2rad( (float) ( $layer['rotation'] ?? 0 ) );
 		$cx       = $x + $w / 2;
 		$cy       = $y + $h / 2;
