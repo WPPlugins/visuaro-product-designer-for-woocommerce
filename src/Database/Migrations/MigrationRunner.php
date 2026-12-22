@@ -23,6 +23,7 @@ final class MigrationRunner {
 	private const MIGRATIONS = array(
 		Version_001_InitialSchema::class,
 		Version_002_VersionPins::class,
+		Version_003_SidePictures::class,
 	);
 
 	public function currentVersion(): int {

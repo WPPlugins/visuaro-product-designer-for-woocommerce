@@ -69,7 +69,7 @@ export class ApiClient {
     return this.request('GET', `designs/${uuid}`);
   }
 
-  saveDesign(payload: { uuid?: string; product_id: number; variation_id: number; document: DesignDocument; thumbnail?: string | null; name?: string; status?: 'draft' | 'saved' }): Promise<SavedDesign> {
+  saveDesign(payload: { uuid?: string; product_id: number; variation_id: number; document: DesignDocument; thumbnail?: string | null; thumbnail_view?: string; previews?: { view: string; image: string }[]; name?: string; status?: 'draft' | 'saved' }): Promise<SavedDesign> {
     const { uuid, ...body } = payload;
     return uuid ? this.request('PUT', `designs/${uuid}`, body) : this.request('POST', 'designs', body);
   }

@@ -1,3 +1,4 @@
+import { sidePictures } from './sidePictures';
 import type { PrintAreaDto } from '../types/config';
 import type { SavedDesign } from '../types/config';
 import { runPreflight } from '../engine/preflight/PreflightRunner';
@@ -67,9 +68,8 @@ export class EditorPersistence {
     this.e.saveState = 'saving';
     this.e.refreshTop();
     try {
-      const firstView = this.e.store.doc.views.find((v) => v.layers.length > 0)?.id ?? this.e.store.activeViewId;
-      const thumbnail = await this.e.renderer.snapshot(firstView, 480, true);
-      const saved = await this.e.api.saveDesign({ uuid: this.designUuid || undefined, product_id: this.e.bootstrap.productId, variation_id: this.e.variationId, document: this.e.store.doc, thumbnail, status });
+      const pictures = await sidePictures(this.e);
+      const saved = await this.e.api.saveDesign({ uuid: this.designUuid || undefined, product_id: this.e.bootstrap.productId, variation_id: this.e.variationId, document: this.e.store.doc, ...pictures, status });
       this.designUuid = saved.id;
       this.designHash = saved.hash;
       this.e.store.dirty = false;

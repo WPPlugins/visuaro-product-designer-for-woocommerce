@@ -3,6 +3,9 @@
 .dsgn-saved-card{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
 .dsgn-saved-card__thumb{aspect-ratio:1;background:#f3f4f6;display:flex;align-items:center;justify-content:center}
 .dsgn-saved-card__thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.dsgn-saved-card__sides{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px 0}
+.dsgn-saved-card__sides a{text-align:center;text-decoration:none;color:inherit;line-height:1.3}
+.dsgn-saved-card__sides img{display:block;width:48px;height:48px;object-fit:contain;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:4px;margin:0 auto 2px}
 .dsgn-saved-card__body{padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .dsgn-saved-card__status{color:#6b7280;font-size:12px}
 .dsgn-saved-card__actions{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}

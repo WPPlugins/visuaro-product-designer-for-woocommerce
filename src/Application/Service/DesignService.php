@@ -21,6 +21,7 @@ use Visuaro\ProductDesigner\Security\Validator\DesignDocumentValidator;
 use Visuaro\ProductDesigner\Security\Validator\PixelGuard;
 use Visuaro\ProductDesigner\Support\Json;
 use Visuaro\ProductDesigner\Support\Result;
+use Visuaro\ProductDesigner\Support\SidePictures;
 use Visuaro\ProductDesigner\Support\Str;
 use Visuaro\ProductDesigner\Support\Uuid;
 
@@ -41,7 +42,8 @@ final class DesignService {
 	private AuditLogger $audit;
 	private Settings $settings;
 	private ImageSources $sources;
-	public function __construct( DesignRepository $designs, DesignVersionRepository $versions, DesignDocumentValidator $validator, DesignPolicy $policy, StorageManager $storage, AuditLogger $audit, Settings $settings, ImageSources $sources ) {
+	private ProductConfigService $configs;
+	public function __construct( DesignRepository $designs, DesignVersionRepository $versions, DesignDocumentValidator $validator, DesignPolicy $policy, StorageManager $storage, AuditLogger $audit, Settings $settings, ImageSources $sources, ProductConfigService $configs ) {
 		$this->designs   = $designs;
 		$this->versions  = $versions;
 		$this->validator = $validator;
@@ -50,15 +52,17 @@ final class DesignService {
 		$this->audit     = $audit;
 		$this->settings  = $settings;
 		$this->sources   = $sources;
+		$this->configs   = $configs;
 	}
 
 	/**
 	 * @param array<string, mixed> $document  Raw document from the client.
 	 * @param string|null          $uuid      Existing design to update, null to create.
 	 * @param string|null          $thumbnail Data URL (PNG or JPEG) rendered by the editor.
+	 * @param array<string, mixed> $sides     Pictures of the other sides, see sidePicturesUpdate().
 	 * @return Result<array<string, mixed>>
 	 */
-	public function save( array $document, int $product_id, int $variation_id, ?string $uuid, ?string $thumbnail, string $name = '', string $status = 'draft' ): Result {
+	public function save( array $document, int $product_id, int $variation_id, ?string $uuid, ?string $thumbnail, string $name = '', string $status = 'draft', array $sides = array() ): Result {
 		$validated = $this->validator->validate( $document );
 		if ( $validated->isFail() ) {
 			return $validated;
@@ -146,10 +150,7 @@ final class DesignService {
 		if ( '' !== $name ) {
 			$update['name'] = Str::limit( sanitize_text_field( $name ), 190 );
 		}
-		$thumbnail_key = $this->storeThumbnail( $thumbnail, $existing['thumbnail_path'] ?? null );
-		if ( null !== $thumbnail_key ) {
-			$update['thumbnail_path'] = $thumbnail_key;
-		}
+		$update = array_merge( $update, $this->sidePicturesUpdate( $thumbnail, $sides, new DesignDocument( $clean ), $product_id, $variation_id, $existing ?? array() ) );
 		$this->designs->update( $id, $update );
 		$this->versions->pruneOlderThan( $id, max( 3, $this->settings->int( 'versions_to_keep' ) ) );
 		$row = $this->designs->find( $id ) ?? array();
@@ -293,6 +294,79 @@ final class DesignService {
 	}
 
 	/**
+	 * The pictures of a design, one for each side that is used. Designs saved
+	 * before version 1.6.2 only have the picture of the first side.
+	 *
+	 * @param array<string, mixed> $row Design row.
+	 * @return list<array{view: string, name: string, url: string, w: int, h: int}>
+	 */
+	public function sides( array $row ): array {
+		$driver = $this->storage->driver();
+		$out    = array();
+		foreach ( SidePictures::stored( $row ) as $side ) {
+			$out[] = array(
+				'view' => $side['view'],
+				'name' => $side['name'],
+				'url'  => (string) $driver->publicUrl( $side['path'] ),
+				'w'    => $side['w'],
+				'h'    => $side['h'],
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Stores the pictures sent with a save, removes the ones they replace and
+	 * returns the design columns to update. Without a usable first picture the
+	 * stored ones stay.
+	 *
+	 * @param string|null          $thumbnail Data URL of the first side.
+	 * @param array<string, mixed> $sides     thumbnail_view: id of the first side. previews: list of view and image (data URL).
+	 * @param array<string, mixed> $previous  Design row before the save.
+	 * @return array<string, string|null>
+	 */
+	public function sidePicturesUpdate( ?string $thumbnail, array $sides, DesignDocument $document, int $product_id, int $variation_id, array $previous ): array {
+		$first = $this->storePicture( $thumbnail );
+		if ( null === $first ) {
+			return array();
+		}
+		$names = array();
+		foreach ( $this->configs->printAreasByView( $product_id, $variation_id ) as $view_id => $area ) {
+			$names[ (string) $view_id ] = Str::limit( sanitize_text_field( $area->name ), 60 );
+		}
+		$left  = array_fill_keys( $document->usedViewIds(), true );
+		$view  = is_string( $sides['thumbnail_view'] ?? null ) && isset( $left[ $sides['thumbnail_view'] ] ) ? $sides['thumbnail_view'] : '';
+		$entry = static fn( string $id, array $picture ): array => array_merge(
+			array(
+				'view' => $id,
+				'name' => $names[ $id ] ?? '',
+			),
+			$picture
+		);
+		$list  = array( $entry( $view, $first ) );
+		unset( $left[ $view ] );
+		foreach ( array_slice( is_array( $sides['previews'] ?? null ) ? $sides['previews'] : array(), 0, SidePictures::MAX ) as $sent ) {
+			$id = is_array( $sent ) && is_string( $sent['view'] ?? null ) ? $sent['view'] : '';
+			// Only sides that are used, each of them once.
+			if ( '' === $id || ! isset( $left[ $id ] ) || ! is_string( $sent['image'] ?? null ) ) {
+				continue;
+			}
+			unset( $left[ $id ] );
+			$picture = $this->storePicture( $sent['image'] );
+			if ( null !== $picture ) {
+				$list[] = $entry( $id, $picture );
+			}
+		}
+		foreach ( SidePictures::paths( $previous ) as $old ) {
+			$this->storage->driver()->delete( $old );
+		}
+		return array(
+			'thumbnail_path' => $first['path'],
+			'previews'       => Json::encode( $list ),
+		);
+	}
+
+	/**
 	 * @param array<string, mixed>      $row      Design row.
 	 * @param array<string, mixed>|null $document Document.
 	 * @return array<string, mixed>
@@ -307,6 +381,7 @@ final class DesignService {
 			'hash'         => (string) $row['content_hash'],
 			'version_id'   => (int) $row['current_version_id'],
 			'thumbnail'    => $this->thumbnailUrl( $row ),
+			'sides'        => $this->sides( $row ),
 			'updated_at'   => (string) $row['updated_at'],
 			'document'     => $document,
 		);
@@ -316,6 +391,22 @@ final class DesignService {
 	 * Stores a PNG thumbnail from a data URL, replacing the previous one. Returns the storage key or null.
 	 */
 	public function storeThumbnail( ?string $data_url, ?string $previous ): ?string {
+		$picture = $this->storePicture( $data_url );
+		if ( null === $picture ) {
+			return null;
+		}
+		if ( null !== $previous && '' !== $previous ) {
+			$this->storage->driver()->delete( $previous );
+		}
+		return $picture['path'];
+	}
+
+	/**
+	 * Draws the picture in a data URL again as PNG, so nothing else in the file is kept, and stores it.
+	 *
+	 * @return array{path: string, w: int, h: int}|null
+	 */
+	private function storePicture( ?string $data_url ): ?array {
 		if ( null === $data_url || ! preg_match( '#^data:image/(png|jpeg);base64,([A-Za-z0-9+/=]+)$#', $data_url, $m ) || strlen( $data_url ) > 1_500_000 ) {
 			return null;
 		}
@@ -328,6 +419,10 @@ final class DesignService {
 		if ( false === $image ) {
 			return null;
 		}
+		$size = array(
+			'w' => imagesx( $image ),
+			'h' => imagesy( $image ),
+		);
 		imagesavealpha( $image, true );
 		ob_start();
 		imagepng( $image, null, 6 );
@@ -338,9 +433,6 @@ final class DesignService {
 		if ( ! $driver->put( $key, $png ) ) {
 			return null;
 		}
-		if ( null !== $previous && '' !== $previous ) {
-			$driver->delete( $previous );
-		}
-		return $key;
+		return array_merge( array( 'path' => $key ), $size );
 	}
 }

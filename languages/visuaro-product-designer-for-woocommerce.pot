@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.6.1\n"
+"Project-Id-Version: Visuaro - Product Designer for WooCommerce 1.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visuaro-product-designer-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T17:51:24+00:00\n"
+"POT-Creation-Date: 2026-12-22T18:40:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visuaro-product-designer-for-woocommerce\n"
@@ -663,7 +663,7 @@ msgid "Font uploaded."
 msgstr ""
 
 #: src/Admin/Screens/ProductionQueueScreen.php:27
-#: templates/admin/order-item-panel.php:40
+#: templates/admin/order-item-panel.php:38
 msgid "Production queue"
 msgstr ""
 
@@ -1774,7 +1774,7 @@ msgstr ""
 #: src/Frontend/I18n.php:57
 #: src/Frontend/StudioStrings.php:93
 #: templates/admin/templates.php:95
-#: templates/myaccount/saved-designs.php:37
+#: templates/myaccount/saved-designs.php:44
 msgid "Duplicate"
 msgstr ""
 
@@ -1918,33 +1918,33 @@ msgstr ""
 msgid "Nature"
 msgstr ""
 
-#: src/Application/Service/DesignService.php:75
-#: src/Application/Service/DesignService.php:199
-#: src/Application/Service/DesignService.php:270
+#: src/Application/Service/DesignService.php:79
+#: src/Application/Service/DesignService.php:200
+#: src/Application/Service/DesignService.php:271
 msgid "Design not found."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:85
+#: src/Application/Service/DesignService.php:89
 msgid "Please log in to save your design."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:107
+#: src/Application/Service/DesignService.php:111
 msgid "The design could not be saved."
 msgstr ""
 
-#: src/Application/Service/DesignService.php:203
+#: src/Application/Service/DesignService.php:204
 msgid "Design version not found."
 msgstr ""
 
 #. translators: %s: design name
 #. translators: %s: template name
-#: src/Application/Service/DesignService.php:261
+#: src/Application/Service/DesignService.php:262
 #: src/Application/Service/TemplateMediaService.php:319
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: src/Application/Service/DesignService.php:273
+#: src/Application/Service/DesignService.php:274
 msgid "Ordered designs cannot be deleted."
 msgstr ""
 
@@ -2371,7 +2371,7 @@ msgstr ""
 #: src/Frontend/StudioStrings.php:91
 #: templates/admin/clipart.php:114
 #: templates/admin/templates.php:96
-#: templates/myaccount/saved-designs.php:39
+#: templates/myaccount/saved-designs.php:46
 msgid "Delete"
 msgstr ""
 
@@ -3256,7 +3256,7 @@ msgid "History"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:117
-#: templates/myaccount/saved-designs.php:32
+#: templates/myaccount/saved-designs.php:39
 msgid "Open"
 msgstr ""
 
@@ -3736,7 +3736,7 @@ msgid "Tools"
 msgstr ""
 
 #: src/Frontend/StudioStrings.php:256
-#: templates/myaccount/saved-designs.php:26
+#: templates/myaccount/saved-designs.php:33
 msgid "Untitled design"
 msgstr ""
 
@@ -3854,7 +3854,7 @@ msgstr ""
 #: src/Integrations/WooCommerce/Cart/CartIntegration.php:99
 #: src/Integrations/WooCommerce/Cart/CartIntegration.php:100
 #: src/Integrations/WooCommerce/Cart/CartIntegration.php:519
-#: src/Integrations/WooCommerce/Order/OrderIntegration.php:274
+#: src/Support/SidePictures.php:84
 #: templates/editor/mount.php:32
 msgid "Your design"
 msgstr ""
@@ -4049,12 +4049,12 @@ msgid "Product not found."
 msgstr ""
 
 #: src/Rest/Controllers/ConfigController.php:48
-#: src/Rest/Controllers/DesignController.php:168
+#: src/Rest/Controllers/DesignController.php:177
 #: src/Rest/Controllers/QuoteController.php:125
 msgid "This product cannot be customized."
 msgstr ""
 
-#: src/Rest/Controllers/DesignController.php:161
+#: src/Rest/Controllers/DesignController.php:170
 #: src/Rest/Controllers/QuoteController.php:120
 msgid "The design document is missing."
 msgstr ""
@@ -4435,15 +4435,15 @@ msgstr ""
 msgid "Remove this font?"
 msgstr ""
 
-#: templates/admin/order-item-panel.php:20
+#: templates/admin/order-item-panel.php:18
 msgid "Visuaro"
 msgstr ""
 
-#: templates/admin/order-item-panel.php:27
+#: templates/admin/order-item-panel.php:25
 msgid "Print files are generated when the order reaches a paid status. Use Regenerate to create them now."
 msgstr ""
 
-#: templates/admin/order-item-panel.php:39
+#: templates/admin/order-item-panel.php:37
 msgid "Regenerate print files"
 msgstr ""
 
@@ -4545,21 +4545,21 @@ msgstr ""
 msgid "Nothing in the queue."
 msgstr ""
 
-#: templates/admin/production-queue.php:90
+#: templates/admin/production-queue.php:88
 msgid "Not generated yet."
 msgstr ""
 
 #. translators: %d: stitch count
-#: templates/admin/production-queue.php:92
+#: templates/admin/production-queue.php:90
 #, php-format
 msgid "%d stitches"
 msgstr ""
 
-#: templates/admin/production-queue.php:103
+#: templates/admin/production-queue.php:101
 msgid "Generate"
 msgstr ""
 
-#: templates/admin/production-queue.php:103
+#: templates/admin/production-queue.php:101
 msgid "Regenerate"
 msgstr ""
 

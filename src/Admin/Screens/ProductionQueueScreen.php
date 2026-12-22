@@ -166,6 +166,7 @@ final class ProductionQueueScreen extends AbstractScreen {
 		$designs = $this->container->get( DesignRepository::class );
 		/** @var PrintFileService $files */
 		$files     = $this->container->get( PrintFileService::class );
+		$service   = $this->container->get( \Visuaro\ProductDesigner\Application\Service\DesignService::class );
 		$status    = isset( $_GET['status'] ) ? sanitize_key( (string) wp_unslash( $_GET['status'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page      = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$paginator = Paginator::fromRequest( $page, 25, $repo->countQueue( $status ) );
@@ -177,7 +178,7 @@ final class ProductionQueueScreen extends AbstractScreen {
 				'row'    => $row,
 				'design' => $design,
 				'order'  => $order,
-				'thumb'  => null !== $design && ! empty( $design['thumbnail_path'] ) ? \Visuaro\ProductDesigner\Infrastructure\Storage\LocalDriver::baseUrl() . '/' . $design['thumbnail_path'] : null,
+				'sides'  => null !== $design ? $service->sides( $design ) : array(),
 				'files'  => array_map( static fn( array $f ): array => array_merge( $f, array( 'url' => $files->downloadUrl( $f ) ) ), $files->files( $row ) ),
 			);
 		}

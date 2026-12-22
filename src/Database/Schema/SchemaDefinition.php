@@ -66,6 +66,7 @@ final class SchemaDefinition {
   content_hash char(64) NOT NULL DEFAULT '',
   current_version_id bigint(20) unsigned NULL DEFAULT NULL,
   thumbnail_path varchar(255) NULL DEFAULT NULL,
+  previews text NULL,
   {$dates}
   PRIMARY KEY  (id),
   UNIQUE KEY uuid (uuid),

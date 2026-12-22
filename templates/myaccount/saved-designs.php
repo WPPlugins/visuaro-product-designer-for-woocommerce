@@ -22,6 +22,13 @@ defined( 'ABSPATH' ) || exit;
 							<img src="<?php echo esc_url( (string) $design['thumbnail'] ); ?>" alt="" loading="lazy" />
 						<?php endif; ?>
 					</div>
+					<?php if ( count( $design['sides'] ) > 1 ) : ?>
+						<div class="dsgn-saved-card__sides">
+							<?php foreach ( $design['sides'] as $side ) : ?>
+								<a href="<?php echo esc_url( (string) $side['url'] ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( (string) $side['url'] ); ?>" alt="" loading="lazy" /><small><?php echo esc_html( (string) $side['name'] ); ?></small></a>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
 					<div class="dsgn-saved-card__body">
 						<strong><?php echo esc_html( '' !== $design['name'] ? (string) $design['name'] : __( 'Untitled design', 'visuaro-product-designer-for-woocommerce' ) ); ?></strong>
 						<span><?php echo $product ? esc_html( $product->get_name() ) : ''; ?></span>

@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.6.2 - 2026-12-23 =
+* Fix: Orders, the production queue, My Account and order emails show a picture of every designed side, not only the first one. Orders placed before this update keep their one picture.
+
 = 1.6.1 - 2026-12-22 =
 * Fix: Design charges are no longer added more than once, or lost, when another plugin also changes the cart price, such as a discount, wholesale, pre-order or add-on plugin.
 * Fix: The designer shows prices in the currency chosen with Divisero.
@@ -299,6 +302,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+Orders, My Account and order emails now show every designed side. Recommended for every store that sells products printed on more than one side.
 
 = 1.6.1 =
 Fixes design charges in the cart next to discount, wholesale and other pricing plugins. Recommended for every store that uses one.

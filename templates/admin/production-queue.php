@@ -40,7 +40,7 @@ $statuses = \Visuaro\ProductDesigner\Admin\Screens\ProductionQueueScreen::status
 </div>
 <?php endif; ?>
 <table class="widefat striped dsgn-table" style="clear:both">
-	<thead><tr><th style="width:24px"><input type="checkbox" data-dsgn-select-all aria-label="<?php esc_attr_e( 'Select all', 'visuaro-product-designer-for-woocommerce' ); ?>"></th><th style="width:72px"></th><th><?php esc_html_e( 'Order', 'visuaro-product-designer-for-woocommerce' ); ?></th><th><?php esc_html_e( 'Customer', 'visuaro-product-designer-for-woocommerce' ); ?></th><th><?php esc_html_e( 'Status', 'visuaro-product-designer-for-woocommerce' ); ?></th><th><?php esc_html_e( 'Print files', 'visuaro-product-designer-for-woocommerce' ); ?></th><th></th></tr></thead>
+	<thead><tr><th style="width:24px"><input type="checkbox" data-dsgn-select-all aria-label="<?php esc_attr_e( 'Select all', 'visuaro-product-designer-for-woocommerce' ); ?>"></th><th style="width:136px"></th><th><?php esc_html_e( 'Order', 'visuaro-product-designer-for-woocommerce' ); ?></th><th><?php esc_html_e( 'Customer', 'visuaro-product-designer-for-woocommerce' ); ?></th><th><?php esc_html_e( 'Status', 'visuaro-product-designer-for-woocommerce' ); ?></th><th><?php esc_html_e( 'Print files', 'visuaro-product-designer-for-woocommerce' ); ?></th><th></th></tr></thead>
 	<tbody>
 	<?php
 	if ( array() === $rows ) :
@@ -54,10 +54,8 @@ $statuses = \Visuaro\ProductDesigner\Admin\Screens\ProductionQueueScreen::status
 		<tr data-dsgn-order-design="<?php echo esc_attr( (string) $row['id'] ); ?>">
 			<td><input type="checkbox" class="dsgn-select-row" value="<?php echo esc_attr( (string) $row['id'] ); ?>" aria-label="<?php esc_attr_e( 'Select', 'visuaro-product-designer-for-woocommerce' ); ?>"></td>
 			<td>
-			<?php
-			if ( $entry['thumb'] ) :
-				?>
-				<a href="<?php echo esc_url( (string) $entry['thumb'] ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( (string) $entry['thumb'] ); ?>" alt="" width="56" height="56" style="object-fit:contain;background:#fff;border:1px solid #e5e7eb;border-radius:6px"></a><?php endif; ?></td>
+				<?php echo \Visuaro\ProductDesigner\Support\SidePictures::html( $entry['sides'], 56 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SidePictures::html() escapes every value. ?>
+			</td>
 			<td>
 			<?php
 			if ( $order ) :

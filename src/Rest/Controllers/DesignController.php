@@ -41,6 +41,15 @@ final class DesignController extends AbstractController {
 				'type'     => 'string',
 				'required' => false,
 			),
+			'thumbnail_view' => array(
+				'type'     => 'string',
+				'required' => false,
+			),
+			'previews'     => array(
+				'type'     => 'array',
+				'required' => false,
+				'items'    => array( 'type' => 'object' ),
+			),
 			'name'         => array(
 				'type'              => 'string',
 				'required'          => false,
@@ -169,13 +178,26 @@ final class DesignController extends AbstractController {
 		}
 		/** @var DesignService $service */
 		$service = $this->container->get( DesignService::class );
-		$result  = $service->save( $document, $product_id, $variation_id, isset( $request['uuid'] ) ? (string) $request['uuid'] : null, is_string( $request['thumbnail'] ) ? $request['thumbnail'] : null, (string) ( $request['name'] ?? '' ), (string) ( $request['status'] ?? 'draft' ) );
+		$result  = $service->save( $document, $product_id, $variation_id, isset( $request['uuid'] ) ? (string) $request['uuid'] : null, is_string( $request['thumbnail'] ) ? $request['thumbnail'] : null, (string) ( $request['name'] ?? '' ), (string) ( $request['status'] ?? 'draft' ), self::sidesParam( $request ) );
 		if ( $result->isOk() ) {
 			/** @var AnalyticsService $analytics */
 			$analytics = $this->container->get( AnalyticsService::class );
 			$analytics->record( 'design_saved', $product_id );
 		}
 		return $this->fromResult( $result, isset( $request['uuid'] ) ? 200 : 201 );
+	}
+
+	/**
+	 * The pictures of the other sides, sent next to the thumbnail. The design
+	 * service checks them.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function sidesParam( WP_REST_Request $request ): array {
+		return array(
+			'thumbnail_view' => $request->get_param( 'thumbnail_view' ),
+			'previews'       => $request->get_param( 'previews' ),
+		);
 	}
 
 	public function delete( WP_REST_Request $request ): WP_REST_Response {

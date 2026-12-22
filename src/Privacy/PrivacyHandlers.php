@@ -181,8 +181,8 @@ final class PrivacyHandlers {
 		$designs = $this->erasableDesigns( $user_id );
 		foreach ( $designs as $row ) {
 			$id = (int) $row['id'];
-			if ( ! empty( $row['thumbnail_path'] ) ) {
-				$this->storage->driver()->delete( (string) $row['thumbnail_path'] );
+			foreach ( \Visuaro\ProductDesigner\Support\SidePictures::paths( $row ) as $picture ) {
+				$this->storage->driver()->delete( $picture );
 			}
 			/**
 			 * Fires before a design is erased for a personal data erasure request,

@@ -4,7 +4,7 @@
  *
  * @var array<string, mixed>       $order_design
  * @var array<string, mixed>|null  $design
- * @var string|null                $thumb
+ * @var list<array{view: string, name: string, url: string, w: int, h: int}> $sides
  * @var list<array<string, mixed>> $links
  * @package Visuaro\ProductDesigner
  */
@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template variables are local to the method that includes this file.
 ?>
 <div class="dsgn-order-item" data-dsgn-order-design="<?php echo esc_attr( (string) $order_design['id'] ); ?>" style="display:flex;gap:14px;align-items:flex-start;margin:8px 0;padding:10px;border:1px solid #e5e7eb;border-radius:8px;background:#fafafa">
-	<?php if ( $thumb ) : ?>
-		<a href="<?php echo esc_url( $thumb ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( $thumb ); ?>" alt="" width="96" height="96" style="object-fit:contain;background:#fff;border:1px solid #e5e7eb;border-radius:6px" /></a>
-	<?php endif; ?>
+	<?php echo \Visuaro\ProductDesigner\Support\SidePictures::html( $sides, 96 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SidePictures::html() escapes every value. ?>
 	<div style="flex:1;min-width:0">
 		<p style="margin:0 0 6px"><strong><?php esc_html_e( 'Visuaro', 'visuaro-product-designer-for-woocommerce' ); ?></strong>
 			<span class="dsgn-status dsgn-status--<?php echo esc_attr( (string) $order_design['production_status'] ); ?>" style="margin-left:8px;padding:2px 8px;border-radius:999px;background:#e5e7eb;font-size:11px"><?php echo esc_html( ucfirst( str_replace( '_', ' ', (string) $order_design['production_status'] ) ) ); ?></span>

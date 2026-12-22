@@ -236,7 +236,7 @@ final class OrderIntegration {
 		}
 		$design = $this->designs->find( (int) $row['design_id'] );
 		$files  = $this->print_files->files( $row );
-		$thumb  = null !== $design && ! empty( $design['thumbnail_path'] ) ? \Visuaro\ProductDesigner\visuaro()->container()->get( \Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager::class )->driver()->publicUrl( (string) $design['thumbnail_path'] ) : null;
+		$sides  = null !== $design ? $this->designService()->sides( $design ) : array();
 		$links  = array();
 		foreach ( $files as $file ) {
 			$links[] = array(
@@ -252,8 +252,12 @@ final class OrderIntegration {
 		}
 	}
 
+	private function designService(): \Visuaro\ProductDesigner\Application\Service\DesignService {
+		return \Visuaro\ProductDesigner\visuaro()->container()->get( \Visuaro\ProductDesigner\Application\Service\DesignService::class );
+	}
+
 	/**
-	 * Show the design thumbnail under an order item in customer order views and emails.
+	 * Show a picture of every designed side under an order item in customer order views and emails.
 	 *
 	 * WooCommerce's admin email preview fires this hook with unsaved items whose
 	 * ids are strings such as 'new:line_items0', so parameters are untyped and
@@ -269,9 +273,8 @@ final class OrderIntegration {
 			return;
 		}
 		$design = $this->designs->find( (int) $row['design_id'] );
-		$url    = null !== $design && ! empty( $design['thumbnail_path'] ) ? (string) \Visuaro\ProductDesigner\visuaro()->container()->get( \Visuaro\ProductDesigner\Infrastructure\Storage\StorageManager::class )->driver()->publicUrl( (string) $design['thumbnail_path'] ) : '';
-		if ( '' !== $url ) {
-			printf( '<p class="dsgn-order-preview"><img src="%s" alt="%s" width="120" height="120" style="object-fit:contain;background:#fff;border:1px solid #eee"/></p>', esc_url( $url ), esc_attr__( 'Your design', 'visuaro-product-designer-for-woocommerce' ) );
+		if ( null !== $design ) {
+			echo \Visuaro\ProductDesigner\Support\SidePictures::html( $this->designService()->sides( $design ), 120 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SidePictures::html() escapes every value.
 		}
 		// Customer order pages only, never emails.
 		$order = $item instanceof WC_Order_Item_Product ? $item->get_order() : null;

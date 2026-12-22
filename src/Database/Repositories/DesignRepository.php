@@ -18,7 +18,7 @@ final class DesignRepository extends AbstractRepository {
 	}
 
 	protected function columns(): array {
-		return array( 'id', 'uuid', 'user_id', 'guest_token', 'product_id', 'variation_id', 'template_id', 'status', 'name', 'content_hash', 'current_version_id', 'thumbnail_path', 'created_at', 'updated_at', 'deleted_at' );
+		return array( 'id', 'uuid', 'user_id', 'guest_token', 'product_id', 'variation_id', 'template_id', 'status', 'name', 'content_hash', 'current_version_id', 'thumbnail_path', 'previews', 'created_at', 'updated_at', 'deleted_at' );
 	}
 
 	/** @return array<string, mixed>|null */
