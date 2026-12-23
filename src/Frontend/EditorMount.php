@@ -116,7 +116,7 @@ final class EditorMount {
 	 */
 	public function renderInline( int $product_id, string $label = '' ): string {
 		$product = wc_get_product( $product_id );
-		if ( ! $product || null === $this->configs->resolve( $product_id ) ) {
+		if ( ! $product || ! ProductConfigService::viewable( $product_id ) || null === $this->configs->resolve( $product_id ) ) {
 			return '';
 		}
 		$handle = $this->assets->enqueue( 'editor' );
@@ -142,7 +142,7 @@ final class EditorMount {
 			return;
 		}
 		$product = wc_get_product( $product_id );
-		if ( ! $product || null === $this->configs->resolve( $product_id ) ) {
+		if ( ! $product || ! ProductConfigService::viewable( $product_id ) || null === $this->configs->resolve( $product_id ) ) {
 			return;
 		}
 		$nonce = ContentSecurityPolicy::newNonce();

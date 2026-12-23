@@ -46,6 +46,23 @@ final class ProductConfigService {
 	}
 
 	/**
+	 * Whether the visitor may see a product: published ones (including ones
+	 * hidden from the shop listing and only reached by a direct link), or
+	 * unpublished ones the visitor may read. A variation has to belong to it.
+	 */
+	public static function viewable( int $product_id, int $variation_id = 0 ): bool {
+		$parent  = (int) wp_get_post_parent_id( $product_id );
+		$post_id = $parent > 0 ? $parent : $product_id;
+		if ( $variation_id > 0 && $variation_id !== $product_id && (int) wp_get_post_parent_id( $variation_id ) !== $post_id ) {
+			return false;
+		}
+		if ( 'publish' === get_post_status( $post_id ) && ! post_password_required( $post_id ) ) {
+			return true;
+		}
+		return current_user_can( 'read_post', $post_id );
+	}
+
+	/**
 	 * Whether a design matches the print areas of a variation. A design saved
 	 * for the same variation always does; otherwise every view it uses must
 	 * have the size of that variation's print area (within 1%).

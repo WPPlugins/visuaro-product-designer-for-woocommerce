@@ -173,7 +173,7 @@ final class DesignController extends AbstractController {
 		$variation_id = (int) ( $request['variation_id'] ?? 0 );
 		/** @var ProductConfigService $configs */
 		$configs = $this->container->get( ProductConfigService::class );
-		if ( ! $configs->isEnabled( $product_id, $variation_id ) ) {
+		if ( ! ProductConfigService::viewable( $product_id, $variation_id ) || ! $configs->isEnabled( $product_id, $variation_id ) ) {
 			return $this->error( 'not_customizable', __( 'This product cannot be customized.', 'visuaro-product-designer-for-woocommerce' ), 404 );
 		}
 		/** @var DesignService $service */

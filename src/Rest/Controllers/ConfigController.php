@@ -38,7 +38,7 @@ final class ConfigController extends AbstractController {
 		$product_id   = (int) $request['product_id'];
 		$variation_id = (int) ( $request['variation_id'] ?? 0 );
 		$product      = wc_get_product( $product_id );
-		if ( ! $product || ! self::viewable( $product ) ) {
+		if ( ! $product || ! ProductConfigService::viewable( $product_id, $variation_id ) ) {
 			return $this->error( 'not_found', __( 'Product not found.', 'visuaro-product-designer-for-woocommerce' ), 404 );
 		}
 		/** @var ProductConfigService $configs */
@@ -88,17 +88,5 @@ final class ConfigController extends AbstractController {
 		);
 		$response->header( 'Cache-Control', 'no-store' );
 		return $response;
-	}
-
-	/**
-	 * Published products (including ones hidden from the shop listing and only
-	 * reached by a direct link), or unpublished ones the visitor may read.
-	 */
-	private static function viewable( \WC_Product $product ): bool {
-		$post_id = $product->get_parent_id() > 0 ? $product->get_parent_id() : $product->get_id();
-		if ( 'publish' === get_post_status( $post_id ) && '' === (string) get_post_field( 'post_password', $post_id ) ) {
-			return true;
-		}
-		return current_user_can( 'read_post', $post_id );
 	}
 }

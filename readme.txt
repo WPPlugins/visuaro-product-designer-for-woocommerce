@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.6.3 - 2026-12-23 =
+* Security: the name and price of a draft, private or password protected product could be read through the designer. Visitors now only reach the designer of products they may see.
+
 = 1.6.2 - 2026-12-23 =
 * Fix: Orders, the production queue, My Account and order emails show a picture of every designed side, not only the first one. Orders placed before this update keep their one picture.
 
@@ -302,6 +305,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.6.3 =
+Names and prices of unpublished products can no longer be read through the designer. Recommended for every store.
 
 = 1.6.2 =
 Orders, My Account and order emails now show every designed side. Recommended for every store that sells products printed on more than one side.
