@@ -142,7 +142,7 @@ final class PrintFileService {
 		$product_id   = (int) $document->toArray()['productId'];
 		$variation_id = (int) $document->toArray()['variationId'];
 		$config       = $this->configs->resolve( $product_id, $variation_id );
-		$areas        = $this->configs->printAreasByView( $product_id, $variation_id );
+		$areas        = $this->configs->designAreas( $document, $product_id, $variation_id );
 		$method       = PrintMethod::tryFrom( (string) ( $config['print_method'] ?? 'dtg' ) ) ?? PrintMethod::Dtg();
 		$profile      = $this->configs->profile( $method );
 		$formats      = $this->formatsFor( $profile, $product_id );

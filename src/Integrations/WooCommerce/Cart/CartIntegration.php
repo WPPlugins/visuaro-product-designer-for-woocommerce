@@ -203,6 +203,11 @@ final class CartIntegration {
 		}
 		// Order again brings its design along: it was checked when it was first ordered.
 		if ( is_array( $cart_item_data ) && ! empty( $cart_item_data['visuaro']['design_id'] ) ) {
+			$ordered = $this->design_service->document( (int) $cart_item_data['visuaro']['design_id'], (int) ( $cart_item_data['visuaro']['version_id'] ?? 0 ) ?: null );
+			if ( null !== $ordered && ! $this->configs->sizeAllowed( $ordered, $product_id, $variation_id ) ) {
+				wc_add_notice( $this->wrongSize(), 'error' );
+				return false;
+			}
 			return $passed;
 		}
 		$uuid   = $this->requestField( self::FIELD_UUID );
@@ -228,7 +233,7 @@ final class CartIntegration {
 	 *
 	 * @param array<string, mixed>|null $design Design row.
 	 */
-	private function problem( ?array $design, string $hash, int $product_id, int $variation_id ): ?string {
+	public function problem( ?array $design, string $hash, int $product_id, int $variation_id ): ?string {
 		if ( null === $design || ! $this->policy->canView( $design ) || (int) $design['product_id'] !== $product_id ) {
 			return __( 'The design could not be found. Please open the designer and try again.', 'visuaro-product-designer-for-woocommerce' );
 		}
@@ -245,7 +250,7 @@ final class CartIntegration {
 		}
 		// A design made for another variation with another print size would print at the wrong size.
 		if ( ! $this->configs->fits( $document, $product_id, $variation_id ) ) {
-			return __( 'This design was made for a different size. Open the designer again so it fits the size you chose.', 'visuaro-product-designer-for-woocommerce' );
+			return $this->wrongSize();
 		}
 		// The product's own restrictions apply even when the print check does not block the cart.
 		$config = $this->configs->resolve( $product_id, $variation_id );
@@ -437,7 +442,8 @@ final class CartIntegration {
 				continue;
 			}
 			$document = $this->design_service->cartDocument( (int) $item['visuaro']['design_id'], (int) $item['visuaro']['version_id'], (string) ( $item['visuaro']['hash'] ?? '' ) );
-			if ( null === $document ) {
+			// A size the store stopped offering while the item was in the cart has no price any more.
+			if ( null === $document || ! $this->configs->sizeAllowed( $document, (int) $item['product_id'], (int) ( $item['variation_id'] ?? 0 ) ) ) {
 				// Never sell a designed item at the plain product price: the design it was added with is gone.
 				$cart->remove_cart_item( $key );
 				if ( function_exists( 'wc_add_notice' ) && ! wc_has_notice( $this->missingNotice(), 'notice' ) ) {
@@ -479,6 +485,10 @@ final class CartIntegration {
 			$cart->cart_contents[ $key ]['visuaro']['breakdown'] = $breakdown->toArray();
 			$cart->cart_contents[ $key ]['visuaro']['views']     = $document->usedViewIds();
 		}
+	}
+
+	private function wrongSize(): string {
+		return __( 'This design was made for a different size. Open the designer again so it fits the size you chose.', 'visuaro-product-designer-for-woocommerce' );
 	}
 
 	private function missingNotice(): string {

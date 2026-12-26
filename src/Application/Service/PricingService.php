@@ -74,8 +74,9 @@ final class PricingService {
 		 * @param PriceBreakdown $breakdown Breakdown.
 		 * @param DesignMetrics  $metrics   Metrics.
 		 * @param PricingContext $context   Context.
+		 * @param DesignDocument $document  Design (since 1.7.0).
 		 */
-		$filtered = apply_filters( 'visuaro/pricing/breakdown', $breakdown, $metrics, $context );
+		$filtered = apply_filters( 'visuaro/pricing/breakdown', $breakdown, $metrics, $context, $document );
 		return $filtered instanceof PriceBreakdown ? $filtered : $breakdown;
 	}
 

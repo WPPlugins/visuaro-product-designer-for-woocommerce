@@ -163,7 +163,7 @@ final class VisuaroCommand {
 			WP_CLI::error( 'Design version missing.' );
 		}
 		$configs = $this->container->get( ProductConfigService::class );
-		$areas   = $configs->printAreasByView( (int) $row['product_id'], (int) $row['variation_id'] );
+		$areas   = $configs->designAreas( $document, (int) $row['product_id'], (int) $row['variation_id'] );
 		$view    = (string) ( $assoc_args['view'] ?? ( $document->usedViewIds()[0] ?? 'front' ) );
 		if ( ! isset( $areas[ $view ] ) ) {
 			WP_CLI::error( 'No print area for view ' . $view );

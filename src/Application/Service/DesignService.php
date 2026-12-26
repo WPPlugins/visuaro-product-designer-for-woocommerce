@@ -331,7 +331,7 @@ final class DesignService {
 			return array();
 		}
 		$names = array();
-		foreach ( $this->configs->printAreasByView( $product_id, $variation_id ) as $view_id => $area ) {
+		foreach ( $this->configs->designAreas( $document, $product_id, $variation_id ) as $view_id => $area ) {
 			$names[ (string) $view_id ] = Str::limit( sanitize_text_field( $area->name ), 60 );
 		}
 		$left  = array_fill_keys( $document->usedViewIds(), true );

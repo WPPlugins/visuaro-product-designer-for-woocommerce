@@ -493,6 +493,7 @@ export class Editor implements EditorContext, RouterHost {
     } catch {
       return;
     }
+    for (const x of extensions()) if (x.nextConfig) next = { ...next, config: x.nextConfig(this, next.config) };
     const doc = this.store.doc;
     let resized = false;
     const views = doc.views.map((view) => {

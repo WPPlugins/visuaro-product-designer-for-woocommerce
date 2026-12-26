@@ -189,12 +189,15 @@ function init(): void {
         else void open({ productId: Number(mount.dataset.dsgnProduct) });
       });
     });
+    // The shop page links here with this hash (ShopButton.php). It goes at once, so a reload or the back button does not open the designer again.
+    const asked = window.location.hash === '#customize';
     if (page) {
-      if (mount.dataset.dsgnDesign) window.location.replace(page);
+      if (mount.dataset.dsgnDesign || asked) window.location.replace(page);
       return;
     }
+    if (asked) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
     const mode = mount.dataset.dsgnMode;
-    if (mode === 'inline' || mode === 'fullpage' || mount.dataset.dsgnDesign) {
+    if (mode === 'inline' || mode === 'fullpage' || mount.dataset.dsgnDesign || asked) {
       void open({ productId: Number(mount.dataset.dsgnProduct) });
     }
   });

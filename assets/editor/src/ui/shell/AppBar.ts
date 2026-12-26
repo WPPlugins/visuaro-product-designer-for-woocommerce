@@ -72,11 +72,12 @@ export class AppBar {
       for (const line of price.formatted.lines) lines.appendChild(h('div', null, h('span', null, line.label), h('span', null, line.amount)));
       priceEl.appendChild(lines);
     }
-    this.right.appendChild(priceEl);
+    if (first((x) => x.showPrice?.(e)) !== false) this.right.appendChild(priceEl);
     const saveLabel = { idle: t('save'), dirty: t('unsaved'), saving: t('saving'), saved: t('saved'), error: t('error') }[e.saveState];
     this.right.appendChild(h('button', { type: 'button', class: `dsgn-pill dsgn-save dsgn-save--${e.saveState}`, 'data-tip': `${t('save')} ${formatKeys('Mod+S')}`, onClick: () => void e.save('saved') }, icon('save', 15), h('span', { class: 'dsgn-hide-sm' }, saveLabel)));
     this.right.append(...collect((x) => x.appBarEnd?.(e)));
-    this.right.appendChild(h('button', { type: 'button', class: 'dsgn-btn dsgn-btn--primary dsgn-btn--sm dsgn-cart', onClick: () => void e.addToCart() }, icon('cart', 16), h('span', null, first((x) => x.primaryLabel?.(e)) ?? (e.bootstrap.cartKey ? t('updateCart') : t('addToCart')))));
+    const primary = first((x) => x.primaryLabel?.(e)) ?? (e.bootstrap.cartKey ? t('updateCart') : t('addToCart'));
+    this.right.appendChild(h('button', { type: 'button', class: 'dsgn-btn dsgn-btn--primary dsgn-btn--sm dsgn-cart', 'aria-label': primary, onClick: () => void e.addToCart() }, icon(first((x) => x.primaryIcon?.(e)) ?? 'cart', 16), h('span', null, primary)));
     if (e.canClose()) this.right.appendChild(h('button', { type: 'button', class: 'dsgn-iconbtn', 'aria-label': t('close'), 'data-tip': t('close'), onClick: () => e.close() }, icon('close', 18)));
   }
 }

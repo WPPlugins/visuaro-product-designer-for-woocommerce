@@ -1,4 +1,4 @@
-import type { SavedDesign } from '../types/config';
+import type { ProductConfigDto, SavedDesign } from '../types/config';
 import type { Layer } from '../types/document';
 import type { Editor } from './Editor';
 import type { EditorCommand, MenuGroup } from './commands/CommandRegistry';
@@ -52,6 +52,8 @@ export interface EditorExtension {
   loadDesign?(e: Editor): Promise<SavedDesign> | null;
   /** Runs after the config and document load, before the shell is built. */
   setup?(e: Editor): void | Promise<void>;
+  /** Adjusts the product configuration loaded after the shopper chose another variation, before the design is fitted to it. */
+  nextConfig?(e: Editor, config: ProductConfigDto): ProductConfigDto;
   /** Commands registered with the command registry. */
   commands?(e: Editor): EditorCommand[];
   menuItems?: ExtensionMenuItems[];
@@ -68,6 +70,10 @@ export interface EditorExtension {
   appBarStart?(e: Editor): HTMLElement[];
   /** Elements added to the app bar before the primary button. */
   appBarEnd?(e: Editor): HTMLElement[];
+  /** Return false to hide the price in the app bar. */
+  showPrice?(e: Editor): boolean;
+  /** Icon for the primary button. Return null to keep the cart. */
+  primaryIcon?(e: Editor): string | null;
   /** Label for the primary (add to cart) button. Return null to keep the default. */
   primaryLabel?(e: Editor): string | null;
   /** Replaces add to cart. Return null to keep the default. */

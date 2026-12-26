@@ -3,7 +3,7 @@
  * Plugin Name:       Visuaro - Product Designer for WooCommerce
  * Plugin URI:        https://propluginslab.io/shop/plugins/free-plugins/visuaro-product-designer-for-woocommerce-free/
  * Description:       Let customers design t-shirts, mugs, posters, stickers and any custom product in the browser, then generate print ready vector PDF, SVG and 300 DPI PNG files automatically.
- * Version:           1.6.3
+ * Version:           1.7.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -47,6 +47,16 @@ if ( ! function_exists( 'visuaro_pro_edition_is_active' ) ) {
 }
 
 if ( visuaro_pro_edition_is_active() || defined( 'VISUARO_VERSION' ) ) {
+	// WooCommerce checks every active plugin, also one that is standing by.
+	add_action(
+		'before_woocommerce_init',
+		static function () {
+			if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+			}
+		}
+	);
 	// Shown only on the Plugins screen, where the reader can act on it.
 	add_action(
 		'admin_notices',
@@ -63,7 +73,7 @@ if ( visuaro_pro_edition_is_active() || defined( 'VISUARO_VERSION' ) ) {
 	return;
 }
 
-define( 'VISUARO_VERSION', '1.6.3' );
+define( 'VISUARO_VERSION', '1.7.0' );
 define( 'VISUARO_EDITION', 'free' );
 define( 'VISUARO_FILE', __FILE__ );
 define( 'VISUARO_PATH', plugin_dir_path( __FILE__ ) );

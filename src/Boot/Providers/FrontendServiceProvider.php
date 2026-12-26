@@ -13,9 +13,11 @@ use Visuaro\ProductDesigner\Admin\Settings\Settings;
 use Visuaro\ProductDesigner\Application\Service\ProductConfigService;
 use Visuaro\ProductDesigner\Boot\Container;
 use Visuaro\ProductDesigner\Boot\ServiceProvider;
+use Visuaro\ProductDesigner\Database\Repositories\ProductConfigRepository;
 use Visuaro\ProductDesigner\Frontend\AssetLoader;
 use Visuaro\ProductDesigner\Frontend\Block\DesignerBlock;
 use Visuaro\ProductDesigner\Frontend\EditorMount;
+use Visuaro\ProductDesigner\Frontend\ShopButton;
 use Visuaro\ProductDesigner\Frontend\Shortcode\DesignerShortcode;
 
 defined( 'ABSPATH' ) || exit;
@@ -33,6 +35,7 @@ final class FrontendServiceProvider extends ServiceProvider {
 	public function boot(): void {
 		$c = $this->container;
 		$c->get( EditorMount::class )->register();
+		( new ShopButton( $c->get( ProductConfigService::class ), $c->get( ProductConfigRepository::class ), $c->get( Settings::class ), $c->get( EditorMount::class ) ) )->register();
 		$c->get( DesignerShortcode::class )->register();
 		$c->get( DesignerBlock::class )->register();
 	}

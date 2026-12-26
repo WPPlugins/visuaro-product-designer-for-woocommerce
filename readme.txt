@@ -4,7 +4,7 @@ Tags: product designer, customizer, personalization, print on demand, t-shirt de
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,7 @@ Everything is explained inside the plugin: every setting has a short description
 
 * Templates from your own product photos with front, back and any other views, and print areas in real millimetres with bleed, safe zone and any shape (rectangle, ellipse, curved band, free form).
 * Ready to use product photos of a T-shirt, hoodie, mug, tote bag and baseball cap, which customers can recolour.
+* Sample products: one click adds five private products with the designer switched on, to try everything before you set up your own.
 * A bundled mockup library covering apparel, headwear, drinkware, home, print, stickers, packaging, tech, bags, signage, gifts, pets, sport and engraving.
 * Vector PDF print files with live text and embedded TrueType fonts, plus SVG and transparent PNG at the target DPI.
 * Print method profiles (DTG, DTF, sublimation, screen print, vinyl, embroidery, UV, laser, CNC, offset, wide format, digital) that drive the print check.
@@ -198,6 +199,13 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 
 == Changelog ==
 
+= 1.7.0 - 2026-12-26 =
+* New: Sample products. "Create sample products" on the Visuaro dashboard adds five private products (T-shirt, hoodie, mug, tote bag and cap) with a photo, a price and the designer switched on. Remove them again with one click.
+* Improved: On the shop page, in related products and in product blocks, products with the designer show your Customize button and open the designer, instead of adding the product to the cart without a design. Products with options lead to the product page first. Prefer the old button? Settings, General, Shop page button.
+* Improved: Smoother product edges and cleaner shading on the mug and other product photos.
+* Improved: Buttons in the designer's top bar have names for screen readers on small screens.
+* Fix: WooCommerce no longer lists the free edition as incompatible while it stands by next to Pro.
+
 = 1.6.3 - 2026-12-23 =
 * Security: the name and price of a draft, private or password protected product could be read through the designer. Visitors now only reach the designer of products they may see.
 
@@ -305,6 +313,9 @@ Yes. Pages that show a personal design are excluded from WP Rocket, LiteSpeed Ca
 * Tested with WordPress 7.1 and WooCommerce 11.2.1.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+The shop page button of designer products now opens the designer (Settings, General, Shop page button). Also adds sample products and smoother product photos.
 
 = 1.6.3 =
 Names and prices of unpublished products can no longer be read through the designer. Recommended for every store.

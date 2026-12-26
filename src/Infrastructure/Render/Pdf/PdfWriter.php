@@ -48,6 +48,9 @@ defined( 'ABSPATH' ) || exit;
  *  - finish:  callable( PdfObjectWriter $pdf, array $catalog, array $info ): array,
  *             returns the catalog and info dictionaries (for example to add an
  *             output intent);
+ *  - resources: callable( PdfObjectWriter $pdf ): array<string, array<string, string>>,
+ *             extra page resources by kind (for example a spot colour under
+ *             ColorSpace) for the overlay to use;
  *  - halftone: callable(): ?array{frequency: float, angle: float, spot?: string},
  *             a type 1 halftone screen set for the whole page through the
  *             graphics state (screen print film positives).
@@ -131,15 +134,19 @@ final class PdfWriter {
 		foreach ( $this->gstates as $key => $id ) {
 			$gs_res[ $key ] = $id . ' 0 R';
 		}
-		$resources = $this->pdf->dict(
-			array(
-				'Font'      => $font_res,
-				'XObject'   => $image_res,
-				'ExtGState' => $this->pdf->dict( $gs_res ),
-				'Shading'   => $this->effects->resources(),
-				'ProcSet'   => '[/PDF /Text /ImageC]',
-			)
+		$entries = array(
+			'Font'      => $font_res,
+			'XObject'   => $image_res,
+			'ExtGState' => $this->pdf->dict( $gs_res ),
+			'Shading'   => $this->effects->resources(),
+			'ProcSet'   => '[/PDF /Text /ImageC]',
 		);
+		foreach ( isset( $this->hooks['resources'] ) ? (array) ( $this->hooks['resources'] )( $this->pdf ) : array() as $kind => $named ) {
+			if ( ! isset( $entries[ $kind ] ) && is_array( $named ) ) {
+				$entries[ $kind ] = $this->pdf->dict( $named );
+			}
+		}
+		$resources = $this->pdf->dict( $entries );
 		$pages_id  = $this->pdf->reserve();
 		$media     = sprintf( '[0 0 %s %s]', PdfObjectWriter::number( $width + 2 * $slug ), PdfObjectWriter::number( $height + 2 * $slug ) );
 		$box       = sprintf( '[%s %s %s %s]', PdfObjectWriter::number( $slug ), PdfObjectWriter::number( $slug ), PdfObjectWriter::number( $width + $slug ), PdfObjectWriter::number( $height + $slug ) );

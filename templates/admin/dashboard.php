@@ -7,6 +7,8 @@
  * @var list<array<string, mixed>> $recent_jobs
  * @var int                        $products
  * @var int                        $template_count
+ * @var bool                       $can_samples
+ * @var array<string, int>         $samples
  * @package Visuaro\ProductDesigner
  */
 
@@ -36,6 +38,23 @@ $cards = array(
 			<li><?php echo wp_kses_post( sprintf( /* translators: %s: link */ __( 'Upload TrueType fonts under %s so PDF print files embed live text.', 'visuaro-product-designer-for-woocommerce' ), '<a href="' . esc_url( admin_url( 'admin.php?page=visuaro-fonts' ) ) . '">' . esc_html__( 'Fonts', 'visuaro-product-designer-for-woocommerce' ) . '</a>' ) ); ?></li>
 		</ol>
 		<p><?php echo esc_html( sprintf( /* translators: 1: products, 2: templates */ __( '%1$d products have the designer enabled. %2$d mockup templates are installed.', 'visuaro-product-designer-for-woocommerce' ), $products, $template_count ) ); ?></p>
+		<?php if ( $can_samples ) : ?>
+			<h3><?php esc_html_e( 'Sample products', 'visuaro-product-designer-for-woocommerce' ); ?></h3>
+			<form method="post">
+				<?php wp_nonce_field( 'visuaro_samples', '_dsgn_nonce' ); ?>
+				<?php if ( array() === $samples ) : ?>
+					<p><?php esc_html_e( 'See the designer at work in one click: a T-shirt, a hoodie, a mug, a tote bag and a cap, ready to design. They are private, so only store staff can see them.', 'visuaro-product-designer-for-woocommerce' ); ?></p>
+					<button type="submit" class="button button-primary" name="dsgn_action" value="create_samples"><?php esc_html_e( 'Create sample products', 'visuaro-product-designer-for-woocommerce' ); ?></button>
+				<?php else : ?>
+					<ul>
+						<?php foreach ( $samples as $sample_id ) : ?>
+							<li><a href="<?php echo esc_url( (string) get_permalink( $sample_id ) ); ?>"><?php echo esc_html( get_post_field( 'post_title', $sample_id ) ); ?></a> (<a href="<?php echo esc_url( (string) get_edit_post_link( $sample_id, 'raw' ) ); ?>"><?php esc_html_e( 'Edit', 'visuaro-product-designer-for-woocommerce' ); ?></a>)</li>
+						<?php endforeach; ?>
+					</ul>
+					<button type="submit" class="button" name="dsgn_action" value="remove_samples"><?php esc_html_e( 'Remove sample products', 'visuaro-product-designer-for-woocommerce' ); ?></button>
+				<?php endif; ?>
+			</form>
+		<?php endif; ?>
 	</div>
 	<div class="dsgn-panel">
 		<h2><?php esc_html_e( 'Background jobs', 'visuaro-product-designer-for-woocommerce' ); ?></h2>

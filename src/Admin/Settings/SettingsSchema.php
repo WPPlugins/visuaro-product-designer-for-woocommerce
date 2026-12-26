@@ -57,6 +57,17 @@ final class SettingsSchema {
 						),
 					),
 					array(
+						'key'         => 'shop_button',
+						'type'        => 'select',
+						'label'       => __( 'Shop page button', 'visuaro-product-designer-for-woocommerce' ),
+						'description' => __( 'What the button of designer products does on the shop page and in other product lists.', 'visuaro-product-designer-for-woocommerce' ),
+						'help'        => __( 'Open the designer shows your button text and takes shoppers straight to the designer, or to the product page first when the product has options such as a size. Add to cart keeps the usual WooCommerce button, for products that are often bought plain. Products that require a design always open the designer.', 'visuaro-product-designer-for-woocommerce' ),
+						'options'     => array(
+							'customize' => __( 'Open the designer', 'visuaro-product-designer-for-woocommerce' ),
+							'default'   => __( 'Add to cart', 'visuaro-product-designer-for-woocommerce' ),
+						),
+					),
+					array(
 						'key'         => 'editor_mode',
 						'type'        => 'select',
 						'label'       => __( 'Editor mode', 'visuaro-product-designer-for-woocommerce' ),

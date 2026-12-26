@@ -39,6 +39,7 @@ final class Documentation {
 							__( 'Review Visuaro, Settings: output formats, pricing, upload rules and fonts. Every option has a "Learn more" link to this page.', 'visuaro-product-designer-for-woocommerce' ),
 						),
 					),
+					array( 'p' => __( 'To try the designer first, open Visuaro, Dashboard and click "Create sample products". It adds five private products with a photo, a price and the designer switched on. Only store staff can see them. Edit and publish the ones you like, or remove them all with one click; a sample you published stays.', 'visuaro-product-designer-for-woocommerce' ) ),
 					array( 'p' => __( 'Bundled templates (t-shirt, hoodie, mug, tote, poster and more) can be installed from Visuaro, Status and tools, "Install bundled templates", if you want to try the designer before taking your own photos.', 'visuaro-product-designer-for-woocommerce' ) ),
 				),
 			),
@@ -73,7 +74,7 @@ final class Documentation {
 					array( 'p' => __( 'Every WooCommerce product has a Designer tab in its Product data box. These options apply to that product only.', 'visuaro-product-designer-for-woocommerce' ) ),
 					array(
 						'terms' => array(
-							__( 'Enable designer', 'visuaro-product-designer-for-woocommerce' ) => __( 'Shows the Customize button on this product.', 'visuaro-product-designer-for-woocommerce' ),
+							__( 'Enable designer', 'visuaro-product-designer-for-woocommerce' ) => __( 'Shows the Customize button on this product, also on the shop page and in other product lists, where it leads to the designer instead of adding the product without a design. Change that under Settings, General, Shop page button.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Mockup template', 'visuaro-product-designer-for-woocommerce' ) => __( 'The template with the product photos, colours and print areas. Choose "None" to give shoppers a blank print area of the size below.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Print method', 'visuaro-product-designer-for-woocommerce' )    => __( 'How this product is printed. It sets the print check rules and output details; leave it on the default to use Settings, Print output.', 'visuaro-product-designer-for-woocommerce' ),
 							__( 'Button text', 'visuaro-product-designer-for-woocommerce' )     => __( 'Overrides the global button label for this product.', 'visuaro-product-designer-for-woocommerce' ),

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mercenza sets the wholesale price of a cart line after all other plugins,
- * which would drop the design charges. Designed lines take their
+ * which would drop the design and size charges. Designed lines take their
  * wholesale price first instead, and the charges are added to it. Scontero
  * can discount from the regular price, which does not know the charges
  * either, so they are added there. Anticipo works its pre-order price out

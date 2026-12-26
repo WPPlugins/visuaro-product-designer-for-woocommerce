@@ -8,7 +8,7 @@
 .dsgn-editor .dsgn-menubar__item:hover,.dsgn-editor .dsgn-menubar__item[aria-expanded="true"]{background:var(--dsgn-hover)}
 .dsgn-editor .dsgn-appbar__title{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;line-height:1.2;pointer-events:none}
 .dsgn-editor .dsgn-appbar__title strong{font-size:12.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dsgn-editor .dsgn-appbar__title small{font-size:10.5px;color:var(--dsgn-muted);white-space:nowrap}
+.dsgn-editor .dsgn-appbar__title small{font-size:10.5px;color:var(--dsgn-muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .dsgn-editor .dsgn-appbar__right{display:flex;align-items:center;gap:6px;flex:none}
 .dsgn-editor .dsgn-avatars{display:flex;margin-right:2px}
 .dsgn-editor .dsgn-avatar{width:24px;height:24px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--dsgn-surface);margin-left:-6px}

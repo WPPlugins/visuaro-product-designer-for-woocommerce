@@ -91,12 +91,37 @@ final class EditorMount {
 				'cart_key'    => $cart,
 				'mode'        => $mode,
 				// Full page mode: the button opens the dedicated designer page.
-				'page_url'    => 'fullpage' === $mode ? add_query_arg( array_filter( array( 'visuaro_editor' => $product->get_id(), 'visuaro_design' => $design, 'visuaro_cart' => $cart ) ), home_url( '/' ) ) : '',
+				'page_url'    => 'fullpage' === $mode ? $this->pageUrl( $product->get_id(), $design, $cart ) : '',
 			)
 		);
 	}
 
-	private function buttonLabel( string $label, int $product_id ): string {
+	/**
+	 * Address of the full page designer. It keeps the link parameters of the
+	 * product page, so the designer opens what the visitor came for.
+	 */
+	private function pageUrl( int $product_id, string $design, string $cart ): string {
+		$args = array_filter(
+			array(
+				'visuaro_design' => $design,
+				'visuaro_cart'   => $cart,
+			)
+		);
+		/**
+		 * Filter the link parameters carried to the full page designer.
+		 *
+		 * @since 1.7.0
+		 * @param array<string, string> $args       Parameter names and values.
+		 * @param int                   $product_id Product.
+		 */
+		$args = array_filter( (array) apply_filters( 'visuaro/editor/page_args', $args, $product_id ), 'is_scalar' );
+
+		$args['visuaro_editor'] = $product_id;
+		return add_query_arg( array_map( static fn( $value ): string => rawurlencode( (string) $value ), $args ), home_url( '/' ) );
+	}
+
+	/** Label of the button that opens the designer, in the store's language. */
+	public function buttonLabel( string $label, int $product_id ): string {
 		// The stored default is English; a store that never changed it gets the label in its own language.
 		if ( 'Customize' === $label ) {
 			$label = __( 'Customize', 'visuaro-product-designer-for-woocommerce' );

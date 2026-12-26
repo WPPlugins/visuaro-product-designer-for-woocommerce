@@ -27,6 +27,7 @@ final class Settings {
 		$defaults = array(
 			'button_text'                   => 'Customize',
 			'button_position'               => 'before_add_to_cart',
+			'shop_button'                   => 'customize',
 			'editor_mode'                   => 'modal',
 			'theme'                         => 'dark',
 			'measurement_unit'              => 'mm',

@@ -68,10 +68,13 @@ final class ProductConfigService {
 	 * have the size of that variation's print area (within 1%).
 	 */
 	public function fits( DesignDocument $document, int $product_id, int $variation_id ): bool {
+		if ( ! $this->sizeAllowed( $document, $product_id, $variation_id ) ) {
+			return false;
+		}
 		if ( (int) ( $document->toArray()['variationId'] ?? 0 ) === $variation_id ) {
 			return true;
 		}
-		$areas = $this->printAreasByView( $product_id, $variation_id );
+		$areas = $this->designAreas( $document, $product_id, $variation_id );
 		$used  = $document->usedViewIds();
 		foreach ( $document->views() as $view ) {
 			$id = (string) ( $view['id'] ?? '' );
@@ -88,6 +91,24 @@ final class ProductConfigService {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Whether the size a design was made at may be ordered. Always true for
+	 * products with a fixed size, whose print area never depends on the design.
+	 */
+	public function sizeAllowed( DesignDocument $document, int $product_id, int $variation_id ): bool {
+		/**
+		 * Filter whether the size of a design is allowed on a product, for
+		 * products whose shoppers choose the size themselves.
+		 *
+		 * @since 1.7.0
+		 * @param bool           $allowed      Allowed.
+		 * @param DesignDocument $document     Design.
+		 * @param int            $product_id   Product.
+		 * @param int            $variation_id Variation.
+		 */
+		return (bool) apply_filters( 'visuaro/design/size_allowed', true, $document, $product_id, $variation_id );
 	}
 
 	/**
@@ -143,9 +164,39 @@ final class ProductConfigService {
 	 * @return array<string, PrintArea> Keyed by view id.
 	 */
 	public function printAreasByView( int $product_id, int $variation_id = 0 ): array {
-		$resolved = $this->resolve( $product_id, $variation_id );
-		$out      = array();
-		foreach ( $resolved['print_areas'] ?? array() as $area ) {
+		return self::areasByView( $this->resolve( $product_id, $variation_id )['print_areas'] ?? array() );
+	}
+
+	/**
+	 * Print areas a design is checked and printed with. They are the product's
+	 * own, unless the product lets shoppers choose the size.
+	 *
+	 * @return array<string, PrintArea> Keyed by view id.
+	 */
+	public function designAreas( DesignDocument $document, int $product_id, int $variation_id = 0 ): array {
+		$areas = $this->resolve( $product_id, $variation_id )['print_areas'] ?? array();
+		/**
+		 * Filter the print areas (as returned by PrintArea::toArray()) used for one design.
+		 *
+		 * @since 1.7.0
+		 * @param list<array<string, mixed>> $areas        Print areas of the product.
+		 * @param DesignDocument             $document     Design.
+		 * @param int                        $product_id   Product.
+		 * @param int                        $variation_id Variation.
+		 */
+		return self::areasByView( (array) apply_filters( 'visuaro/design/areas', $areas, $document, $product_id, $variation_id ) );
+	}
+
+	/**
+	 * @param array<int|string, mixed> $areas Print areas as arrays.
+	 * @return array<string, PrintArea> Keyed by view id.
+	 */
+	private static function areasByView( array $areas ): array {
+		$out = array();
+		foreach ( $areas as $area ) {
+			if ( ! is_array( $area ) ) {
+				continue;
+			}
 			$object                 = PrintArea::fromArray(
 				array(
 					'area_key'   => $area['key'],
